@@ -149,6 +149,44 @@ export function makeStory(cv: HTMLCanvasElement): { layout(): void; draw(T: numb
       particles('b', 'c2', 'c', 2.05, KLEIN, sm(2, 2.08, T) * (1 - sm(2.6, 2.9, T)), T, time);
       return;
     }
+    // Build: the sketch firms up into the real screen while the code that runs it is written.
+    const m = ease(sm(4, 4.4, T)), f = sm(4.28, 4.55, T), ta = sm(4.35, 4.6, T), done = sm(4.82, 4.94, T);
+    strokes.forEach((s) => {
+      const pts = s.c.map((q, i): Pt => [s.r[i][0] + (q[0] - s.r[i][0]) * m, s.r[i][1] + (q[1] - s.r[i][1]) * m]);
+      if (s.fill && f > 0) {
+        path(pts); cx.closePath(); cx.globalAlpha = f;
+        cx.fillStyle = s.pick && done > 0 ? KLEIN : s.fill; cx.globalAlpha = s.pick ? f * (done > 0 ? 1 : 1) : f; cx.fill();
+        if (s.pick && done < 1) { cx.globalAlpha = f * (1 - done); cx.fillStyle = s.fill; cx.fill(); }
+        cx.globalAlpha = 1;
+      }
+      if (s.text) { if (ta < 1) { cx.globalAlpha = 1 - ta; cx.strokeStyle = KLEIN; cx.lineWidth = 2; path(pts); cx.stroke(); cx.globalAlpha = 1; } }
+      else if (!s.button) { cx.globalAlpha = 1 - m * .75; cx.strokeStyle = m < .5 ? KLEIN : PINE; cx.lineWidth = 2 - m; path(pts); cx.stroke(); cx.globalAlpha = 1; }
+      else if (m < 1) { cx.globalAlpha = 1 - m; cx.strokeStyle = KLEIN; cx.lineWidth = 2; path(pts); cx.stroke(); cx.globalAlpha = 1; }
+      if (ta > 0 && (s.text || s.label)) {
+        cx.globalAlpha = ta * (s.dim ? .6 : 1); cx.font = s.font!;
+        cx.fillStyle = s.button || (s.pick && done > .5) ? LICHEN : PINE;
+        if (s.text) cx.fillText(s.after && done > .5 ? s.after : s.text, s.x!, s.y!);
+        else { const b = s.c, x1 = Math.min(...b.map((q) => q[0])), x2 = Math.max(...b.map((q) => q[0])),
+          y1 = Math.min(...b.map((q) => q[1])), y2 = Math.max(...b.map((q) => q[1]));
+          cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(s.label!, (x1 + x2) / 2, (y1 + y2) / 2 + 1); cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; }
+        cx.globalAlpha = 1;
+      }
+    });
+    if (done > 0) { // the guest taps Change time: the booking moves and says so
+      const fr = strokes[0].c, px1 = fr[0][0] - strokes[0].c[0][0] + Math.min(...fr.map((q) => q[0])), pwid = Math.max(...fr.map((q) => q[0])) - px1,
+        pyy = Math.min(...fr.map((q) => q[1])) + (Math.max(...fr.map((q) => q[1])) - Math.min(...fr.map((q) => q[1]))) * .69;
+      cx.globalAlpha = done; cx.fillStyle = PINE; path(rr(px1 + pwid * .1, pyy - 8 * (1 - done), pwid * .8, pwid * .14, pwid * .07)); cx.fill();
+      cx.fillStyle = LICHEN; cx.font = strokes[1].font!.replace(/[\d.]+px/, (pwid * .056).toFixed(1) + 'px'); cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.fillText('✓  Moved to 8:30 pm', px1 + pwid / 2, pyy - 8 * (1 - done) + pwid * .07 + 1); cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.globalAlpha = 1;
+    }
+    if (code) {
+      const all = CODE.join('\n'), typed = Math.round(sm(4.06, 4.78, T) * all.length), shown = all.slice(0, typed).split('\n');
+      cx.font = code.font; cx.fillStyle = PINE; cx.globalAlpha = .88;
+      shown.forEach((l, i) => { cx.fillText(l, code!.x, code!.y + i * code!.lh); });
+      cx.globalAlpha = 1;
+      if (typed > 0 && typed < all.length) { const last = shown[shown.length - 1]; cx.fillStyle = KLEIN;
+        cx.fillRect(code.x + cx.measureText(last).width + 2, code.y + (shown.length - 1) * code.lh - 11, 7, 14); }
+    }
   }
 
   layout();
