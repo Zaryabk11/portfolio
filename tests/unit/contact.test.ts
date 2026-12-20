@@ -43,6 +43,10 @@ const expectErr = async (res: Response, status: number, error: string) => {
   expect(await res.json()).toEqual({ ok: false, error });
 };
 
-describe('routing', () => {
+describe('routing and origin', () => {
   it('404s an unknown path', async () => expect((await post({}, { path: '/x' })).status).toBe(404));
+  it('405s a GET', async () => expectErr(await post({}, { method: 'GET' }), 405, 'method'));
+  it('403s a missing origin', async () => expectErr(await post({}, { origin: null }), 403, 'origin'));
+  it('403s a foreign origin', async () => expectErr(await post({}, { origin: 'https://evil.test' }), 403, 'origin'));
+  it('400s a non-JSON body', async () => expectErr(await post({}, { raw: 'not json' }), 400, 'invalid'));
 });
