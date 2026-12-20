@@ -50,3 +50,18 @@ describe('routing and origin', () => {
   it('403s a foreign origin', async () => expectErr(await post({}, { origin: 'https://evil.test' }), 403, 'origin'));
   it('400s a non-JSON body', async () => expectErr(await post({}, { raw: 'not json' }), 400, 'invalid'));
 });
+
+describe('bot traps', () => {
+  it('pretends success when the honeypot is filled', async () => {
+    const res = await post({ website: 'x' });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true });
+    expect(resendCalls()).toHaveLength(0);
+  });
+  it('pretends success when the form is sent too fast', async () => {
+    const res = await post({ elapsed: 1000 });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true });
+    expect(resendCalls()).toHaveLength(0);
+  });
+});
