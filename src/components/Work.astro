@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+  <section class="sheet sheet--pine section work" id="work" aria-labelledby="work-h">
+    <div class="work__head">
+      <h2 class="h2" id="work-h">Selected work</h2>
+      <p class="work__note">These four are samples, standing in until the real case studies are written up.</p>
+    </div>
+    <div class="stack">
+      {projects.map(({ id, data: p }) => (
+        <article class="card" tabindex="0" role="button" data-cursor="Open" data-slug={id} data-seed={String(p.seed)} data-theme={String(p.theme)}
+          data-title={p.title} data-desc={p.desc} data-role={p.role} data-stack={p.stack} data-year={String(p.year)}>
+          <div class="card__media"><img class="card__cover card__cover--base" alt=""><img class="card__cover card__cover--hover" alt=""></div>
+          <div class="card__info"><div><span class="card__tag">Sample</span><h3 class="card__title">{p.title}</h3><p class="card__desc">{p.desc}</p></div><p class="card__meta">{p.stack}. {p.year}</p></div>
+          <div class="card__shade"></div>
+        </article>
+      ))}
+    </div>
+  </section>
