@@ -21,4 +21,43 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
   gsap.to(auto, { v: 30, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 70%', end: 'bottom 40%', scrub: 1 },
     onUpdate: () => { if (!handoff.userMoved()) { handoff.setSplit(auto.v); range.value = String(auto.v); } } });
   gsap.from('.handoff', { y: 60, rotate: 2.5, opacity: 0, duration: 1.2, ease: 'arrive', scrollTrigger: { trigger: '.handoff', start: 'top 85%' } });
+
+  /* ---- How a project moves: the page lies down into a floor and you glide across it ---- */
+  const practice = document.querySelector<HTMLElement>('.practice')!;
+  practice.classList.add('is-3d');
+  const floor = practice.querySelector('.practice__floor'), track = practice.querySelector('.practice__track');
+  const stepEls = gsap.utils.toArray<HTMLElement>(practice.querySelectorAll('.step'));
+  let S = 0;
+  const ANGLE = 64;
+  function layoutFloor(): void { S = innerHeight * .95; stepEls.forEach((el, i) => { el.style.bottom = (i * S) + 'px'; }); }
+  layoutFloor();
+  addEventListener('resize', () => { layoutFloor(); ScrollTrigger.refresh(); });
+  function sm(a: number, b: number, x: number): number { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  // Scroll after the tilt alternates: hold at a step (its part of the line draws), glide to the next, hold again.
+  const HOLD = .24, MOVE = .14;
+  function travelAt(q: number): { y: number; cur: number; vp: number; mv: number } {
+    let acc = 0;
+    const n = stepEls.length;
+    for (let k = 0; k < n; k++) {
+      if (q <= acc + HOLD || k === n - 1) return { y: k * S, cur: k, vp: Math.min(1, (q - acc) / HOLD), mv: -1 };
+      acc += HOLD;
+      if (q <= acc + MOVE) { const u = (q - acc) / MOVE; return { y: (k + u * u * (3 - 2 * u)) * S, cur: k, vp: 1, mv: u }; }
+      acc += MOVE;
+    }
+    return { y: 0, cur: 0, vp: 0, mv: -1 }; // unreachable while there are steps: the last one always returns above
+  }
+  function renderFloor(p: number): void {
+    const tilt = sm(0, .12, p), angle = ANGLE * tilt;
+    const tr = travelAt(Math.max(0, (p - .12) / .88)), trackY = tr.y;
+    gsap.set(floor, { rotationX: angle });
+    gsap.set(track, { y: trackY });
+    stepEls.forEach((el, i) => {
+      const d = trackY - i * S; // 0 = standing in front of you
+      const stand = sm(-.6 * S, -.12 * S, d), gone = sm(.18 * S, .55 * S, d);
+      gsap.set(el, { rotationX: -angle * stand, opacity: (i === 0 ? 1 : sm(.55, 1, tilt) * sm(-1.7 * S, -1.15 * S, d)) * (1 - gone) });
+    });
+  }
+  renderFloor(0);
+  ScrollTrigger.create({ trigger: practice, start: 'top top', end: '+=480%', pin: true, pinReparent: true, scrub: true,
+    onUpdate: (self) => { renderFloor(self.progress); } });
 }
