@@ -8,6 +8,7 @@ const use = {
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  workers: 3,
   use: { baseURL: 'http://localhost:8787' },
   webServer: {
     command: 'npm run preview',
