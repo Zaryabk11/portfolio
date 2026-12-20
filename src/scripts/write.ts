@@ -12,7 +12,8 @@ const TEST_KEY = '1x00000000000000000000AA'; // Cloudflare's always-pass key: Tu
 
 export function initWrite(): void {
   const dlg = document.querySelector<HTMLDialogElement>('.write')!, form = dlg.querySelector('form')!;
-  let widget: string | null = null;
+  const status = dlg.querySelector<HTMLElement>('.write__status')!, done = dlg.querySelector<HTMLElement>('.write__done')!;
+  let widget: string | null = null, openedAt = 0, closing = false;
   function loadCheck(): void { // Turnstile only loads once someone opens the sheet
     if (widget !== null) return;
     if (!window.turnstile) {
@@ -25,4 +26,25 @@ export function initWrite(): void {
     widget = window.turnstile.render(dlg.querySelector('.write__check')!, { appearance: 'interaction-only', theme: 'light', action: 'contact',
       sitekey: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? TEST_KEY : form.dataset.sitekey! });
   }
+  function open(e?: Event): void {
+    if (e) e.preventDefault();
+    if (dlg.open) return;
+    form.hidden = false; done.hidden = true; status.textContent = '';
+    dlg.showModal(); openedAt = Date.now(); loadCheck();
+    stopScroll();
+    if (anim) gsap.fromTo(dlg, { yPercent: 100 }, { yPercent: 0, duration: .9, ease: 'open' });
+  }
+  function close(): void {
+    if (!dlg.open || closing) return;
+    function shut(): void { closing = false; dlg.close(); startScroll(); }
+    if (!anim) return shut();
+    closing = true; gsap.to(dlg, { yPercent: 100, duration: .5, ease: 'power2.in', onComplete: shut });
+  }
+  document.querySelectorAll('[data-write]').forEach((a) => a.addEventListener('click', open));
+  dlg.querySelector('.write__close')!.addEventListener('click', close);
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); // Esc slides it down instead of vanishing
+  dlg.addEventListener('click', (e) => { // a click on the dimmed page outside the sheet
+    const r = dlg.getBoundingClientRect();
+    if (e.target === dlg && (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right)) close();
+  });
 }
