@@ -67,6 +67,46 @@ export function makeStory(cv: HTMLCanvasElement): { layout(): void; draw(T: numb
   }
 
   function layout(): void {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
+    const dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed = 7; const narrow = W < 560;
+    // 1. What guests said
+    const qf = narrow ? 13 : 16; qFont = 'italic 400 ' + qf + 'px Newsreader, serif'; cx.font = qFont;
+    const spots: Pt[] = narrow ? [[.02, .05], [.4, .2], [0, .38], [.35, .55], [.04, .72], [.3, .9]] : [[0, .04], [.5, .14], [.06, .34], [.46, .48], [0, .68], [.42, .86]];
+    quotes = QUOTES.map((q, i) => ({ t: q, x: Math.max(0, Math.min(spots[i][0] * W, W - cx.measureText(q).width - 4)), y: spots[i][1] * H + qf }));
+    let A = glyphs((g) => { g.font = qFont; quotes.forEach((q) => { g.fillText(q.t, q.x, q.y); }); }, 2);
+    // 2. The one problem underneath all of it
+    const pf = Math.max(22, Math.min(54, W * (narrow ? .08 : .066))); pFont = '600 ' + pf + 'px "Bricolage Grotesque", sans-serif'; cx.font = pFont;
+    lines = wrap(PROBLEM, W * .96); pLine = pf * 1.08; pY = H / 2 - lines.length * pLine / 2 + pf * .8;
+    let B = glyphs((g) => { g.font = pFont; lines.forEach((l, i) => { g.fillText(l, 0, pY + i * pLine); }); }, 3);
+    // 3. The screen that solves it
+    strokes = [];
+    const pw = Math.min(narrow ? W * .6 : 250, H * .94 / 1.9), ph = pw * 1.9, x0 = narrow ? (W - pw) / 2 : W * .02, y0 = (H - ph) / 2;
+    const X = (f: number): number => x0 + f * pw, Y = (f: number): number => y0 + f * ph;
+    const big = '600 ' + (pw * .085).toFixed(1) + 'px "Bricolage Grotesque", sans-serif', mid = '500 ' + (pw * .062).toFixed(1) + 'px "Bricolage Grotesque", sans-serif',
+      small = '400 ' + (pw * .058).toFixed(1) + 'px Newsreader, serif', tiny = '500 ' + (pw * .05).toFixed(1) + 'px "Bricolage Grotesque", sans-serif';
+    shape(rr(X(0), Y(0), pw, ph, pw * .12), { fill: '#E6E9E1' });
+    shape(hline(X(.09), Y(.095), pw * .5), { text: 'Your booking', font: big, x: X(.09), y: Y(.1) });
+    shape(rr(X(.07), Y(.145), pw * .86, ph * .25, pw * .05), { fill: '#F1F2EC' });
+    shape(circ(X(.19), Y(.225), pw * .07), { fill: PINE });
+    shape(hline(X(.31), Y(.2), pw * .46), { text: 'Lark, Fri 13 Dec', font: mid, x: X(.31), y: Y(.21) });
+    shape(hline(X(.31), Y(.25), pw * .36), { text: '8:00 pm, 2 guests', after: '8:30 pm, 2 guests', font: small, x: X(.31), y: Y(.255) });
+    shape(hline(X(.12), Y(.34), pw * .5), { text: 'Window table', font: small, x: X(.12), y: Y(.345) });
+    shape(hline(X(.09), Y(.47), pw * .44), { text: 'Pick a new time', font: tiny, x: X(.09), y: Y(.475), dim: true });
+    ['7:30', '8:30', '9:00'].forEach((t, i) => {
+      shape(rr(X(.07 + i * .3), Y(.51), pw * .26, ph * .07, ph * .035), { fill: '#F1F2EC', label: t, font: tiny, pick: i === 1 });
+    });
+    shape(rr(X(.07), Y(.85), pw * .86, ph * .085, ph * .0425), { fill: KLEIN, label: 'Change time', font: mid, button: true });
+    code = !narrow && W - (x0 + pw) > 300 ? { x: x0 + pw + 40, y: Y(.24), font: '400 12.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace', lh: 22 } : null;
+    let C: Pt[] = []; strokes.forEach((s) => { C = C.concat(s.r); });
+    // Particles: one per glyph pixel of the problem sentence, and each knows where it sits in all three stages.
+    N = Math.max(900, Math.min(2400, B.length));
+    A = fit(A, N); B = fit(B, N); C = fit(C, N); P = [];
+    for (let i = 0; i < N; i++) {
+      const c1: Pt = [(A[i][0] + B[i][0]) / 2 + (R() - .5) * W * .3, (A[i][1] + B[i][1]) / 2 + (R() - .5) * H * .4],
+        c2: Pt = [(B[i][0] + C[i][0]) / 2 + (R() - .5) * W * .3, (B[i][1] + C[i][1]) / 2 + (R() - .5) * H * .4];
+      P.push({ a: A[i], b: B[i], c: C[i], c1, c2, d: R(), ph: R() * 6.28 });
+    }
   }
 
   function draw(T: number, time: number): void {
