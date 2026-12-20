@@ -1,0 +1,48 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import worker from '../../api/contact.js';
+
+const fakeKV = () => {
+  const m = new Map<string, string>();
+  return { get: async (k: string) => m.get(k) ?? null, put: async (k: string, v: string, _opts?: unknown) => void m.set(k, v) };
+};
+
+const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+const RESEND = 'https://api.resend.com/emails';
+const goodForm = { email: 'a@b.co', subject: 'Hi', message: 'Hello there', website: '', elapsed: 5000, token: 't' };
+
+let env: Record<string, unknown>;
+let siteverify: Record<string, unknown>;
+let resendStatus: number;
+let fetchMock: ReturnType<typeof vi.fn>;
+
+beforeEach(() => {
+  env = {
+    TURNSTILE_SECRET: 's', TO_EMAIL: 'owner@test.invalid', RESEND_API_KEY: 'k',
+    TURNSTILE_HOSTNAMES: 'site.test', DAILY_LIMIT: '20', HOURLY_PER_SENDER: '2', LIMITS: fakeKV(),
+  };
+  siteverify = { success: true, hostname: 'site.test', action: 'contact' };
+  resendStatus = 200;
+  fetchMock = vi.fn(async (url: string) =>
+    url === SITEVERIFY ? Response.json(siteverify) : new Response('{}', { status: resendStatus }));
+  vi.stubGlobal('fetch', fetchMock);
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const resendCalls = () => fetchMock.mock.calls.filter(([u]) => u === RESEND);
+
+const post = (form: unknown = {}, { path = '/api/contact', method = 'POST', origin = 'https://site.test' as string | null, raw }: { path?: string; method?: string; origin?: string | null; raw?: string } = {}) => {
+  const headers: Record<string, string> = { 'cf-connecting-ip': '1.2.3.4' };
+  if (origin) headers.origin = origin;
+  const init: RequestInit = { method, headers };
+  if (method !== 'GET') init.body = raw ?? JSON.stringify({ ...goodForm, ...(form as object) });
+  return worker.fetch(new Request('https://site.test' + path, init), env);
+};
+
+const expectErr = async (res: Response, status: number, error: string) => {
+  expect(res.status).toBe(status);
+  expect(await res.json()).toEqual({ ok: false, error });
+};
+
+describe('routing', () => {
+  it('404s an unknown path', async () => expect((await post({}, { path: '/x' })).status).toBe(404));
+});
