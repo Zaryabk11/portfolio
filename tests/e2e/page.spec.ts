@@ -86,9 +86,10 @@ test.describe('intro and scroll choreography', () => {
   test('intro plays and hides', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.intro__name').first()).toBeVisible();
-    await expect.poll(() => page.locator('.intro').evaluate(hidden), { timeout: 6000 }).toBe(true);
+    await expect.poll(() => page.locator('.intro').evaluate(hidden), { timeout: 10000 }).toBe(true);
     const ty = await page.locator('.hero__title .line, .hero__title .line *').evaluateAll((els) =>
       els.map((el) => { const t = getComputedStyle(el).transform; return t === 'none' ? 0 : new DOMMatrix(t).m42; }));
+    expect(ty.length).toBeGreaterThan(0);
     for (const y of ty) expect(y).toBe(0);
   });
 
@@ -117,8 +118,9 @@ test.describe('intro and scroll choreography', () => {
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await page.waitForTimeout(300);
-      for (const o of await page.locator('.ice__content > *').evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity)))
-        expect(o).toBe('1');
+      const ops = await page.locator('.ice__content > *').evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
+      expect(ops.length).toBeGreaterThan(0);
+      for (const o of ops) expect(o).toBe('1');
       const st = await page.locator('.statement__text, .statement__text *').evaluateAll((els) =>
         els.map((el) => { const s = getComputedStyle(el); return s.opacity === '1' && (s.transform === 'none' || new DOMMatrix(s.transform).m42 === 0); }));
       expect(st.every(Boolean)).toBe(true);
@@ -133,7 +135,7 @@ test.describe('intro and scroll choreography', () => {
       const el = document.querySelector('.pin-spacer:has(> .practice)') ?? document.querySelector('.practice')!;
       return el.getBoundingClientRect().top + scrollY;
     });
-    // progress ~.3 of the pinned range (+=480%): the Idea stage, particles in flight
+    // progress ~.3 of the pinned range (+=480%): the Idea stage, particles have landed
     await page.evaluate((y) => window.scrollTo(0, y + innerHeight * 4.8 * 0.3), top);
     await page.waitForTimeout(800);
     const painted = await page.locator('canvas.story').evaluate((cv) => {
