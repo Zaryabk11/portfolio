@@ -1,0 +1,27 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaryab Hassan, product designer and engineer</title>
+<script is:inline>
+  // Decide before first paint whether the intro runs, so nothing flashes.
+  (function () {
+    var d = document.documentElement; d.classList.add('js');
+    var skip = matchMedia('(prefers-reduced-motion: reduce)').matches || /nointro/.test(location.search);
+    if (skip) d.classList.add('no-intro');
+    else { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('has-cursor');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+</head>
+<body>
+<slot />
+<script>import '../scripts/main.ts';</script>
+</body>
+</html>
