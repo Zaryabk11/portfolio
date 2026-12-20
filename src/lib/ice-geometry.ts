@@ -20,3 +20,10 @@ export function voronoiCells(seeds: Pt[], W: number, H: number): Pt[][] {
     return poly;
   });
 }
+
+/** One jittered seed per grid cell: 5×3 on wide boxes, 3×4 on narrow ones. */
+export function seedGrid(W: number, H: number, rand: () => number): Pt[] {
+  const cols = W > 700 ? 5 : 3, rows = W > 700 ? 3 : 4, seeds: Pt[] = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) seeds.push([(c + .2 + rand() * .6) * W / cols, (r + .2 + rand() * .6) * H / rows]);
+  return seeds;
+}
