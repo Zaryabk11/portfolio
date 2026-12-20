@@ -43,3 +43,39 @@ test('no horizontal overflow', async ({ page }) => {
   const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth }));
   expect(o.sw).toBeLessThanOrEqual(o.iw);
 });
+
+test.describe('motion core', () => {
+  test('no WebGL, no crash', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.addInitScript(() => {
+      const g = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, t: string, ...a: unknown[]) => unknown;
+      // @ts-expect-error test stub: force getContext to return null for any webgl request
+      HTMLCanvasElement.prototype.getContext = function (t: string, ...a: unknown[]) { return /webgl/.test(t) ? null : g.call(this, t, ...a); };
+    });
+    await page.goto('/?nointro');
+    await page.waitForLoadState('networkidle');
+    expect(errors).toEqual([]);
+    await expect(page.locator('.hero__title')).toBeVisible();
+    for (const img of await page.locator('.card__cover--base').all()) {
+      const src = await img.getAttribute('src');
+      if (src) continue;
+      const bg = await img.evaluate((el) => getComputedStyle(el.parentElement!).backgroundColor);
+      expect(bg).toBe('rgb(31, 42, 37)');
+    }
+  });
+
+  test('covers painted', async ({ page }) => {
+    await page.goto('/?nointro');
+    const covers = page.locator('.card__cover--base');
+    await expect(covers).toHaveCount(4);
+    for (const img of await covers.all()) await expect(img).toHaveAttribute('src', /^data:image\/jpeg/);
+  });
+
+  test('handoff drag', async ({ page }) => {
+    await page.goto('/?nointro');
+    await page.fill('.handoff input', '20');
+    expect(await page.locator('.handoff').evaluate((el) => (el as HTMLElement).style.getPropertyValue('--split'))).toBe('20%');
+  });
+});
