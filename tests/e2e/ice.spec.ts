@@ -63,6 +63,17 @@ test('freeze it over', async ({ page }) => {
   await expect(page.locator('.ice__break')).toBeFocused();
 });
 
+test('freezing puts a pulled-out book back', async ({ page }) => {
+  await page.goto('/?nointro');
+  for (let i = 0; i < 3; i++) await tap(page);
+  await opened(page);
+  await page.locator('.spine').first().click();
+  await expect(page.locator('.book')).toBeVisible();
+  await page.locator('.den__freeze').click();
+  await expect(page.locator('.book')).toBeHidden();
+  await expect(page.locator('.shelf')).not.toHaveClass(/is-out/);
+});
+
 test('keyboard break', async ({ page }) => {
   await page.goto('/?nointro');
   await toFooter(page);
