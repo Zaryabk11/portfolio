@@ -84,6 +84,21 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
       .to(card, { scale: .9, ease: 'none' }, 0)
       .to(card.querySelector('.card__shade'), { opacity: .55, ease: 'none' }, 0);
   });
+
+  /* ---- Transition 3: the page lifts off the painting, frost creeps up over it, and a light comes on behind ---- */
+  gsap.set('.ice', { '--frost': 0, '--crack': 1, boxShadow: '0 30px 80px rgba(0,0,0,0)' });
+  gsap.set('.den', { opacity: 0 });
+  gsap.set('.ice__content > *', { opacity: 0, y: 24 });
+  gsap.timeline({ scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } })
+    .fromTo(canvas, { scale: .92, borderRadius: 28 }, { scale: 1, borderRadius: 0, ease: 'none', duration: .45, immediateRender: false }, 0)
+    .fromTo('.gl-dim', { opacity: .55 }, { opacity: 0, ease: 'none', duration: .45, immediateRender: false }, 0)
+    .from('.footer__mega', { yPercent: 55, ease: 'none', duration: .7 }, 0)
+    .to('.ice', { '--frost': 1, ease: 'none', duration: .4 }, .3)
+    .to('.ice', { boxShadow: '0 30px 80px rgba(0,0,0,.35)', ease: 'none', duration: .3 }, .4)
+    .to('.ice', { '--crack': 0, ease: 'none', duration: .22 }, .62)
+    .to('.den', { opacity: 1, ease: 'none', duration: .2 }, .7)
+    .to('.ice__content > *', { opacity: 1, y: 0, ease: 'none', duration: .2, stagger: .05 }, .8);
 }
+
 
 
