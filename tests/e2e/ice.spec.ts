@@ -44,7 +44,8 @@ test('resize after one tap keeps state', async ({ page }) => {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(300);
   await tap(page);
-  await expect(page.locator('.ice')).not.toHaveClass(/is-open/); // the count survived: two breaks are not three
+  await page.waitForTimeout(1200); // long enough for a premature collapse to show
+  expect(await page.locator('.ice').getAttribute('class')).not.toContain('is-open'); // the count survived: two breaks are not three
   await tap(page);
   await opened(page);
 });
