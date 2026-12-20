@@ -1,4 +1,4 @@
-import { D, gsap, stopScroll } from './motion';
+import { D, gsap, startScroll, stopScroll } from './motion';
 
 /* Card -> case study: the card's cover grows into the hero, then the text arrives. */
 type Rect = { top: number; left: number; width: number; height: number; borderRadius: number };
@@ -37,6 +37,20 @@ export function initCase(): void {
       .fromTo(items, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9 * D, ease: 'arrive', stagger: .07 }, .55 * D)
       .to(closeBtn, { opacity: 1, duration: .4 * D }, .6 * D)
       .add(() => { gsap.set(img, { position: 'absolute' }); closeBtn.focus({ preventScroll: true }); });
+  }
+
+  function closeCase(): void {
+    if (!openCard || !clone) return;
+    const card = openCard, img = clone;
+    caseEl.scrollTop = 0;
+    gsap.set(img, { position: 'fixed' });
+    gsap.timeline({ onComplete: () => {
+        caseEl.classList.remove('is-open'); img.remove(); clone = null; openCard = null;
+        startScroll(); card.focus({ preventScroll: true });
+      } })
+      .to(caseEl.querySelectorAll('.case__title, .case__facts, .case__body > *, .case__close'), { opacity: 0, duration: .3 * D }, 0)
+      .to(img, Object.assign(rectOf(card.querySelector('.card__media')!), { duration: .95 * D, ease: 'open' }), .1 * D)
+      .to(caseBg, { opacity: 0, duration: .5 * D, ease: 'none' }, .5 * D);
   }
 
   document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
