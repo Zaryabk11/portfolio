@@ -1,0 +1,23 @@
+---
+import Den from "./Den.astro";
+import { links } from "../data/site";
+---
+<footer class="footer" id="contact">
+  <div class="footer__mega" aria-hidden="true">Zaryab Hassan</div>
+  <div class="ice">
+    <Den />
+    <div class="ice__frost" data-cursor="Break" aria-hidden="true"></div>
+    <svg class="ice__cracks" aria-hidden="true" preserveAspectRatio="none"></svg>
+    <div class="ice__content">
+      <div class="ice__top">
+        <h2 class="ice__ask">Have an idea that needs designing and building?</h2>
+        <ul class="ice__links">
+          <li><a href="#write" data-write data-cursor="Write">Write to me</a></li>
+          <li><a href={links.github} target="_blank" rel="noopener" data-cursor="Visit">GitHub</a></li>
+          <li><a href={links.linkedin} target="_blank" rel="noopener" data-cursor="Visit">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="ice__base"><span>© 2026 Zaryab Hassan</span><button class="ice__break" data-cursor="Break">Break the ice</button><a href="#top" data-cursor="Up">Back to top</a></div>
+    </div>
+  </div>
+</footer>
