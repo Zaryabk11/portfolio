@@ -1,1 +1,30 @@
-<h1>Zaryab</h1>
+---
+import Base from '../layouts/Base.astro';
+import Chrome from '../components/Chrome.astro';
+import Intro from '../components/Intro.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Practice from '../components/Practice.astro';
+import Work from '../components/Work.astro';
+import Footer from '../components/Footer.astro';
+import WriteSheet from '../components/WriteSheet.astro';
+import CaseOverlay from '../components/CaseOverlay.astro';
+---
+<Base>
+  <Chrome />
+  <Intro />
+  <main id="top">
+    <Hero />
+    <div class="sheet sheet--paper">
+      <div class="sheet__body">
+        <About />
+        <Practice />
+      </div>
+      <div class="sheet__dim" aria-hidden="true"></div>
+    </div>
+    <Work />
+  </main>
+  <Footer />
+  <WriteSheet />
+  <CaseOverlay />
+</Base>
