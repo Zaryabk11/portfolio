@@ -50,6 +50,7 @@ test('open, fill, send', async ({ page }) => {
 });
 
 test('each error code shows its message', async ({ page }) => {
+  test.setTimeout(120000); // five sends, and Turnstile solves again after each reset
   let code = '';
   await stubContact(page, () => ({ ok: false, error: code }));
   await openSheet(page);
