@@ -6,7 +6,8 @@ interface Cell { poly: Pt[]; seed: Pt; alive: boolean; shade: number }
 /* Footer ice: tap a block to shatter it; break three and the rest falls away. */
 export function initIce(opts: { onOpen(): void; onFreeze(): void }): void {
   const box = document.querySelector<HTMLElement>('.ice')!, frost = box.querySelector<HTMLElement>('.ice__frost')!,
-    content = box.querySelector<HTMLElement>('.ice__content')!, svg = box.querySelector<SVGSVGElement>('.ice__cracks')!;
+    content = box.querySelector<HTMLElement>('.ice__content')!, svg = box.querySelector<SVGSVGElement>('.ice__cracks')!,
+    den = box.querySelector<HTMLElement>('.den')!;
   let cells: Cell[] = [], W = 0, H = 0, broken = 0, open = false;
   function setClip(el: HTMLElement, clip: string): void { el.style.clipPath = clip; el.style.setProperty('-webkit-clip-path', clip); }
   function build(): void {
@@ -54,7 +55,20 @@ export function initIce(opts: { onOpen(): void; onFreeze(): void }): void {
     setTimeout(reveal, anim ? 220 + live.length * 70 : 0);
   }
   function reveal(): void {
-    opts.onOpen();
+    box.classList.add('is-open'); den.inert = false; opts.onOpen();
+    const a = document.activeElement;
+    if (a && box.contains(a) || a === document.body) den.querySelector<HTMLElement>('.den__title')!.focus({ preventScroll: true });
+    if (anim) gsap.from(den.children, { opacity: 0, y: 24, duration: .8, stagger: .06, ease: 'arrive' });
+    dispatchEvent(new Event('resize')); // the room is taller than the ice: let scroll measurements catch up
+  }
+  function freeze(): void {
+    opts.onFreeze(); box.classList.remove('is-open'); den.inert = true; open = false;
+    box.querySelectorAll('.shard').forEach((el) => el.remove());
+    build();
+    const layers = box.querySelectorAll<HTMLElement>(':scope > .ice__frost, :scope > .ice__cracks, :scope > .ice__content');
+    if (anim) gsap.fromTo(layers, { '--frost': 0 }, { '--frost': 1, duration: 1.6, ease: 'power2.inOut', onComplete: () => layers.forEach((l) => l.style.removeProperty('--frost')) });
+    dispatchEvent(new Event('resize'));
+    box.querySelector<HTMLElement>('.ice__break')!.focus({ preventScroll: true });
   }
   box.addEventListener('pointerdown', (e) => {
     if (open || e.button > 0 || (e.target as Element).closest('a, button')) return;
@@ -62,6 +76,8 @@ export function initIce(opts: { onOpen(): void; onFreeze(): void }): void {
     const c = cells.filter((k) => k.alive && inside(k.poly, pt[0], pt[1]))[0];
     if (c) hit(c, pt);
   });
+  box.querySelector('.ice__break')!.addEventListener('click', () => collapse([W / 2, H * .8]));
+  den.querySelector('.den__freeze')!.addEventListener('click', freeze);
   let rz = 0;
   addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (!open && !broken && box.offsetWidth !== W) build(); }); });
   build();
