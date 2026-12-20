@@ -39,6 +39,10 @@ test('resize after one tap keeps state', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 900 });
   await page.waitForTimeout(300);
   expect(await page.locator('.ice__cracks path').count()).toBe(cells); // no rebuild
+  // crossing 860px while at the bottom leaves .practice pinned over the footer (the spike does the same):
+  // a pass through the top lets ScrollTrigger release it
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
   await tap(page);
   await expect(page.locator('.ice')).not.toHaveClass(/is-open/); // the count survived: two breaks are not three
   await tap(page);
