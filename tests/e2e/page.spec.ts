@@ -99,4 +99,30 @@ test.describe('intro and scroll choreography', () => {
     await page.keyboard.press('Space');
     await expect.poll(() => page.locator('.intro').evaluate(hidden('.intro')), { timeout: 2000 }).toBe(true);
   });
+
+  test('nointro never shows the intro', async ({ page }) => {
+    await page.goto('/?nointro');
+    for (let i = 0; i < 5; i++) {
+      await expect(page.locator('.intro')).toBeHidden();
+      await page.waitForTimeout(200);
+    }
+  });
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('shows the finished page without choreography', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveClass(/no-intro/);
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(300);
+      for (const o of await page.locator('.ice__content > *').evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity)))
+        expect(o).toBe('1');
+      const st = await page.locator('.statement__text, .statement__text *').evaluateAll((els) =>
+        els.map((el) => { const s = getComputedStyle(el); return s.opacity === '1' && (s.transform === 'none' || new DOMMatrix(s.transform).m42 === 0); }));
+      expect(st.every(Boolean)).toBe(true);
+      await expect(page.locator('.pin-spacer')).toHaveCount(0);
+    });
+  });
 });
