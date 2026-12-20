@@ -81,12 +81,12 @@ test.describe('motion core', () => {
 });
 
 test.describe('intro and scroll choreography', () => {
-  const hidden = (sel: string) => (el: Element) => getComputedStyle(el).display === 'none' || !document.querySelector(sel);
+  const hidden = (el: Element): boolean => getComputedStyle(el).display === 'none';
 
   test('intro plays and hides', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.intro__name').first()).toBeVisible();
-    await expect.poll(() => page.locator('.intro').evaluate(hidden('.intro')), { timeout: 6000 }).toBe(true);
+    await expect.poll(() => page.locator('.intro').evaluate(hidden), { timeout: 6000 }).toBe(true);
     const ty = await page.locator('.hero__title .line, .hero__title .line *').evaluateAll((els) =>
       els.map((el) => { const t = getComputedStyle(el).transform; return t === 'none' ? 0 : new DOMMatrix(t).m42; }));
     for (const y of ty) expect(y).toBe(0);
@@ -97,7 +97,7 @@ test.describe('intro and scroll choreography', () => {
     await expect(page.locator('.intro__name').first()).toBeVisible();
     await page.waitForTimeout(500);
     await page.keyboard.press('Space');
-    await expect.poll(() => page.locator('.intro').evaluate(hidden('.intro')), { timeout: 2000 }).toBe(true);
+    await expect.poll(() => page.locator('.intro').evaluate(hidden), { timeout: 2000 }).toBe(true);
   });
 
   test('nointro never shows the intro', async ({ page }) => {
