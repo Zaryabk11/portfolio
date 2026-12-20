@@ -1,6 +1,12 @@
 import { root, D, gsap, SplitText, startScroll, stopScroll } from './motion';
 import { paint } from './gl';
 
+// Registered at load, not after fonts, so a key pressed while they load still skips.
+let tl: gsap.core.Timeline | undefined, skipRequested = false;
+const skip = (): void => { skipRequested = true; tl?.timeScale(5); };
+document.querySelector('.intro')?.addEventListener('click', skip, { once: true });
+addEventListener('keydown', skip, { once: true });
+
 export function runIntro(heroLines: Element[]): void {
   if (root.classList.contains('no-intro')) {
     gsap.from(heroLines, { yPercent: 110, duration: 1.1 * D, ease: 'arrive', stagger: .08, delay: .1 });
@@ -21,7 +27,7 @@ export function runIntro(heroLines: Element[]): void {
   gsap.set('.intro__name', { visibility: 'visible' });
 
   const intro = document.querySelector<HTMLElement>('.intro')!;
-  const tl = gsap.timeline({ paused: true, onComplete: () => {
+  tl = gsap.timeline({ paused: true, onComplete: () => {
     intro.style.display = 'none';
     if (!document.querySelector('.case.is-open, .write[open]')) startScroll(); // an overlay opened mid-intro keeps the page locked
   } });
@@ -37,7 +43,5 @@ export function runIntro(heroLines: Element[]): void {
     .to(heroLines, { yPercent: 0, duration: 1.1, ease: 'arrive', stagger: .09 }, 'open+=.6')
     .to('.hero__sub', { opacity: 1, duration: .9 }, 'open+=.95');
   tl.play();
-  const skip = (): void => { tl.timeScale(5); };
-  intro.addEventListener('click', skip, { once: true });
-  addEventListener('keydown', skip, { once: true });
+  if (skipRequested) tl.timeScale(5);
 }
