@@ -29,7 +29,9 @@ test('nothing third-party before breaking', async ({ page }) => {
   await toFooter(page);
   await page.waitForTimeout(500);
   expect(hosts.filter((h) => h === 'open.spotify.com' || h === 'api.opendota.com')).toEqual([]);
-  await tap(page);
+  for (let i = 0; i < 3; i++) await tap(page);
+  // the stubbed hosts are hit once the ice breaks, so the empty list above meant something
+  await expect.poll(() => ['open.spotify.com', 'api.opendota.com'].every((h) => hosts.includes(h))).toBe(true);
 });
 
 test('resize after one tap keeps state', async ({ page }) => {
