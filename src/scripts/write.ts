@@ -1,4 +1,5 @@
 import { anim, gsap, startScroll, stopScroll } from './motion';
+import { MSG } from '../lib/contact-messages';
 
 /* Write to me: the contact sheet. /api/contact checks for bots, enforces the limits and mails it on. */
 type Turnstile = {
@@ -12,6 +13,7 @@ const TEST_KEY = '1x00000000000000000000AA'; // Cloudflare's always-pass key: Tu
 
 export function initWrite(): void {
   const dlg = document.querySelector<HTMLDialogElement>('.write')!, form = dlg.querySelector('form')!;
+  const send = dlg.querySelector<HTMLButtonElement>('.write__send')!;
   const status = dlg.querySelector<HTMLElement>('.write__status')!, done = dlg.querySelector<HTMLElement>('.write__done')!;
   let widget: string | null = null, openedAt = 0, closing = false;
   function loadCheck(): void { // Turnstile only loads once someone opens the sheet
@@ -46,5 +48,22 @@ export function initWrite(): void {
   dlg.addEventListener('click', (e) => { // a click on the dimmed page outside the sheet
     const r = dlg.getBoundingClientRect();
     if (e.target === dlg && (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right)) close();
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form), token = widget !== null ? window.turnstile!.getResponse(widget) : '';
+    if (!token) { status.textContent = MSG.pending; return; }
+    send.disabled = true; send.textContent = 'Sending…'; status.textContent = '';
+    fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+      email: fd.get('email'), subject: fd.get('subject'), message: fd.get('message'), website: fd.get('website'),
+      elapsed: Date.now() - openedAt, token }) })
+      .then((r) => r.json() as Promise<{ ok: boolean; error?: string }>)
+      .then((res) => {
+        send.disabled = false; send.textContent = 'Send message';
+        window.turnstile!.reset(widget!); // a token works once
+        if (!res.ok) return;
+        done.querySelector('.write__lede')!.textContent = 'I’ll reply to ' + fd.get('email') + '.';
+        form.reset(); form.hidden = true; done.hidden = false; openedAt = Date.now();
+      });
   });
 }
