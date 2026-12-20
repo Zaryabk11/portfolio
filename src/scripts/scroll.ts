@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger } from './motion';
+import { gsap, ScrollTrigger, SplitText } from './motion';
 import { canvas } from './gl';
 
 /** Everything here is scroll choreography; main.ts skips it under reduced motion. */
@@ -9,4 +9,10 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
     .to('.hero__inner', { scale: .9, opacity: .35, ease: 'none' }, 0)
     .to(canvas, { scale: .92, borderRadius: 28, ease: 'none' }, 0)
     .to('.gl-dim', { opacity: .55, ease: 'none' }, 0);
+
+  /* ---- Statement: lines rise out of their masks, then each word fills in at reading pace ---- */
+  const st = SplitText.create('.statement__text', { type: 'lines,words', mask: 'lines' });
+  gsap.timeline({ scrollTrigger: { trigger: '.statement', start: 'top 85%', end: 'center 45%', scrub: 1 } })
+    .from(st.lines, { yPercent: 105, stagger: .12, ease: 'none', duration: .5 }, 0)
+    .fromTo(st.words, { opacity: .16 }, { opacity: 1, stagger: .04, ease: 'none', duration: .3 }, .25);
 }
