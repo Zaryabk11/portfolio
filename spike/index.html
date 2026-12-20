@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<!-- THROWAWAY DIRECTION SPIKE: for reviewing look and motion only. Not the production build. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaryab Hassan, product designer and engineer</title>
+<script>
+  // Decide before first paint whether the intro runs, so nothing flashes.
+  (function () {
+    var d = document.documentElement; d.classList.add('js');
+    var skip = matchMedia('(prefers-reduced-motion: reduce)').matches || /nointro/.test(location.search);
+    if (skip) d.classList.add('no-intro');
+    else { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('has-cursor');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+html, body { background: #17201C; }
+:root {
+  --paper: #D5D8CF;          /* quiet 1: lichen */
+  --pine: #17201C;           /* quiet 2: pine ink */
+  --klein: #2433FF;          /* loud */
+  --paper-rgb: 213 216 207;
+  --pine-rgb: 23 32 28;
+  --pine-2: #1F2A25;
+  --gutter: clamp(20px, 4vw, 64px);
+  --ease-in: cubic-bezier(.22, 1, .36, 1);
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --rag-top: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 48%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 48 L0.0 31.6 L3.5 27.6 L7.3 34.3 L11.2 30.6 L12.9 33.6 L15.8 33.1 L17.8 33.4 L21.3 34.0 L23.1 32.2 L24.6 27.4 L26.6 23.1 L28.9 24.2 L32.1 33.8 L35.3 23.1 L37.5 34.6 L39.4 35.3 L42.4 34.6 L44.7 33.6 L47.5 34.3 L50.7 33.9 L52.3 29.0 L53.8 29.4 L56.8 35.7 L58.7 27.0 L62.1 26.6 L64.5 33.9 L67.9 34.0 L71.4 31.1 L75.3 34.6 L78.3 30.9 L82.1 33.7 L84.4 34.8 L86.3 31.9 L88.2 32.9 L91.0 34.1 L94.0 33.0 L96.5 32.7 L98.1 32.7 L99.9 32.3 L103.0 34.0 L105.6 32.6 L107.8 32.2 L111.5 33.1 L114.2 32.9 L116.4 33.6 L118.9 31.3 L121.9 32.9 L123.7 32.1 L127.3 31.9 L130.8 31.2 L134.2 31.9 L136.4 31.3 L139.6 31.4 L142.7 32.0 L145.6 31.9 L148.2 28.0 L151.7 31.6 L155.1 27.4 L158.7 25.5 L162.6 23.4 L165.5 31.8 L169.3 30.6 L172.6 28.2 L176.0 29.5 L178.6 28.8 L181.7 28.8 L183.6 31.3 L185.6 28.4 L187.2 32.1 L188.9 33.7 L190.8 34.2 L193.5 32.4 L196.5 32.7 L198.0 33.2 L200.5 33.3 L202.9 33.9 L204.7 32.5 L207.6 26.3 L210.2 29.6 L212.6 34.4 L215.5 28.2 L218.5 33.8 L220.0 35.0 L223.1 35.0 L226.8 35.4 L228.9 34.6 L231.3 32.7 L234.3 35.0 L237.0 36.4 L241.0 36.7 L243.7 36.3 L246.3 36.1 L249.9 36.8 L252.0 36.4 L254.2 37.8 L258.1 37.1 L260.8 37.1 L264.2 37.0 L266.4 37.7 L268.7 37.5 L271.1 36.8 L272.7 37.9 L276.5 35.7 L278.0 36.4 L280.9 36.1 L283.6 34.7 L286.1 35.2 L288.4 35.4 L292.0 35.6 L294.2 33.4 L296.0 36.8 L298.8 38.3 L301.7 33.6 L303.8 31.7 L307.0 37.6 L310.9 26.7 L312.5 31.3 L315.7 27.2 L317.5 36.4 L319.4 34.4 L321.3 34.9 L323.0 37.3 L324.7 34.0 L328.4 37.4 L330.7 33.9 L334.5 36.9 L337.8 36.4 L340.5 28.0 L343.6 35.9 L345.7 31.4 L347.5 36.1 L350.9 35.3 L354.0 35.2 L355.7 35.2 L357.8 30.3 L360.1 32.4 L363.5 35.4 L367.3 33.2 L369.1 30.2 L372.7 33.6 L375.1 33.9 L378.1 33.5 L379.9 31.9 L383.5 32.0 L386.2 32.3 L389.6 33.0 L391.2 33.0 L394.9 31.2 L396.4 30.8 L399.5 31.4 L401.2 31.8 L403.6 30.2 L405.5 31.2 L407.4 31.1 L410.1 29.5 L412.6 28.7 L415.7 28.7 L417.5 29.4 L420.7 28.9 L422.7 29.9 L424.4 27.9 L426.8 28.8 L429.0 26.2 L430.9 28.2 L434.8 26.5 L438.7 29.1 L442.2 28.1 L445.1 19.2 L447.4 28.6 L451.2 25.0 L452.8 28.1 L455.3 27.9 L457.8 27.7 L459.4 17.3 L462.2 26.0 L463.9 27.3 L466.8 17.2 L470.4 27.8 L473.2 24.9 L475.7 22.9 L479.5 26.5 L483.0 27.5 L485.3 26.4 L488.9 27.2 L490.6 27.6 L493.1 25.2 L494.8 24.4 L496.8 27.0 L498.5 26.6 L501.9 24.8 L505.1 24.0 L507.7 23.7 L511.5 25.0 L513.7 25.4 L515.5 28.2 L517.7 26.9 L519.4 26.2 L520.9 28.5 L523.3 25.6 L526.3 28.0 L528.8 28.9 L531.7 27.3 L533.5 28.7 L536.7 27.4 L540.2 28.8 L544.0 28.7 L546.6 27.7 L549.4 28.2 L551.2 28.6 L552.8 29.1 L555.8 28.0 L558.3 29.4 L560.3 28.9 L563.6 29.3 L565.8 25.7 L569.4 28.3 L571.2 26.6 L572.8 30.1 L576.1 25.8 L579.6 28.7 L583.3 26.6 L585.7 29.5 L588.7 29.6 L591.0 29.9 L593.4 27.6 L595.9 19.1 L599.7 24.8 L602.6 23.3 L605.6 24.9 L607.8 30.1 L610.2 25.7 L613.5 27.7 L615.6 24.8 L619.0 23.8 L622.8 23.7 L626.1 26.1 L628.9 21.0 L632.8 26.5 L634.3 28.2 L637.5 20.4 L640.5 28.2 L643.7 25.8 L646.2 23.2 L648.4 27.3 L652.2 27.2 L655.6 28.1 L658.5 23.9 L661.8 26.8 L664.6 25.2 L666.9 25.1 L668.8 27.3 L671.7 26.7 L673.7 25.7 L676.9 26.7 L679.6 24.8 L681.9 25.4 L685.8 25.1 L689.4 26.1 L691.3 26.0 L693.2 25.9 L696.6 24.1 L700.1 23.5 L704.0 23.2 L705.8 25.4 L707.8 24.3 L711.0 23.7 L713.5 23.7 L715.3 23.3 L718.5 22.3 L722.4 23.5 L725.7 24.4 L728.4 22.9 L732.2 23.6 L734.9 19.6 L737.8 23.7 L741.5 22.8 L744.0 23.3 L745.7 24.3 L748.4 12.9 L750.9 15.0 L753.3 18.1 L756.7 24.2 L758.8 22.8 L761.6 24.9 L765.5 23.0 L767.2 23.2 L770.5 23.6 L772.9 19.2 L775.9 16.7 L779.0 26.2 L782.4 23.7 L786.0 19.3 L790.0 21.6 L791.9 22.6 L795.8 21.3 L798.3 26.5 L800.6 26.0 L802.5 27.3 L804.9 23.8 L806.9 26.7 L810.8 27.9 L812.9 25.7 L814.5 28.2 L816.7 28.0 L820.1 28.6 L824.0 29.7 L825.8 29.4 L828.2 29.3 L832.2 29.7 L834.3 29.5 L836.1 29.8 L837.7 30.4 L840.4 29.9 L842.1 31.6 L844.5 31.9 L846.8 30.7 L850.6 31.3 L853.9 28.6 L857.8 32.6 L861.7 32.6 L865.0 31.9 L868.8 32.6 L872.4 33.5 L875.1 32.1 L877.8 34.5 L880.1 32.8 L882.3 33.0 L885.6 33.1 L888.7 33.0 L890.8 33.2 L893.4 26.4 L895.3 34.1 L898.2 35.6 L901.7 32.0 L903.3 32.4 L906.6 31.2 L908.7 25.4 L910.3 31.3 L912.0 33.1 L915.7 31.0 L918.8 28.9 L922.2 35.2 L923.7 30.2 L927.5 34.5 L929.5 33.9 L931.5 35.4 L933.2 34.0 L936.4 35.7 L939.1 32.7 L942.0 31.5 L944.2 34.0 L947.9 33.6 L950.5 32.4 L952.7 35.2 L955.1 33.5 L958.2 33.1 L960.0 34.1 L961.7 33.4 L964.7 33.4 L967.2 33.7 L969.3 34.5 L971.0 33.7 L973.6 34.9 L975.8 33.1 L979.3 33.8 L981.1 34.3 L982.6 34.1 L984.4 32.7 L988.3 34.2 L991.7 33.3 L993.4 31.6 L996.0 33.1 L999.9 33.3 L1002.7 30.3 L1005.8 29.7 L1009.3 32.5 L1011.0 27.9 L1013.6 27.4 L1016.3 31.9 L1018.5 31.0 L1021.5 33.2 L1024.7 29.2 L1028.7 33.2 L1030.4 31.0 L1034.1 32.0 L1035.8 30.2 L1038.2 32.1 L1040.0 27.0 L1043.0 28.8 L1046.7 23.4 L1049.0 24.8 L1051.6 30.5 L1053.4 28.1 L1056.7 32.0 L1059.0 25.0 L1061.5 25.6 L1063.9 28.2 L1067.2 29.6 L1069.1 32.6 L1072.6 28.1 L1074.2 31.7 L1076.0 32.4 L1079.6 32.8 L1082.7 33.0 L1084.8 34.7 L1087.9 32.3 L1090.7 34.1 L1094.0 33.9 L1097.4 33.9 L1099.1 33.9 L1100.9 35.8 L1104.4 35.1 L1107.0 34.7 L1109.8 34.7 L1113.2 34.8 L1116.2 35.0 L1119.3 35.1 L1123.2 37.0 L1125.6 36.5 L1127.3 37.3 L1129.9 36.0 L1132.4 35.7 L1136.1 36.8 L1138.6 36.9 L1140.2 36.2 L1143.4 34.9 L1146.8 33.9 L1150.3 36.6 L1153.4 33.3 L1156.0 37.9 L1158.2 34.7 L1160.1 35.6 L1162.6 37.6 L1165.0 38.3 L1166.5 38.0 L1168.2 37.9 L1172.1 32.1 L1175.9 38.7 L1177.5 37.9 L1180.9 35.7 L1183.5 28.5 L1186.3 38.0 L1188.9 31.2 L1191.2 31.6 L1194.0 37.3 L1197.0 37.3 L1199.5 36.4 L1200 48Z%27/%3E%3C/svg%3E");
+  --rag-bot: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 48%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0 L0.0 16.4 L3.5 20.4 L7.3 13.7 L11.2 17.4 L12.9 14.4 L15.8 14.9 L17.8 14.6 L21.3 14.0 L23.1 15.8 L24.6 20.6 L26.6 24.9 L28.9 23.8 L32.1 14.2 L35.3 24.9 L37.5 13.4 L39.4 12.7 L42.4 13.4 L44.7 14.4 L47.5 13.7 L50.7 14.1 L52.3 19.0 L53.8 18.6 L56.8 12.3 L58.7 21.0 L62.1 21.4 L64.5 14.1 L67.9 14.0 L71.4 16.9 L75.3 13.4 L78.3 17.1 L82.1 14.3 L84.4 13.2 L86.3 16.1 L88.2 15.1 L91.0 13.9 L94.0 15.0 L96.5 15.3 L98.1 15.3 L99.9 15.7 L103.0 14.0 L105.6 15.4 L107.8 15.8 L111.5 14.9 L114.2 15.1 L116.4 14.4 L118.9 16.7 L121.9 15.1 L123.7 15.9 L127.3 16.1 L130.8 16.8 L134.2 16.1 L136.4 16.7 L139.6 16.6 L142.7 16.0 L145.6 16.1 L148.2 20.0 L151.7 16.4 L155.1 20.6 L158.7 22.5 L162.6 24.6 L165.5 16.2 L169.3 17.4 L172.6 19.8 L176.0 18.5 L178.6 19.2 L181.7 19.2 L183.6 16.7 L185.6 19.6 L187.2 15.9 L188.9 14.3 L190.8 13.8 L193.5 15.6 L196.5 15.3 L198.0 14.8 L200.5 14.7 L202.9 14.1 L204.7 15.5 L207.6 21.7 L210.2 18.4 L212.6 13.6 L215.5 19.8 L218.5 14.2 L220.0 13.0 L223.1 13.0 L226.8 12.6 L228.9 13.4 L231.3 15.3 L234.3 13.0 L237.0 11.6 L241.0 11.3 L243.7 11.7 L246.3 11.9 L249.9 11.2 L252.0 11.6 L254.2 10.2 L258.1 10.9 L260.8 10.9 L264.2 11.0 L266.4 10.3 L268.7 10.5 L271.1 11.2 L272.7 10.1 L276.5 12.3 L278.0 11.6 L280.9 11.9 L283.6 13.3 L286.1 12.8 L288.4 12.6 L292.0 12.4 L294.2 14.6 L296.0 11.2 L298.8 9.7 L301.7 14.4 L303.8 16.3 L307.0 10.4 L310.9 21.3 L312.5 16.7 L315.7 20.8 L317.5 11.6 L319.4 13.6 L321.3 13.1 L323.0 10.7 L324.7 14.0 L328.4 10.6 L330.7 14.1 L334.5 11.1 L337.8 11.6 L340.5 20.0 L343.6 12.1 L345.7 16.6 L347.5 11.9 L350.9 12.7 L354.0 12.8 L355.7 12.8 L357.8 17.7 L360.1 15.6 L363.5 12.6 L367.3 14.8 L369.1 17.8 L372.7 14.4 L375.1 14.1 L378.1 14.5 L379.9 16.1 L383.5 16.0 L386.2 15.7 L389.6 15.0 L391.2 15.0 L394.9 16.8 L396.4 17.2 L399.5 16.6 L401.2 16.2 L403.6 17.8 L405.5 16.8 L407.4 16.9 L410.1 18.5 L412.6 19.3 L415.7 19.3 L417.5 18.6 L420.7 19.1 L422.7 18.1 L424.4 20.1 L426.8 19.2 L429.0 21.8 L430.9 19.8 L434.8 21.5 L438.7 18.9 L442.2 19.9 L445.1 28.8 L447.4 19.4 L451.2 23.0 L452.8 19.9 L455.3 20.1 L457.8 20.3 L459.4 30.7 L462.2 22.0 L463.9 20.7 L466.8 30.8 L470.4 20.2 L473.2 23.1 L475.7 25.1 L479.5 21.5 L483.0 20.5 L485.3 21.6 L488.9 20.8 L490.6 20.4 L493.1 22.8 L494.8 23.6 L496.8 21.0 L498.5 21.4 L501.9 23.2 L505.1 24.0 L507.7 24.3 L511.5 23.0 L513.7 22.6 L515.5 19.8 L517.7 21.1 L519.4 21.8 L520.9 19.5 L523.3 22.4 L526.3 20.0 L528.8 19.1 L531.7 20.7 L533.5 19.3 L536.7 20.6 L540.2 19.2 L544.0 19.3 L546.6 20.3 L549.4 19.8 L551.2 19.4 L552.8 18.9 L555.8 20.0 L558.3 18.6 L560.3 19.1 L563.6 18.7 L565.8 22.3 L569.4 19.7 L571.2 21.4 L572.8 17.9 L576.1 22.2 L579.6 19.3 L583.3 21.4 L585.7 18.5 L588.7 18.4 L591.0 18.1 L593.4 20.4 L595.9 28.9 L599.7 23.2 L602.6 24.7 L605.6 23.1 L607.8 17.9 L610.2 22.3 L613.5 20.3 L615.6 23.2 L619.0 24.2 L622.8 24.3 L626.1 21.9 L628.9 27.0 L632.8 21.5 L634.3 19.8 L637.5 27.6 L640.5 19.8 L643.7 22.2 L646.2 24.8 L648.4 20.7 L652.2 20.8 L655.6 19.9 L658.5 24.1 L661.8 21.2 L664.6 22.8 L666.9 22.9 L668.8 20.7 L671.7 21.3 L673.7 22.3 L676.9 21.3 L679.6 23.2 L681.9 22.6 L685.8 22.9 L689.4 21.9 L691.3 22.0 L693.2 22.1 L696.6 23.9 L700.1 24.5 L704.0 24.8 L705.8 22.6 L707.8 23.7 L711.0 24.3 L713.5 24.3 L715.3 24.7 L718.5 25.7 L722.4 24.5 L725.7 23.6 L728.4 25.1 L732.2 24.4 L734.9 28.4 L737.8 24.3 L741.5 25.2 L744.0 24.7 L745.7 23.7 L748.4 35.1 L750.9 33.0 L753.3 29.9 L756.7 23.8 L758.8 25.2 L761.6 23.1 L765.5 25.0 L767.2 24.8 L770.5 24.4 L772.9 28.8 L775.9 31.3 L779.0 21.8 L782.4 24.3 L786.0 28.7 L790.0 26.4 L791.9 25.4 L795.8 26.7 L798.3 21.5 L800.6 22.0 L802.5 20.7 L804.9 24.2 L806.9 21.3 L810.8 20.1 L812.9 22.3 L814.5 19.8 L816.7 20.0 L820.1 19.4 L824.0 18.3 L825.8 18.6 L828.2 18.7 L832.2 18.3 L834.3 18.5 L836.1 18.2 L837.7 17.6 L840.4 18.1 L842.1 16.4 L844.5 16.1 L846.8 17.3 L850.6 16.7 L853.9 19.4 L857.8 15.4 L861.7 15.4 L865.0 16.1 L868.8 15.4 L872.4 14.5 L875.1 15.9 L877.8 13.5 L880.1 15.2 L882.3 15.0 L885.6 14.9 L888.7 15.0 L890.8 14.8 L893.4 21.6 L895.3 13.9 L898.2 12.4 L901.7 16.0 L903.3 15.6 L906.6 16.8 L908.7 22.6 L910.3 16.7 L912.0 14.9 L915.7 17.0 L918.8 19.1 L922.2 12.8 L923.7 17.8 L927.5 13.5 L929.5 14.1 L931.5 12.6 L933.2 14.0 L936.4 12.3 L939.1 15.3 L942.0 16.5 L944.2 14.0 L947.9 14.4 L950.5 15.6 L952.7 12.8 L955.1 14.5 L958.2 14.9 L960.0 13.9 L961.7 14.6 L964.7 14.6 L967.2 14.3 L969.3 13.5 L971.0 14.3 L973.6 13.1 L975.8 14.9 L979.3 14.2 L981.1 13.7 L982.6 13.9 L984.4 15.3 L988.3 13.8 L991.7 14.7 L993.4 16.4 L996.0 14.9 L999.9 14.7 L1002.7 17.7 L1005.8 18.3 L1009.3 15.5 L1011.0 20.1 L1013.6 20.6 L1016.3 16.1 L1018.5 17.0 L1021.5 14.8 L1024.7 18.8 L1028.7 14.8 L1030.4 17.0 L1034.1 16.0 L1035.8 17.8 L1038.2 15.9 L1040.0 21.0 L1043.0 19.2 L1046.7 24.6 L1049.0 23.2 L1051.6 17.5 L1053.4 19.9 L1056.7 16.0 L1059.0 23.0 L1061.5 22.4 L1063.9 19.8 L1067.2 18.4 L1069.1 15.4 L1072.6 19.9 L1074.2 16.3 L1076.0 15.6 L1079.6 15.2 L1082.7 15.0 L1084.8 13.3 L1087.9 15.7 L1090.7 13.9 L1094.0 14.1 L1097.4 14.1 L1099.1 14.1 L1100.9 12.2 L1104.4 12.9 L1107.0 13.3 L1109.8 13.3 L1113.2 13.2 L1116.2 13.0 L1119.3 12.9 L1123.2 11.0 L1125.6 11.5 L1127.3 10.7 L1129.9 12.0 L1132.4 12.3 L1136.1 11.2 L1138.6 11.1 L1140.2 11.8 L1143.4 13.1 L1146.8 14.1 L1150.3 11.4 L1153.4 14.7 L1156.0 10.1 L1158.2 13.3 L1160.1 12.4 L1162.6 10.4 L1165.0 9.7 L1166.5 10.0 L1168.2 10.1 L1172.1 15.9 L1175.9 9.3 L1177.5 10.1 L1180.9 12.3 L1183.5 19.5 L1186.3 10.0 L1188.9 16.8 L1191.2 16.4 L1194.0 10.7 L1197.0 10.7 L1199.5 11.6 L1200 0Z%27/%3E%3C/svg%3E");
+  --brush: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 260 100%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0 L117.7 0.0 L117.7 1.7 L117.7 1.7 L117.7 2.6 L117.7 2.6 L117.7 3.5 L117.7 3.5 L117.7 4.5 L131.9 4.5 L131.9 6.4 L131.9 6.4 L131.9 8.3 L131.9 8.3 L131.9 9.2 L131.9 9.2 L131.9 10.7 L142.1 10.7 L142.1 11.8 L142.1 11.8 L142.1 13.4 L142.1 13.4 L142.1 14.8 L142.1 14.8 L142.1 15.6 L149.5 15.6 L149.5 17.7 L149.5 17.7 L149.5 18.7 L130.0 18.7 L130.0 20.9 L130.0 20.9 L130.0 22.7 L130.0 22.7 L130.0 24.3 L112.8 24.3 L112.8 25.4 L112.8 25.4 L112.8 27.2 L118.4 27.2 L118.4 28.8 L118.4 28.8 L118.4 30.6 L118.4 30.6 L118.4 31.9 L140.0 31.9 L140.0 32.8 L129.8 32.8 L129.8 34.6 L129.8 34.6 L129.8 36.3 L114.4 36.3 L114.4 37.2 L114.4 37.2 L114.4 38.6 L114.4 38.6 L114.4 40.4 L114.4 40.4 L114.4 41.4 L112.2 41.4 L112.2 42.8 L137.1 42.8 L137.1 44.9 L137.1 44.9 L137.1 46.3 L137.1 46.3 L137.1 47.8 L130.9 47.8 L130.9 49.7 L130.9 49.7 L130.9 51.1 L118.5 51.1 L118.5 52.7 L118.5 52.7 L118.5 54.6 L118.5 54.6 L118.5 56.2 L118.5 56.2 L118.5 57.5 L138.0 57.5 L138.0 59.2 L138.0 59.2 L138.0 60.8 L112.1 60.8 L112.1 61.9 L112.1 61.9 L112.1 63.1 L112.1 63.1 L112.1 64.5 L126.9 64.5 L126.9 66.1 L126.9 66.1 L126.9 68.0 L139.9 68.0 L139.9 69.1 L139.9 69.1 L139.9 70.7 L117.5 70.7 L117.5 72.0 L117.5 72.0 L117.5 73.5 L113.7 73.5 L113.7 75.7 L113.7 75.7 L113.7 77.2 L134.2 77.2 L134.2 78.8 L134.2 78.8 L134.2 79.6 L131.5 79.6 L131.5 80.6 L123.7 80.6 L123.7 82.4 L123.7 82.4 L123.7 83.6 L123.7 83.6 L123.7 85.7 L123.7 85.7 L123.7 87.0 L123.1 87.0 L123.1 88.5 L135.0 88.5 L135.0 90.5 L135.0 90.5 L135.0 92.1 L127.1 92.1 L127.1 93.1 L127.1 93.1 L127.1 95.0 L127.1 95.0 L127.1 97.0 L118.6 97.0 L118.6 98.0 L118.6 98.0 L118.6 100.0 L117.2 100.0 L117.2 100 L0 100Z%27/%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; }
+body {
+  margin: 0; color: var(--paper); font-family: var(--serif); font-size: 18px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: rgb(36 51 255 / .85); color: var(--paper); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--klein); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- WebGL paint field ---------- */
+.gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; transform-origin: 50% 50%; }
+.gl-dim { position: fixed; inset: 0; z-index: 0; background: var(--pine); opacity: 0; pointer-events: none; }
+
+/* ---------- Cursor: a loaded brush ---------- */
+.cursor { display: none; }
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor .cursor {
+  display: flex; align-items: center; justify-content: center; position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none;
+  height: 16px; min-width: 16px; padding: 0; border-radius: 999px; background: var(--klein);
+  box-shadow: 0 0 0 1.5px rgb(var(--paper-rgb) / .55); will-change: transform;
+  transition: height .35s var(--ease-in), min-width .35s var(--ease-in), padding .35s var(--ease-in);
+}
+.cursor__label { font-family: var(--display); font-size: 13px; font-weight: 500; color: var(--paper); white-space: nowrap; max-width: 0; overflow: hidden; opacity: 0; transition: opacity .2s; }
+.cursor.is-label { height: 40px; min-width: 40px; padding: 0 18px; }
+.cursor.is-label .cursor__label { max-width: 200px; opacity: 1; transition-delay: .1s; }
+.cursor.is-down { height: 12px; min-width: 12px; }
+
+/* ---------- Intro: name reveal, then the page splits open ---------- */
+.intro { display: none; }
+.js:not(.no-intro) .intro { display: block; position: fixed; inset: 0; z-index: 100; }
+.intro__half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--pine); overflow: hidden; }
+.intro__half--top { top: 0; } .intro__half--bottom { bottom: 0; }
+.intro__frame { position: absolute; left: 0; right: 0; height: 100vh; height: 100dvh; display: grid; place-items: center; }
+.intro__half--top .intro__frame { top: 0; } .intro__half--bottom .intro__frame { bottom: 0; }
+.intro__wrap { position: relative; }
+.intro__name { font-family: var(--display); font-size: clamp(56px, 13vw, 210px); color: var(--paper); font-weight: 700; font-stretch: 75%; letter-spacing: -.01em; line-height: 1; white-space: nowrap; display: inline-block; }
+.js:not(.no-intro) .intro__name { visibility: hidden; } /* revealed by JS once letters sit below their masks */
+.intro__stroke { position: absolute; left: -2%; width: 104%; top: 88%; height: auto; overflow: visible; }
+.intro__hint { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font-family: var(--display); font-size: 13px; color: rgb(var(--paper-rgb) / .4); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 0 var(--gutter) clamp(40px, 8vh, 88px); }
+.hero__inner { transform-origin: 0 100%; }
+.hero__title { font-family: var(--display); font-weight: 500; font-size: clamp(42px, 7vw, 116px); line-height: .95; letter-spacing: -.045em; text-shadow: 0 16px 38px rgb(0 0 0 / .3); }
+.hero__title .line { display: block; }
+.hero__sub { margin-top: 26px; max-width: 34ch; font-size: clamp(17px, 1.3vw, 20px); color: rgb(var(--paper-rgb) / .72); text-shadow: 0 2px 18px rgb(0 0 0 / .45); }
+
+/* ---------- Sheets: sections laid over each other, each with a dry-brush top edge ---------- */
+.sheet { position: relative; }
+.sheet::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -46px; height: 48px; background: inherit; pointer-events: none;
+  -webkit-mask: var(--rag-top) center / 100% 100% no-repeat; mask: var(--rag-top) center / 100% 100% no-repeat;
+}
+.sheet--paper { z-index: 2; background: var(--paper); color: var(--pine); }
+.sheet--pine { z-index: 3; background: var(--pine); color: var(--paper); }
+.sheet--pine::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -46px; height: 48px; background: inherit; pointer-events: none;
+  -webkit-mask: var(--rag-bot) center / 100% 100% no-repeat; mask: var(--rag-bot) center / 100% 100% no-repeat;
+}
+.sheet__body { transform-origin: 50% 100%; }
+.sheet__dim { position: absolute; inset: -48px 0 0; background: var(--pine); opacity: 0; pointer-events: none; }
+.section { padding: clamp(96px, 16vh, 168px) var(--gutter); }
+
+/* Statement + handoff */
+.statement { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(40px, 6vw, 110px); align-items: center; }
+.statement__text { font-weight: 300; font-size: clamp(28px, 3.5vw, 56px); line-height: 1.16; letter-spacing: -.015em; max-width: 22ch; }
+
+.handoff { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 460px; justify-self: end; border-radius: 22px; overflow: hidden; box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 30px 60px -30px rgb(var(--pine-rgb) / .45); --split: 62%; }
+.handoff__layer { position: absolute; inset: 0; }
+.handoff__design { background: #DFE2DA; }
+.handoff__design svg { width: 100%; height: 100%; display: block; }
+.handoff__code { background: var(--pine); color: var(--paper); clip-path: inset(0 0 0 var(--split)); display: flex; align-items: center; justify-content: center; }
+.handoff__code pre { margin: 0; padding: 0; font-family: var(--mono); font-size: clamp(11px, 1vw, 14px); line-height: 1.75; color: rgb(var(--paper-rgb) / .9); }
+.handoff__code .k { color: #9AA1FF; } .handoff__code .p { color: rgb(var(--paper-rgb) / .45); } .handoff__code .s { color: #C7D4C0; }
+.handoff__tag { position: absolute; top: 16px; font-family: var(--display); font-size: 13px; font-weight: 500; }
+.handoff__design .handoff__tag { left: 18px; color: var(--klein); }
+.handoff__code .handoff__tag { right: 18px; color: rgb(var(--paper-rgb) / .7); }
+.handoff__handle { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; margin-left: -1px; background: var(--klein); pointer-events: none; }
+.handoff__handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 999px; background: var(--klein); box-shadow: 0 0 0 4px rgb(var(--paper-rgb) / .9); }
+.handoff input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.handoff:has(input:focus-visible) { outline: 2px solid var(--klein); outline-offset: 4px; }
+
+.practice { padding-top: 0; }
+/* 3D floor flythrough (JS adds .is-3d; without it the steps stay a plain three-column list) */
+.practice.is-3d { height: 100vh; height: 100svh; padding: 0; position: relative; overflow: hidden; background: var(--paper); z-index: 2; }
+.practice.is-3d .h2 { position: absolute; z-index: 2; top: clamp(56px, 11vh, 110px); left: var(--gutter); }
+.practice__stage { display: contents; }
+.practice.is-3d .practice__stage { display: block; position: absolute; inset: 0; perspective: 1000px; perspective-origin: 50% 12%; }
+.practice.is-3d .practice__floor { position: absolute; left: 0; right: 0; bottom: 20vh; width: min(1040px, 90vw); height: 0; margin: 0 auto; transform-style: preserve-3d; transform-origin: 50% 0; }
+.practice__track { display: contents; }
+.practice.is-3d .practice__track { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 0; transform-style: preserve-3d; }
+.practice.is-3d .practice__track::before {   /* the floor itself: a faint drafting grid that fades into the distance */
+  content: ""; position: absolute; left: -120vw; right: -120vw; bottom: -60vh; height: 420vh; pointer-events: none;
+  background-image: linear-gradient(rgb(var(--pine-rgb) / .08) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--pine-rgb) / .08) 1px, transparent 1px);
+  background-size: 72px 72px; background-position: center bottom;
+  -webkit-mask-image: linear-gradient(to top, #000 25%, transparent 80%); mask-image: linear-gradient(to top, #000 25%, transparent 80%);
+}
+.practice.is-3d .steps { position: absolute; left: 0; right: 0; bottom: 0; height: 0; margin: 0; display: block; transform-style: preserve-3d; }
+.practice.is-3d .step { position: absolute; left: 0; width: 34%; bottom: 0; transform-origin: 50% 100%; border: 0; padding: 0 0 6px; }
+.practice.is-3d .step__n { color: var(--klein); font-size: clamp(72px, 8vw, 128px); }
+.practice.is-3d .step__t { margin-top: 12px; font-size: clamp(22px, 2vw, 28px); }
+.practice.is-3d .step p { max-width: 28ch; }
+.story { display: none; }
+.practice.is-3d .story { display: block; position: absolute; left: 42%; top: 22%; width: 55%; height: 70%; z-index: 1; pointer-events: none; }
+.h2 { font-family: var(--display); font-weight: 500; font-size: clamp(32px, 4vw, 60px); line-height: 1; letter-spacing: -.035em; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3.5vw, 56px); margin-top: clamp(40px, 6vh, 72px); }
+.step { border-top: 1px solid rgb(var(--pine-rgb) / .18); padding-top: 22px; }
+.step__n { font-family: var(--display); font-weight: 300; font-stretch: 75%; font-size: clamp(56px, 6vw, 96px); line-height: .85; letter-spacing: -.04em; color: rgb(var(--pine-rgb) / .3); }
+.step__t { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -.02em; margin-top: 28px; }
+.step p { margin-top: 10px; max-width: 32ch; color: rgb(var(--pine-rgb) / .74); }
+
+/* ---------- Work: sticky stack of cards ---------- */
+.work { padding-bottom: clamp(80px, 14vh, 140px); }
+.work__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(40px, 7vh, 80px); }
+.work__note { max-width: 36ch; color: rgb(var(--paper-rgb) / .6); font-style: italic; }
+.stack { display: grid; gap: 7vh; }
+.card {
+  position: sticky; top: 11vh; height: min(76vh, 660px); display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px;
+  padding: 14px; border-radius: 30px; background: var(--pine-2); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 -20px 50px -20px rgb(0 0 0 / .5);
+  transform-origin: 50% 0; cursor: pointer;
+}
+.card__media { position: relative; border-radius: 20px; overflow: hidden; background: #2A3631; }
+.card__cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-in); }
+.card__cover--base { filter: grayscale(1) brightness(.88); }
+.card__cover--hover {
+  -webkit-mask: var(--brush) no-repeat; mask: var(--brush) no-repeat;
+  -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0;
+  transition: -webkit-mask-position .95s var(--ease-in), mask-position .95s var(--ease-in), transform 1.1s var(--ease-in);
+}
+.card:hover .card__cover--hover, .card:focus-visible .card__cover--hover { -webkit-mask-position: 0 0; mask-position: 0 0; }
+.card:hover .card__cover { transform: scale(1.03); }
+@media (hover: none) { .card__cover--hover { -webkit-mask: none; mask: none; } }
+.card__info { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(14px, 2vw, 28px); }
+.card__tag { display: inline-block; font-family: var(--display); font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgb(var(--paper-rgb) / .22); color: rgb(var(--paper-rgb) / .7); }
+.card__tag + .card__title { margin-top: 22px; }
+.card__title { font-family: var(--display); font-weight: 600; font-stretch: 75%; font-size: clamp(48px, 6vw, 104px); line-height: .85; letter-spacing: -.03em; }
+.card__desc { margin-top: 18px; max-width: 30ch; color: rgb(var(--paper-rgb) / .75); }
+.card__meta { margin-top: 18px; font-family: var(--display); font-size: 14px; color: rgb(var(--paper-rgb) / .5); }
+.card__shade { position: absolute; inset: 0; border-radius: inherit; background: var(--pine); opacity: 0; pointer-events: none; }
+
+/* ---------- Case study overlay (opened from a card) ---------- */
+.case { position: fixed; inset: 0; z-index: 150; overflow-y: auto; overscroll-behavior: contain; visibility: hidden; }
+.case.is-open { visibility: visible; }
+.case__bg { position: fixed; inset: 0; background: var(--pine); opacity: 0; }
+.case__img { position: fixed; object-fit: cover; z-index: 1; }
+.case__close {
+  position: fixed; top: 20px; right: var(--gutter); z-index: 3; padding: 12px 20px; border-radius: 999px; font-family: var(--display); font-size: 14px;
+  background: rgb(var(--pine-rgb) / .55); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 0 0 1px rgb(255 255 255 / .08); opacity: 0;
+}
+.case__content { position: relative; z-index: 2; padding: calc(72vh + 56px) var(--gutter) 140px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); }
+.case__title { font-family: var(--display); font-weight: 600; font-stretch: 75%; font-size: clamp(64px, 9vw, 160px); line-height: .82; letter-spacing: -.03em; }
+.case__facts { margin-top: 32px; display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; font-family: var(--display); font-size: 15px; }
+.case__facts dt { color: rgb(var(--paper-rgb) / .5); }
+.case__body p { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.6; max-width: 38ch; color: rgb(var(--paper-rgb) / .82); }
+.case__body p + p { margin-top: 1.1em; }
+.case__body .case__lede { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.3; color: var(--paper); }
+
+/* ---------- Footer: the page lifts off, the ice freezes over, and a warm room waits behind it ---------- */
+.footer { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.footer__mega {
+  position: relative; z-index: 1; margin-bottom: -.2em; text-align: center; pointer-events: none;
+  font-family: var(--display); font-weight: 700; font-stretch: 75%; font-size: 15.5vw; line-height: .8; letter-spacing: -.03em; white-space: nowrap; color: var(--paper);
+}
+.ice {
+  --frost: 1; --crack: 0;
+  position: relative; z-index: 2; margin: 0 clamp(8px, 1.2vw, 18px) clamp(8px, 1.2vw, 18px);
+  min-height: clamp(460px, 62svh, 620px); border-radius: clamp(22px, 2.4vw, 36px); overflow: hidden;
+  box-shadow: 0 30px 80px rgb(0 0 0 / .35);
+}
+/* The ice is one frosted layer clipped to the blocks still standing. Nothing inside it uses mix-blend-mode:
+   that would isolate it and the backdrop blur would then see nothing behind it. */
+.ice__frost, .shard {
+  -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .11 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgb(32 46 42 / .55) 0%, rgb(var(--pine-rgb) / .78) 100%);   /* light enough that the room shows through */
+}
+.ice__frost { position: absolute; inset: 0; z-index: 1; }
+.ice__cracks { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.ice__cracks path { stroke: rgb(255 255 255 / .3); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: var(--crack); }
+.ice__cracks .fresh { stroke: rgb(255 255 255 / .85); stroke-dasharray: none; fill: none; }
+.ice__content {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; color: var(--paper);
+  display: flex; flex-direction: column; justify-content: space-between; padding: clamp(28px, 4vw, 56px); padding-top: calc(clamp(28px, 4vw, 56px) + 4vw);
+}
+.ice__content a, .ice__content button { pointer-events: auto; }
+/* Frost creeps up from the bottom edge as it forms. */
+.ice > .ice__frost, .ice > .ice__cracks, .ice > .ice__content {
+  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--frost) * 130% - 30%), transparent calc(var(--frost) * 130%));
+  mask-image: linear-gradient(to top, #000 calc(var(--frost) * 130% - 30%), transparent calc(var(--frost) * 130%));
+}
+.shard { position: absolute; inset: 0; z-index: 4; pointer-events: none; will-change: transform, opacity; }
+/* When the whole sheet goes, dozens of shards fall at once: skip the live blur on those to keep it smooth. */
+.shard--lite { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, rgb(52 66 61 / .94), rgb(var(--pine-rgb) / .96)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+.ice.is-open > .ice__frost, .ice.is-open > .ice__cracks, .ice.is-open > .ice__content { display: none; }
+.ice__top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.ice__ask { font-family: var(--display); font-weight: 500; font-size: clamp(28px, 3.3vw, 52px); line-height: 1.02; letter-spacing: -.035em; max-width: 16ch; }
+.ice__links { list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.7; }
+.ice__links a, .den__bar a, .dota__link { background: linear-gradient(var(--klein), var(--klein)) left bottom / 0 2px no-repeat; transition: background-size .35s var(--ease-in); padding-bottom: 2px; }
+.ice__links a:hover, .den__bar a:hover, .dota__link:hover { background-size: 100% 2px; }
+.ice__base { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-family: var(--display); font-size: 13px; color: rgb(var(--paper-rgb) / .6); margin-top: 48px; }
+.ice__break, .den__freeze { appearance: none; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 99px; padding: 8px 16px; border: 1px solid currentColor; }
+.ice__break { color: var(--paper); border-color: rgb(var(--paper-rgb) / .35); }
+.ice__break:not(:focus-visible) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* keyboard way in; the ice itself is the invitation */
+
+/* The room behind the ice: music, books, Dota. Lit paper against the cold glass. */
+.den {
+  position: absolute; inset: 0; z-index: 0; background: var(--paper); color: var(--pine);
+  padding: clamp(28px, 3.4vw, 52px); display: grid; align-items: start;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .75fr); grid-template-rows: auto 1fr auto;
+  gap: clamp(20px, 2.4vw, 32px) clamp(24px, 3.4vw, 56px);
+}
+.ice.is-open .den { position: relative; inset: auto; min-height: inherit; }
+.den__title { grid-column: 1 / -1; font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3vw, 48px); line-height: 1; letter-spacing: -.035em; outline: none; }
+.den__h { font-family: var(--display); font-weight: 500; font-size: 15px; color: rgb(var(--pine-rgb) / .6); margin: 0 0 14px; }
+.den__player { display: block; width: 100%; border: 0; border-radius: 12px; background: rgb(var(--pine-rgb) / .08); }
+.shelf { display: flex; align-items: flex-end; gap: 6px; height: 214px; padding: 0 6px; border-bottom: 3px solid var(--pine); }
+.spine {
+  appearance: none; border: 0; cursor: pointer; writing-mode: vertical-rl; text-align: start; display: flex; align-items: center;
+  width: auto; min-width: 40px; padding: 14px 10px; border-radius: 3px 3px 1px 1px; font-family: var(--display); font-weight: 500; font-size: 13px; letter-spacing: -.01em;
+  background: var(--pine); color: var(--paper); transition: transform .35s var(--ease-in); box-shadow: inset -4px 0 0 rgb(0 0 0 / .12);
+}
+.spine:hover, .spine:focus-visible { transform: translateY(-8px); }
+.spine.is-reading { transform: rotate(-8deg); transform-origin: 0 100%; margin-left: 16px; background: var(--klein); }
+.spine.is-reading:hover, .spine.is-reading:focus-visible { transform: rotate(-8deg) translateY(-8px); }
+/* A pulled book leaves its gap on the shelf; the rest step back while its cover faces you. */
+.shelf { position: relative; }
+.shelf .spine { transition: transform .35s var(--ease-in), opacity .3s; }
+.shelf.is-out .spine { opacity: .4; }
+.shelf.is-out .spine.is-on { opacity: 0; }
+.book {
+  appearance: none; border: 0; padding: 0; cursor: pointer; position: absolute; z-index: 2; left: 50%; bottom: 6px;
+  width: 136px; height: 204px; margin-left: -68px; overflow: hidden; border-radius: 2px 5px 5px 2px;
+  font-family: var(--display); font-weight: 500; font-size: 19px; line-height: 1.05; letter-spacing: -.02em; text-align: left;
+  box-shadow: 0 28px 44px -14px rgb(0 0 0 / .5), 0 2px 6px rgb(0 0 0 / .2);
+}
+.book[hidden] { display: none; }
+.book img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.book span { display: block; padding: 20px 16px; }
+.book::after { content: ''; position: absolute; inset: 0; pointer-events: none;   /* the hinge where the cover folds */
+  background: linear-gradient(90deg, rgb(0 0 0 / .28), transparent 5%, rgb(255 255 255 / .14) 6.5%, transparent 10%); }
+.shelf__cap { margin-top: 16px; font-size: 17px; line-height: 1.45; max-width: 34ch; color: rgb(var(--pine-rgb) / .82); min-height: 3em; }
+.dota__rank { font-family: var(--display); font-weight: 600; font-stretch: 75%; font-size: clamp(48px, 4.6vw, 76px); line-height: .9; letter-spacing: -.02em; color: var(--klein); }
+.dota__as { margin-top: 10px; font-size: 17px; color: rgb(var(--pine-rgb) / .82); }
+.dota__form { margin-top: 16px; font-family: var(--display); font-size: 14px; }
+.dota__form i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; border: 1.5px solid var(--klein); }
+.dota__form i.w { background: var(--klein); }
+.dota__form span { display: block; margin-top: 8px; color: rgb(var(--pine-rgb) / .7); }
+.dota__link { display: inline-block; margin-top: 18px; font-family: var(--display); font-size: 15px; }
+.den__bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-top: 18px; border-top: 1px solid rgb(var(--pine-rgb) / .15); font-family: var(--display); font-size: 15px; }
+.den__links { display: flex; gap: 24px; list-style: none; margin: 0 auto 0 0; padding: 0; }
+
+
+/* ---------- Write to me: a paper sheet that rises over the page ---------- */
+.write { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(720px, 100%); max-width: none; max-height: 92svh; overflow: auto;
+  border: 0; padding: clamp(28px, 4vw, 48px); border-radius: 28px 28px 0 0; background: var(--paper); color: var(--pine); }
+.write::backdrop { background: rgb(var(--pine-rgb) / .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.has-cursor .write, .has-cursor .write * { cursor: auto !important; }
+.has-cursor .write input, .has-cursor .write textarea { cursor: text !important; }
+.has-cursor .write button { cursor: pointer !important; }
+.has-cursor:has(.write[open]) .cursor { opacity: 0; }   /* the blob would sit under the sheet */
+.write__head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.write__h { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3vw, 44px); line-height: 1; letter-spacing: -.035em; }
+.write__lede { margin-top: 10px; font-size: 17px; line-height: 1.45; color: rgb(var(--pine-rgb) / .75); }
+.write__form { display: grid; gap: 18px; margin-top: 28px; }
+.write__form[hidden], .write__done[hidden] { display: none; }
+.write label { display: grid; gap: 6px; font-family: var(--display); font-size: 14px; color: rgb(var(--pine-rgb) / .7); }
+.write input, .write textarea { font: 17px/1.45 var(--serif); color: var(--pine); background: #E9ECE4; border: 1px solid rgb(var(--pine-rgb) / .18); border-radius: 10px; padding: 12px 14px; width: 100%; resize: vertical; }
+.write input:focus-visible, .write textarea:focus-visible { outline: 2px solid var(--klein); outline-offset: 1px; }
+.write__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.write__row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.write__send { appearance: none; border: 0; border-radius: 99px; padding: 13px 24px; background: var(--klein); color: #fff; font: 500 16px var(--display); }
+.write__send:disabled { opacity: .6; }
+.write__close { appearance: none; background: none; border: 0; font: 500 15px var(--display); color: var(--pine); padding: 8px 4px; text-decoration: underline; text-underline-offset: 4px; }
+.write__status { font-size: 16px; line-height: 1.4; }
+.write__done { margin-top: 28px; }
+
+@media (max-width: 860px) {
+  .statement { grid-template-columns: 1fr; }
+  .handoff { justify-self: start; max-width: 420px; }
+  .steps { grid-template-columns: 1fr; }
+  .practice.is-3d .step { width: 100%; }
+  .practice.is-3d .story { left: 5%; width: 90%; top: 17%; height: 34%; }
+  .card { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; height: min(78vh, 640px); }
+  .card__info { padding: 10px 8px 6px; gap: 10px; }
+  .card__tag { display: none; }
+  .card__desc { margin-top: 8px; }
+  .case__content { grid-template-columns: 1fr; padding-top: calc(52vh + 40px); }
+  .den { grid-template-columns: 1fr; }
+  .den__books { order: 1; } .den__dota { order: 2; } .den__music { order: 3; } .den__bar { order: 4; }   /* the spines and rank are what show through the ice on a phone */
+  .ice:not(.is-open) .den { overflow: hidden; }
+}
+</style>
+</head>
+<body>
+
+<canvas class="gl" aria-hidden="true"></canvas>
+<div class="gl-dim" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+<div class="intro" aria-hidden="true">
+  <div class="intro__half intro__half--top"><div class="intro__frame"><div class="intro__wrap">
+    <span class="intro__name">Zaryab Hassan</span>
+    <svg class="intro__stroke" viewBox="0 0 600 40" fill="none"><path d="M6 24 C 110 8, 210 36, 320 21 S 500 6, 594 20" stroke="#2433FF" stroke-width="10" stroke-linecap="round"/></svg>
+  </div></div></div>
+  <div class="intro__half intro__half--bottom"><div class="intro__frame"><div class="intro__wrap">
+    <span class="intro__name">Zaryab Hassan</span>
+    <svg class="intro__stroke" viewBox="0 0 600 40" fill="none"><path d="M6 24 C 110 8, 210 36, 320 21 S 500 6, 594 20" stroke="#2433FF" stroke-width="10" stroke-linecap="round"/></svg>
+  </div></div></div>
+  <p class="intro__hint">Click to skip</p>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <div class="hero__inner">
+      <h1 class="hero__title"><span class="sr-only">Zaryab Hassan. </span><span class="line">I design products,</span><span class="line">then I build them.</span></h1>
+      <p class="hero__sub">A full-stack engineer working on the product side: from the first sketch of an idea to the code that ships it.</p>
+    </div>
+  </section>
+
+  <div class="sheet sheet--paper">
+    <div class="sheet__body">
+      <section class="section statement" id="about" aria-label="About">
+        <p class="statement__text">Most products lose something between the design file and the pull request. I work on both sides of that handoff, so an idea reaches production the way it was drawn.</p>
+
+        <div class="handoff" data-cursor="Drag">
+          <div class="handoff__layer handoff__design" aria-hidden="true">
+            <svg viewBox="0 0 400 500" font-family="Bricolage Grotesque, sans-serif">
+              <defs>
+                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2433FF" stroke-opacity=".08"/></pattern>
+              </defs>
+              <rect width="400" height="500" fill="url(#grid)"/>
+              <!-- the component, as drawn -->
+              <rect x="60" y="130" width="280" height="250" rx="18" fill="#F1F2EC" stroke="#17201C" stroke-opacity=".14"/>
+              <circle cx="108" cy="178" r="24" fill="#17201C" fill-opacity=".82"/>
+              <text x="84" y="246" font-size="22" font-weight="600" fill="#17201C" letter-spacing="-.4">Table for two</text>
+              <text x="84" y="272" font-size="14" fill="#17201C" fill-opacity=".6">Friday, 8:00 pm</text>
+              <rect x="84" y="308" width="232" height="48" rx="24" fill="#17201C"/>
+              <text x="200" y="337" font-size="14" font-weight="500" fill="#D5D8CF" text-anchor="middle">Book a table</text>
+              <!-- redlines -->
+              <g stroke="#2433FF" stroke-width="1" fill="#2433FF" font-size="11">
+                <line x1="60" y1="112" x2="84" y2="112"/><line x1="60" y1="106" x2="60" y2="118"/><line x1="84" y1="106" x2="84" y2="118"/>
+                <text x="66" y="102" stroke="none">24</text>
+                <line x1="84" y1="130" x2="84" y2="380" stroke-dasharray="3 3" stroke-opacity=".5"/>
+                <line x1="316" y1="130" x2="316" y2="380" stroke-dasharray="3 3" stroke-opacity=".5"/>
+                <line x1="148" y1="154" x2="148" y2="202"/><line x1="142" y1="154" x2="154" y2="154"/><line x1="142" y1="202" x2="154" y2="202"/>
+                <text x="156" y="182" stroke="none">48</text>
+                <line x1="352" y1="284" x2="352" y2="308"/><line x1="346" y1="284" x2="358" y2="284"/><line x1="346" y1="308" x2="358" y2="308"/>
+                <text x="362" y="300" stroke="none">24</text>
+                <line x1="84" y1="372" x2="316" y2="372" stroke-opacity=".5"/>
+                <text x="186" y="398" stroke="none">232</text>
+              </g>
+            </svg>
+            <span class="handoff__tag">Design file</span>
+          </div>
+          <div class="handoff__layer handoff__code" aria-hidden="true">
+<pre><span class="p">&lt;</span><span class="k">Card</span> padding<span class="p">={</span>24<span class="p">}&gt;</span>
+  <span class="p">&lt;</span><span class="k">Avatar</span> size<span class="p">={</span>48<span class="p">} /&gt;</span>
+  <span class="p">&lt;</span><span class="k">Title</span><span class="p">&gt;</span><span class="s">Table for two</span><span class="p">&lt;/</span><span class="k">Title</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="k">Meta</span><span class="p">&gt;</span><span class="s">Friday, 8:00 pm</span><span class="p">&lt;/</span><span class="k">Meta</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="k">Button</span> mt<span class="p">={</span>24<span class="p">}</span> full<span class="p">&gt;</span>
+    <span class="s">Book a table</span>
+  <span class="p">&lt;/</span><span class="k">Button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="k">Card</span><span class="p">&gt;</span></pre>
+            <span class="handoff__tag">Pull request</span>
+          </div>
+          <div class="handoff__handle" aria-hidden="true"></div>
+          <input type="range" min="0" max="100" value="62" aria-label="Compare the design file with the code: drag to move between them">
+        </div>
+      </section>
+
+      <section class="section practice" aria-labelledby="practice-h">
+        <h2 class="h2" id="practice-h">How a project moves</h2>
+        <div class="practice__stage"><div class="practice__floor"><div class="practice__track">
+        <ol class="steps">
+          <li class="step"><div class="step__n" aria-hidden="true">1</div><h3 class="step__t">Idea</h3><p>Find the real problem. Talk to the people who have it, and agree on what success looks like before anything is drawn.</p></li>
+          <li class="step"><div class="step__n" aria-hidden="true">2</div><h3 class="step__t">Design</h3><p>Shape it in flows and screens. Test the rough version early, while changing it is still cheap.</p></li>
+          <li class="step"><div class="step__n" aria-hidden="true">3</div><h3 class="step__t">Build</h3><p>Ship it in code I'd be glad to maintain: typed, tested, deployed, and measured once it's live.</p></li>
+        </ol>
+        </div></div></div>
+        <canvas class="story" aria-hidden="true"></canvas>
+      </section>
+    </div>
+    <div class="sheet__dim" aria-hidden="true"></div>
+  </div>
+
+  <section class="sheet sheet--pine section work" id="work" aria-labelledby="work-h">
+    <div class="work__head">
+      <h2 class="h2" id="work-h">Selected work</h2>
+      <p class="work__note">These four are samples, standing in until the real case studies are written up.</p>
+    </div>
+    <div class="stack">
+      <article class="card" tabindex="0" role="button" data-cursor="Open" data-seed="1.3" data-theme="1"
+        data-title="Atlas" data-desc="A restaurant booking flow, redesigned and rebuilt end to end." data-role="Research, product design, front end" data-stack="Figma, React, Node" data-year="2026">
+        <div class="card__media"><img class="card__cover card__cover--base" alt=""><img class="card__cover card__cover--hover" alt=""></div>
+        <div class="card__info"><div><span class="card__tag">Sample</span><h3 class="card__title">Atlas</h3><p class="card__desc">A restaurant booking flow, redesigned and rebuilt end to end.</p></div><p class="card__meta">Figma, React, Node. 2026</p></div>
+        <div class="card__shade"></div>
+      </article>
+      <article class="card" tabindex="0" role="button" data-cursor="Open" data-seed="2.6" data-theme="0"
+        data-title="Kiln" data-desc="An operations dashboard for a small manufacturing team." data-role="Product design, full stack" data-stack="Figma, Next.js, Postgres" data-year="2025">
+        <div class="card__media"><img class="card__cover card__cover--base" alt=""><img class="card__cover card__cover--hover" alt=""></div>
+        <div class="card__info"><div><span class="card__tag">Sample</span><h3 class="card__title">Kiln</h3><p class="card__desc">An operations dashboard for a small manufacturing team.</p></div><p class="card__meta">Figma, Next.js, Postgres. 2025</p></div>
+        <div class="card__shade"></div>
+      </article>
+      <article class="card" tabindex="0" role="button" data-cursor="Open" data-seed="4.1" data-theme="1"
+        data-title="Tidewater" data-desc="A mobile app that helps sailors log trips and share routes." data-role="Product design, mobile" data-stack="Figma, React Native, Supabase" data-year="2025">
+        <div class="card__media"><img class="card__cover card__cover--base" alt=""><img class="card__cover card__cover--hover" alt=""></div>
+        <div class="card__info"><div><span class="card__tag">Sample</span><h3 class="card__title">Tidewater</h3><p class="card__desc">A mobile app that helps sailors log trips and share routes.</p></div><p class="card__meta">Figma, React Native, Supabase. 2025</p></div>
+        <div class="card__shade"></div>
+      </article>
+      <article class="card" tabindex="0" role="button" data-cursor="Open" data-seed="5.7" data-theme="0"
+        data-title="Margin" data-desc="A design system and its documentation site, shared by three product teams." data-role="Design systems, front end" data-stack="Figma, Astro, Storybook" data-year="2024">
+        <div class="card__media"><img class="card__cover card__cover--base" alt=""><img class="card__cover card__cover--hover" alt=""></div>
+        <div class="card__info"><div><span class="card__tag">Sample</span><h3 class="card__title">Margin</h3><p class="card__desc">A design system and its documentation site, shared by three product teams.</p></div><p class="card__meta">Figma, Astro, Storybook. 2024</p></div>
+        <div class="card__shade"></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="footer__mega" aria-hidden="true">Zaryab Hassan</div>
+  <div class="ice">
+    <section class="den" aria-labelledby="den-h" inert>
+      <h2 class="den__title" id="den-h" tabindex="-1">Off the clock</h2>
+      <div class="den__music">
+        <h3 class="den__h">On repeat</h3>
+        <iframe class="den__player" title="Spotify playlist: Exquisite Music" height="352" loading="lazy"
+          data-src="https://open.spotify.com/embed/playlist/1dnaitU5H8EzK7V2vPyXnt?utm_source=generator&amp;theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <div class="den__books">
+        <h3 class="den__h">On the shelf</h3>
+        <div class="shelf">
+          <button class="spine is-reading" style="height:188px" data-cover="covers/felice.jpg" data-book="Letters to Felice, Franz Kafka. Reading it now.">Letters to Felice</button>
+          <button class="spine" style="height:200px;background:#3B4A42" data-book="The Art of Psychology. Read.">The Art of Psychology</button>
+          <button class="spine" style="height:172px" data-cover="covers/mockingbird.jpg" data-book="To Kill a Mockingbird, Harper Lee. Read.">To Kill a Mockingbird</button>
+          <button class="spine" style="height:184px;background:#B9BEB2;color:var(--pine)" data-cover="covers/babylon.jpg" data-book="The Richest Man in Babylon, George S. Clason. Read.">The Richest Man in Babylon</button>
+          <button class="spine" style="height:196px;background:#E9ECE4;color:var(--pine);box-shadow:inset 0 0 0 1px rgb(23 32 28 / .2)" data-cover="covers/subtle-art.jpg" data-book="The Subtle Art of Not Giving a F*ck, Mark Manson. Read.">The Subtle Art of Not Giving a F*ck</button>
+          <button class="book" hidden data-cursor="Put back"></button>
+        </div>
+        <p class="shelf__cap" aria-live="polite">I lean toward Dostoevsky, philosophy and abstraction. Right now it’s Kafka’s letters to Felice.</p>
+      </div>
+      <div class="den__dota dota" data-id="1145934966">
+        <h3 class="den__h">In Dota</h3>
+        <p class="dota__rank">Legend III</p>
+        <p class="dota__as">Playing as Radhan</p>
+        <p class="dota__form" hidden></p>
+        <a class="dota__link" href="https://www.dotabuff.com/players/1145934966" target="_blank" rel="noopener" data-cursor="Visit">Full profile on Dotabuff</a>
+      </div>
+      <div class="den__bar">
+        <ul class="den__links">
+          <li><a href="#write" data-write data-cursor="Write">Write to me</a></li>
+          <li><a href="https://github.com/Zaryabk11" target="_blank" rel="noopener" data-cursor="Visit">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/Zaryab-Hassan99" target="_blank" rel="noopener" data-cursor="Visit">LinkedIn</a></li>
+        </ul>
+        <button class="den__freeze" data-cursor="Freeze">Freeze it over</button>
+        <a href="#top" data-cursor="Up">Back to top</a>
+      </div>
+    </section>
+    <div class="ice__frost" data-cursor="Break" aria-hidden="true"></div>
+    <svg class="ice__cracks" aria-hidden="true" preserveAspectRatio="none"></svg>
+    <div class="ice__content">
+      <div class="ice__top">
+        <h2 class="ice__ask">Have an idea that needs designing and building?</h2>
+        <ul class="ice__links">
+          <li><a href="#write" data-write data-cursor="Write">Write to me</a></li>
+          <li><a href="https://github.com/Zaryabk11" target="_blank" rel="noopener" data-cursor="Visit">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/Zaryab-Hassan99" target="_blank" rel="noopener" data-cursor="Visit">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="ice__base"><span>© 2026 Zaryab Hassan</span><button class="ice__break" data-cursor="Break">Break the ice</button><a href="#top" data-cursor="Up">Back to top</a></div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="write" aria-labelledby="write-h" data-lenis-prevent>
+  <div class="write__head"><h2 class="write__h" id="write-h">Write to me</h2><button type="button" class="write__close">Close</button></div>
+  <p class="write__lede">Tell me about the idea. I’ll reply to the email you leave here.</p>
+  <form class="write__form" data-sitekey="0x4AAAAAAG4JChyLe3FyYamZ">
+    <label>Your email<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+    <label>Subject<input name="subject" required maxlength="150"></label>
+    <label>Message<textarea name="message" required minlength="2" maxlength="5000" rows="6"></textarea></label>
+    <div class="write__trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="write__check"></div>
+    <div class="write__row"><button class="write__send" type="submit">Send message</button><p class="write__status" role="status"></p></div>
+  </form>
+  <div class="write__done" hidden><p class="write__h">Sent.</p><p class="write__lede"></p></div>
+</dialog>
+
+<div class="case" role="dialog" aria-modal="true" aria-labelledby="case-title" data-lenis-prevent>
+  <div class="case__bg"></div>
+  <button class="case__close" data-cursor="Close">Close</button>
+  <div class="case__content">
+    <div>
+      <h2 class="case__title" id="case-title"></h2>
+      <dl class="case__facts">
+        <dt>Role</dt><dd data-f="role"></dd>
+        <dt>Stack</dt><dd data-f="stack"></dd>
+        <dt>Year</dt><dd data-f="year"></dd>
+      </dl>
+    </div>
+    <div class="case__body">
+      <p class="case__lede" data-f="desc"></p>
+      <p>This is a sample project. In the real version, this page tells the story in three parts: the problem and who had it, the design decisions with the actual Figma frames, and the shipped build with the code choices behind it.</p>
+      <p>Each section can open with its own image the same way this one did, so the whole case study reads like one continuous move from sketch to production.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= WebGL: gestural brush strokes ================= */
+  var FS = [
+    'precision highp float;',
+    'uniform vec2 uRes; uniform float uTime, uProg, uScroll, uSeed, uTheme; uniform vec2 uMouse, uVel;',
+    'const vec3 PINE = vec3(.090,.125,.110); const vec3 PAPER = vec3(.835,.847,.812); const vec3 KLEIN = vec3(.141,.200,1.);',
+    'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }',
+    'float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);',
+    '  return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y); }',
+    'float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<4;i++){ v+=a*noise(p); p=p*2.03+17.; a*=.5; } return v; }',
+    // One stroke: bent path, pressure taper, bristle streaks, ragged edge, dry-brush tail, animated paint front.
+    'vec4 brush(vec2 p, vec2 a, vec2 b, float bend, float w, float seed, float prog){',
+    '  vec2 ab=b-a; float L=length(ab); vec2 d=ab/L; vec2 n=vec2(-d.y,d.x);',
+    '  vec2 ap=p-a; float t=dot(ap,d)/L; float tc=clamp(t,0.,1.);',
+    '  float s=dot(ap,n) - bend*sin(tc*3.14159);',
+    '  float press=(.5+.5*sin(tc*3.14159)) * (.8+.4*noise(vec2(tc*3.+seed, seed*1.7)));',
+    '  float x=s/(w*press+1e-4); float along=t*L;',
+    '  float b1=noise(vec2(along*5., x*9.+seed*13.));',
+    '  float b2=noise(vec2(along*26., x*40.+seed*5.));',
+    '  float edge=1.-smoothstep(.7, 1., abs(x)+(b2-.5)*.45+(b1-.5)*.2);',
+    '  float caps=smoothstep(-.01,.05,t)*(1.-smoothstep(.96,1.03,t));',
+    '  float dry=smoothstep(.4,1.,t)*.8 + smoothstep(.75,1.,abs(x))*.3;',
+    '  float fill=smoothstep(dry-.07, dry+.07, b2*.55+b1*.45);',
+    '  float front=1.-smoothstep(prog-.05, prog, t+(b1-.5)*.06);',
+    '  return vec4(vec3(.8+.3*b1+.14*(b2-.5)), edge*caps*fill*front);',
+    '}',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy/uRes; float asp=uRes.x/uRes.y; vec2 p=vec2(uv.x*asp, uv.y);',
+    '  float th=uTheme;',
+    '  if (uSeed > 0.) {',                                                          // a different composition per cover
+    '    vec2 c=vec2(.5*asp,.5); float a=uSeed*1.7; mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));',
+    '    p = R*(p-c)*(1.05+.15*sin(uSeed*3.)) + c + vec2(sin(uSeed)*.15, cos(uSeed*1.3)*.1);',
+    '  }',
+    '  p.y += uScroll*.12;',
+    '  vec2 dm=p-uMouse; p -= uVel*exp(-dot(dm,dm)/.02);',                       // the cursor smears wet paint
+    '  p += .012*(vec2(noise(p*1.6+uTime*.05), noise(p*1.6+9.-uTime*.04))-.5)*2.;', // slow breathing
+    '  float g=fbm(p*2.2+3.);',
+    '  vec3 col = mix(mix(PINE*.78, PINE*1.3, g), mix(PAPER*.93, PAPER*1.03, g), th);',
+    '  col *= .95+.07*noise(gl_FragCoord.xy*.33);',                               // canvas tooth
+    '  vec4 r;',
+    '  #define S(ax,ay,bx,by,bend,w,seed,delay,C) r=brush(p, vec2(ax*asp,ay), vec2(bx*asp,by), bend, w, seed, clamp((uProg-delay)*1.9,0.,1.06)); col=mix(col, (C)*r.rgb, r.a);',
+    '  S(.04,.98, 1.02,.46,  .08, .17, 1., .00, mix(PINE*1.55, vec3(.72,.75,.70), th))',
+    '  S(.56,1.06, 1.06,.58, -.05, .12, 2., .08, mix(PINE*.55, PINE, th))',
+    '  S(.30,.64, .70,1.03,  .03, .07, 7., .30, mix(vec3(.29,.34,.31), vec3(.52,.56,.52), th))',
+    '  S(.58,.20, .99,.90,   .10, .075,3., .20, KLEIN)',
+    '  S(.62,.93, .90,.50,  -.03, .03, 4., .45, mix(PAPER*.92, PINE*1.4, th))',
+    '  S(.24,.83, 1.03,.71,  .04, .012,5., .55, mix(PAPER*.75, PINE*1.8, th))',
+    '  S(.83,.36, .97,.21,   .02, .02, 6., .70, KLEIN)',
+    '  col += (hash(gl_FragCoord.xy + fract(uTime*7.)*100.)-.5)*.045;',             // film grain
+    '  col *= 1.-.28*pow(length(uv-.5)*1.25, 2.);',
+    '  gl_FragColor=vec4(col,1.);',
+    '}'
+  ].join('\n');
+
+  function makePainter(cv, keep) {
+    var gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: !!keep });
+    if (!gl) return null;
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position=vec4(a,0.,1.); }'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    var u = {};
+    ['uRes', 'uTime', 'uProg', 'uScroll', 'uSeed', 'uTheme', 'uMouse', 'uVel'].forEach(function (k) { u[k] = gl.getUniformLocation(pr, k); });
+    return function draw(o) {
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform2f(u.uRes, cv.width, cv.height);
+      gl.uniform1f(u.uTime, o.time || 0); gl.uniform1f(u.uProg, o.prog); gl.uniform1f(u.uScroll, o.scroll || 0);
+      gl.uniform1f(u.uSeed, o.seed || 0); gl.uniform1f(u.uTheme, o.theme || 0);
+      gl.uniform2f(u.uMouse, o.mx == null ? -9 : o.mx, o.my == null ? -9 : o.my);
+      gl.uniform2f(u.uVel, o.vx || 0, o.vy || 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  }
+
+  var canvas = document.querySelector('.gl');
+  var paint = { prog: 0 };
+  var mouse = { x: -9, y: -9, tx: -9, ty: -9, vx: 0, vy: 0 };
+  var draw = null, glActive = true;
+  try { draw = makePainter(canvas); } catch (e) { console.warn(e); }
+  if (!draw) canvas.style.display = 'none';
+
+  function resize() { var dpr = Math.min(devicePixelRatio || 1, 1.5); canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr); }
+  resize(); addEventListener('resize', resize);
+  if (draw && !reduce && matchMedia('(hover: hover)').matches) {
+    addEventListener('pointermove', function (e) { mouse.tx = e.clientX / innerHeight; mouse.ty = 1 - e.clientY / innerHeight; });
+  }
+  var t0 = performance.now();
+  (function frame(now) {
+    requestAnimationFrame(frame);
+    if (!draw || !glActive) return;
+    var px = mouse.x, py = mouse.y;
+    mouse.x += (mouse.tx - mouse.x) * .12; mouse.y += (mouse.ty - mouse.y) * .12;
+    if (px > -5) { mouse.vx = mouse.vx * .9 + (mouse.x - px) * .9; mouse.vy = mouse.vy * .9 + (mouse.y - py) * .9; }
+    draw({ time: reduce ? 0 : (now - t0) / 1000, prog: paint.prog, scroll: reduce ? 0 : Math.min(scrollY / innerHeight, 1.2),
+      mx: mouse.x, my: mouse.y, vx: mouse.vx, vy: mouse.vy });
+  })(t0);
+  if (draw && 'IntersectionObserver' in window) {
+    var seen = new Set();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+      glActive = seen.size > 0;
+    });
+    io.observe(document.querySelector('.hero')); io.observe(document.querySelector('.footer'));
+  }
+
+  /* Card covers: paintings from the same shader, one composition per project (stand-ins for real screenshots). */
+  (function covers() {
+    var cv = document.createElement('canvas'); cv.width = 1200; cv.height = 860;
+    var paintCover = null;
+    try { paintCover = makePainter(cv, true); } catch (e) {}
+    document.querySelectorAll('.card').forEach(function (card) {
+      if (!paintCover) return;
+      paintCover({ prog: 1.4, seed: +card.dataset.seed, theme: +card.dataset.theme, time: +card.dataset.seed * 10 });
+      var url = cv.toDataURL('image/jpeg', .88);
+      card.querySelectorAll('img').forEach(function (img) { img.src = url; });
+    });
+  })();
+
+  /* ================= Cursor: a loaded brush that stretches as it moves ================= */
+  var cursorEl = document.querySelector('.cursor'), labelEl = document.querySelector('.cursor__label');
+  if (root.classList.contains('has-cursor')) {
+    var c = { x: innerWidth / 2, y: innerHeight / 2, tx: innerWidth / 2, ty: innerHeight / 2, shown: false };
+    addEventListener('pointermove', function (e) { c.tx = e.clientX; c.ty = e.clientY; if (!c.shown) { c.x = c.tx; c.y = c.ty; c.shown = true; } });
+    addEventListener('pointerdown', function () { cursorEl.classList.add('is-down'); });
+    addEventListener('pointerup', function () { cursorEl.classList.remove('is-down'); });
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target.closest('[data-cursor]');
+      if (t) { labelEl.textContent = t.dataset.cursor; cursorEl.classList.add('is-label'); }
+      else cursorEl.classList.remove('is-label');
+    });
+    (function loop() {
+      requestAnimationFrame(loop);
+      var dx = c.tx - c.x, dy = c.ty - c.y;
+      c.x += dx * .22; c.y += dy * .22;
+      var speed = Math.hypot(dx, dy), labelled = cursorEl.classList.contains('is-label');
+      var st = labelled ? 0 : Math.min(speed / 90, .9), ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      cursorEl.style.transform = 'translate3d(' + c.x + 'px,' + c.y + 'px,0) translate(-50%,-50%) rotate(' + (labelled ? 0 : ang) + 'deg) scale(' + (1 + st) + ',' + (1 - st * .45) + ')';
+      cursorEl.style.opacity = c.shown ? 1 : 0;
+    })();
+  }
+
+  /* ================= Handoff slider ================= */
+  var handoff = document.querySelector('.handoff'), range = handoff.querySelector('input');
+  var userMoved = false;
+  function setSplit(v) { handoff.style.setProperty('--split', v + '%'); }
+  range.addEventListener('input', function () { userMoved = true; setSplit(range.value); });
+
+
+
+  /* ================= Footer ice: tap a block to shatter it; break three and the rest falls away ================= */
+  (function iceFooter() {
+    var box = document.querySelector('.ice'), frost = box.querySelector('.ice__frost'), content = box.querySelector('.ice__content'),
+        svg = box.querySelector('.ice__cracks'), den = box.querySelector('.den');
+    var cells = [], W = 0, H = 0, broken = 0, open = false, anim = !reduce && !!window.gsap;
+    function clipHalf(poly, a, b) {   // keep the part of poly nearer to seed a than to seed b
+      var out = [], nx = b[0] - a[0], ny = b[1] - a[1], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      function side(q) { return (q[0] - mx) * nx + (q[1] - my) * ny; }
+      for (var i = 0; i < poly.length; i++) {
+        var p = poly[i], q = poly[(i + 1) % poly.length], sp = side(p), sq = side(q);
+        if (sp <= 0) out.push(p);
+        if (sp * sq < 0) { var t = sp / (sp - sq); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+      }
+      return out;
+    }
+    function build() {
+      W = box.offsetWidth; H = box.offsetHeight; broken = 0;
+      var cols = W > 700 ? 5 : 3, rows = W > 700 ? 3 : 4, seeds = [];
+      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) seeds.push([(c + .2 + Math.random() * .6) * W / cols, (r + .2 + Math.random() * .6) * H / rows]);
+      cells = seeds.map(function (sd, i) {   // Voronoi blocks: every point belongs to its nearest seed
+        var poly = [[-2, -2], [W + 2, -2], [W + 2, H + 2], [-2, H + 2]];
+        seeds.forEach(function (o, j) { if (j !== i) poly = clipHalf(poly, sd, o); });
+        return { poly: poly, seed: sd, alive: true, shade: Math.random() };
+      });
+      render();
+    }
+    function d(poly) { return 'M' + poly.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L') + ' Z'; }
+    function render() {
+      var live = cells.filter(function (c) { return c.alive; });
+      var clip = live.length ? "path('" + live.map(function (c) { return d(c.poly); }).join(' ') + "')" : 'inset(50%)';
+      frost.style.clipPath = content.style.clipPath = clip; frost.style.webkitClipPath = content.style.webkitClipPath = clip;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.innerHTML = live.map(function (c) { return '<path pathLength="1" d="' + d(c.poly) + '" fill="#fff" fill-opacity="' + (c.shade * .06).toFixed(3) + '"/>'; }).join('');
+    }
+    function inside(poly, x, y) {
+      var a = false;
+      for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        var p = poly[i], q = poly[j];
+        if ((p[1] > y) !== (q[1] > y) && x < (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]) + p[0]) a = !a;
+      }
+      return a;
+    }
+    function shatter(c, pt, loud, lite) {
+      c.alive = false; broken++;
+      var ring = lite ? c.poly : [];   // split each edge once, then fan from the impact point: uneven shards
+      if (!lite) c.poly.forEach(function (q, i) { var n = c.poly[(i + 1) % c.poly.length], t = .3 + Math.random() * .4; ring.push(q, [q[0] + (n[0] - q[0]) * t, q[1] + (n[1] - q[1]) * t]); });
+      render();
+      if (!anim) return;
+      var html = content.innerHTML;
+      ring.forEach(function (q, i) {
+        var n = ring[(i + 1) % ring.length], cx = (pt[0] + q[0] + n[0]) / 3, cy = (pt[1] + q[1] + n[1]) / 3;
+        var el = document.createElement('div'); el.className = lite ? 'shard shard--lite' : 'shard'; el.setAttribute('aria-hidden', 'true'); el.inert = true;
+        if (!lite) el.innerHTML = '<div class="ice__content">' + html + '</div>';
+        el.style.clipPath = el.style.webkitClipPath = 'polygon(' + [pt, q, n].map(function (v) { return v[0].toFixed(1) + 'px ' + v[1].toFixed(1) + 'px'; }).join(',') + ')';
+        box.appendChild(el);
+        var dx = cx - pt[0], dy = cy - pt[1], len = Math.hypot(dx, dy) || 1;
+        gsap.to(el, { x: dx / len * (30 + Math.random() * 70), y: dy / len * 30 + 240 + Math.random() * 260, rotation: (Math.random() - .5) * 70,
+          opacity: 0, transformOrigin: cx + 'px ' + cy + 'px', duration: .9 + Math.random() * .5, ease: 'power2.in', delay: Math.random() * .06,
+          onComplete: function () { el.remove(); } });
+      });
+    }
+    function hit(c, pt) {   // a crack runs out from the tap, then the block gives way
+      var lines = c.poly.map(function (q) { return 'M' + pt[0] + ' ' + pt[1] + ' L' + q[0] + ' ' + q[1]; }).join(' ');
+      svg.insertAdjacentHTML('beforeend', '<path class="fresh" d="' + lines + '"/>');
+      setTimeout(function () { shatter(c, pt, false); if (broken >= 3) collapse(pt); }, anim ? 110 : 0);
+    }
+    function collapse(from) {
+      if (open) return; open = true;
+      var live = cells.filter(function (c) { return c.alive; }).sort(function (a, b) {
+        return Math.hypot(a.seed[0] - from[0], a.seed[1] - from[1]) - Math.hypot(b.seed[0] - from[0], b.seed[1] - from[1]); });
+      live.forEach(function (c, i) { setTimeout(function () { shatter(c, c.seed, i % 3 === 0, true); }, anim ? 120 + i * 70 : 0); });
+      setTimeout(reveal, anim ? 220 + live.length * 70 : 0);
+    }
+    function reveal() {
+      box.classList.add('is-open'); den.inert = false; loadDen();
+      if (document.activeElement && box.contains(document.activeElement) || document.activeElement === document.body) den.querySelector('.den__title').focus({ preventScroll: true });
+      if (anim) gsap.from(den.children, { opacity: 0, y: 24, duration: .8, stagger: .06, ease: 'arrive' });
+      dispatchEvent(new Event('resize'));   // the room is taller than the ice: let scroll measurements catch up
+    }
+    function freeze() {
+      putBack(true); box.classList.remove('is-open'); den.inert = true; open = false;
+      box.querySelectorAll('.shard').forEach(function (el) { el.remove(); });
+      build();
+      var layers = box.querySelectorAll(':scope > .ice__frost, :scope > .ice__cracks, :scope > .ice__content');
+      if (anim) gsap.fromTo(layers, { '--frost': 0 }, { '--frost': 1, duration: 1.6, ease: 'power2.inOut', onComplete: function () { layers.forEach(function (l) { l.style.removeProperty('--frost'); }); } });
+      dispatchEvent(new Event('resize'));
+      box.querySelector('.ice__break').focus({ preventScroll: true });
+    }
+    box.addEventListener('pointerdown', function (e) {
+      if (open || e.button > 0 || e.target.closest('a, button')) return;
+      var r = box.getBoundingClientRect(), pt = [e.clientX - r.left, e.clientY - r.top];
+      var c = cells.filter(function (k) { return k.alive && inside(k.poly, pt[0], pt[1]); })[0];
+      if (c) hit(c, pt);
+    });
+    box.querySelector('.ice__break').addEventListener('click', function () { collapse([W / 2, H * .8]); });
+    den.querySelector('.den__freeze').addEventListener('click', freeze);
+    var rz = 0;
+    addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { if (!open && !broken && box.offsetWidth !== W) build(); }); });
+    build();
+
+    /* The room: playlist, books, Dota. Third-party content only loads once the ice is broken. */
+    var loaded = false;
+    function loadDen() {
+      if (loaded) return; loaded = true;
+      var fr = den.querySelector('.den__player'); fr.height = innerWidth < 860 ? 152 : 352; fr.src = fr.dataset.src;
+      var dota = den.querySelector('.dota'), api = 'https://api.opendota.com/api/players/' + dota.dataset.id;
+      var MEDAL = ['Herald', 'Guardian', 'Crusader', 'Archon', 'Legend', 'Ancient', 'Divine', 'Immortal'], ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
+      fetch(api).then(function (r) { return r.json(); }).then(function (p) {
+        if (p.rank_tier) { var m = Math.floor(p.rank_tier / 10), st = p.rank_tier % 10; dota.querySelector('.dota__rank').textContent = MEDAL[m - 1] + (m < 8 && st ? ' ' + ROMAN[st] : ''); }
+        if (p.profile && p.profile.personaname) dota.querySelector('.dota__as').textContent = 'Playing as ' + p.profile.personaname;
+        return fetch(api + '/recentMatches').then(function (r) { return r.json(); });
+      }).then(function (ms) {
+        if (!Array.isArray(ms) || !ms.length) return;   // match data is private: the rank stands alone
+        ms = ms.slice(0, 10);
+        var wins = ms.filter(function (m) { return (m.player_slot < 128) === m.radiant_win; }).length, f = dota.querySelector('.dota__form');
+        f.innerHTML = ms.map(function (m) { return '<i class="' + ((m.player_slot < 128) === m.radiant_win ? 'w' : '') + '"></i>'; }).join('') +
+          '<span>Won ' + wins + ' of the last ' + ms.length + '</span>';
+        f.hidden = false;
+      }).catch(function () {});   // offline or rate-limited: the last known rank in the markup stays
+    }
+    /* Shelf: a spine slides out and turns to show its cover; tap the cover (or Esc) to put it back. */
+    var cap = den.querySelector('.shelf__cap'), capDefault = cap.textContent;
+    var shelf = den.querySelector('.shelf'), book = shelf.querySelector('.book'), cur = null;
+    function fromSpine(b) {   // the transform that lays the cover over its spine, turned edge-on
+      var s = b.getBoundingClientRect(), e = book.getBoundingClientRect();
+      return { x: s.left + s.width / 2 - (e.left + e.width / 2), y: s.top + s.height / 2 - (e.top + e.height / 2),
+        scale: s.height / e.height, rotationY: 86, transformPerspective: 900 };
+    }
+    function pull(b) {
+      if (cur === b) return putBack();
+      if (cur) putBack(true);
+      cur = b; if (anim) gsap.killTweensOf(book);
+      var cs = getComputedStyle(b);
+      book.style.background = cs.backgroundColor; book.style.color = cs.color;
+      book.innerHTML = b.dataset.cover ? '<img src="' + b.dataset.cover + '" alt="">' : '<span>' + b.textContent + '</span>';
+      book.setAttribute('aria-label', 'Cover of ' + b.textContent + '. Put it back');
+      book.hidden = false; cap.textContent = b.dataset.book;
+      if (anim) gsap.fromTo(book, fromSpine(b), { x: 0, y: 0, scale: 1, rotationY: 0, duration: .85, ease: 'arrive' });
+      b.classList.add('is-on'); shelf.classList.add('is-out');
+      book.focus({ preventScroll: true });
+    }
+    function putBack(instant) {
+      var b = cur; if (!b) return; cur = null;
+      cap.textContent = capDefault; if (anim) gsap.killTweensOf(book);
+      function done() { book.hidden = true; if (anim) gsap.set(book, { clearProps: 'transform' }); b.classList.remove('is-on'); shelf.classList.remove('is-out'); }
+      if (anim && !instant) gsap.to(book, Object.assign(fromSpine(b), { duration: .5, ease: 'power2.in', onComplete: done }));
+      else done();
+      if (!instant) b.focus({ preventScroll: true });
+    }
+    shelf.querySelectorAll('.spine').forEach(function (b) { b.addEventListener('click', function () { pull(b); }); });
+    book.addEventListener('click', function () { putBack(); });
+    den.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) putBack(); });
+  })();
+
+  /* ================= Write to me: the contact sheet. /api/contact checks for bots, enforces the limits and mails it on. ================= */
+  (function writeToMe() {
+    var dlg = document.querySelector('.write'), form = dlg.querySelector('form'), status = dlg.querySelector('.write__status'),
+        send = dlg.querySelector('.write__send'), done = dlg.querySelector('.write__done'), anim = !reduce && !!window.gsap;
+    var TEST_KEY = '1x00000000000000000000AA';   // Cloudflare's always-pass key: Turnstile refuses real keys on localhost
+    var widget = null, openedAt = 0, closing = false;
+    function loadCheck() {   // Turnstile only loads once someone opens the sheet
+      if (widget !== null) return;
+      if (!window.turnstile) {
+        if (!document.getElementById('ts')) { var sc = document.createElement('script'); sc.id = 'ts'; sc.async = true; sc.onload = loadCheck;
+          sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; document.head.appendChild(sc); }
+        return;
+      }
+      widget = turnstile.render(dlg.querySelector('.write__check'), { appearance: 'interaction-only', theme: 'light', action: 'contact',
+        sitekey: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? TEST_KEY : form.dataset.sitekey });
+    }
+    function open(e) {
+      if (e) e.preventDefault();
+      if (dlg.open) return;
+      form.hidden = false; done.hidden = true; status.textContent = '';
+      dlg.showModal(); openedAt = Date.now(); loadCheck();
+      if (lenis) lenis.stop();
+      if (anim) gsap.fromTo(dlg, { yPercent: 100 }, { yPercent: 0, duration: .9, ease: 'open' });
+    }
+    function close() {
+      if (!dlg.open || closing) return;
+      function shut() { closing = false; dlg.close(); if (lenis) lenis.start(); }
+      if (!anim) return shut();
+      closing = true; gsap.to(dlg, { yPercent: 100, duration: .5, ease: 'power2.in', onComplete: shut });
+    }
+    document.querySelectorAll('[data-write]').forEach(function (a) { a.addEventListener('click', open); });
+    dlg.querySelector('.write__close').addEventListener('click', close);
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });   // Esc slides it down instead of vanishing
+    dlg.addEventListener('click', function (e) {   // a click on the dimmed page outside the sheet
+      var r = dlg.getBoundingClientRect();
+      if (e.target === dlg && (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right)) close();
+    });
+    var MSG = {
+      invalid: 'Check your email address, subject and message, then send again.',
+      captcha: 'The check that you’re human didn’t finish. Wait a moment and send again.',
+      limit: 'I’ve reached today’s message limit. Try again tomorrow, or find me on LinkedIn.',
+      slow: 'You’ve already sent me a couple of messages. Try again in an hour.',
+      send: 'Your message didn’t send. Try again in a minute, or find me on LinkedIn.'
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(form), token = widget !== null ? turnstile.getResponse(widget) : '';
+      if (!token) { status.textContent = 'Still checking that you’re human. Send again in a moment.'; return; }
+      send.disabled = true; send.textContent = 'Sending…'; status.textContent = '';
+      fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+        email: fd.get('email'), subject: fd.get('subject'), message: fd.get('message'), website: fd.get('website'),
+        elapsed: Date.now() - openedAt, token: token }) })
+        .then(function (r) { return r.json(); })
+        .catch(function () { return { ok: false, error: 'send' }; })
+        .then(function (res) {
+          send.disabled = false; send.textContent = 'Send message';
+          turnstile.reset(widget);   // a token works once
+          if (!res.ok) { status.textContent = MSG[res.error] || MSG.send; return; }
+          done.querySelector('.write__lede').textContent = 'I’ll reply to ' + fd.get('email') + '.';
+          form.reset(); form.hidden = true; done.hidden = false; openedAt = Date.now();
+        });
+    });
+  })();
+
+  /* ================= Motion ================= */
+  var hasGsap = window.gsap && window.ScrollTrigger && window.SplitText && window.CustomEase;
+  if (!hasGsap) { root.classList.add('no-intro'); paint.prog = 1.4; return; }   // libraries failed: show the finished page
+  gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
+  CustomEase.create('arrive', '0.22,1,0.36,1');   // fast start, long soft landing: entrances
+  CustomEase.create('open', '0.7,0,0.22,1');      // weighty in-out: panels and expansions
+  var D = reduce ? 0 : 1;                         // reduced motion: every duration collapses to 0
+
+  var lenis = (!reduce && window.Lenis) ? new Lenis({ lerp: .1 }) : null;
+  if (lenis) {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  document.fonts.ready.then(function () {
+    var heroLines = SplitText.create('.hero__title .line', { type: 'lines', mask: 'lines' }).lines;
+
+    /* ---- Intro ---- */
+    if (root.classList.contains('no-intro')) {
+      gsap.from(heroLines, { yPercent: 110, duration: 1.1 * D, ease: 'arrive', stagger: .08, delay: .1 });
+      gsap.from('.hero__sub', { opacity: 0, y: 16, duration: .9 * D, ease: 'arrive', delay: .3 });
+      gsap.to(paint, { prog: 1.4, duration: 2.4 * D, ease: 'power1.inOut' });
+    } else {
+      if (lenis) lenis.stop();
+      var paths = document.querySelectorAll('.intro__stroke path');
+      var len = paths[0].getTotalLength();
+      gsap.set(paths, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 });   // the round cap would otherwise show as a dot
+      gsap.set(heroLines, { yPercent: 110 });
+      gsap.set('.hero__sub', { opacity: 0 });
+      // Two copies of the name (one per half); stagger by position in the name so both stay in lockstep.
+      var chars = SplitText.create('.intro__name', { type: 'chars', mask: 'chars' }).chars;
+      var perName = chars.length / 2;
+      gsap.set(chars, { yPercent: 115 });
+      gsap.set('.intro__name', { visibility: 'visible' });
+
+      var tl = gsap.timeline({ paused: true, onComplete: function () {
+        document.querySelector('.intro').style.display = 'none';
+        if (lenis) lenis.start();
+      } });
+      tl.to(chars, { yPercent: 0, duration: 1, ease: 'arrive', stagger: function (i) { return (i % perName) * .035; } }, .25);
+      tl.addLabel('line', '-=.45')
+        .set(paths, { opacity: 1 }, 'line')
+        .to(paths, { strokeDashoffset: 0, duration: .75, ease: 'power2.inOut' }, 'line')
+        .addLabel('open', '+=.35')
+        .to('.intro__half--top', { yPercent: -101, duration: 1.15, ease: 'open' }, 'open')
+        .to('.intro__half--bottom', { yPercent: 101, duration: 1.15, ease: 'open' }, 'open')
+        .to('.intro__hint', { opacity: 0, duration: .3 }, 'open')
+        .to(paint, { prog: 1.4, duration: 2.6, ease: 'power1.inOut' }, 'open+=.15')
+        .to(heroLines, { yPercent: 0, duration: 1.1, ease: 'arrive', stagger: .09 }, 'open+=.6')
+        .to('.hero__sub', { opacity: 1, duration: .9 }, 'open+=.95');
+      tl.play();
+      function skip() { tl.timeScale(5); }
+      document.querySelector('.intro').addEventListener('click', skip, { once: true });
+      addEventListener('keydown', skip, { once: true });
+    }
+
+    if (reduce) return;   // everything below is scroll choreography
+
+    /* ---- Transition 1: hero recedes as the paper sheet rises over it ---- */
+    ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', pin: true, pinSpacing: false });
+    gsap.timeline({ scrollTrigger: { trigger: '.sheet--paper', start: 'top bottom', end: 'top top', scrub: true } })
+      .to('.hero__inner', { scale: .9, opacity: .35, ease: 'none' }, 0)
+      .to(canvas, { scale: .92, borderRadius: 28, ease: 'none' }, 0)
+      .to('.gl-dim', { opacity: .55, ease: 'none' }, 0);
+
+    /* ---- Statement: lines rise out of their masks, then each word fills in at reading pace ---- */
+    var st = SplitText.create('.statement__text', { type: 'lines,words', mask: 'lines' });
+    gsap.timeline({ scrollTrigger: { trigger: '.statement', start: 'top 85%', end: 'center 45%', scrub: 1 } })
+      .from(st.lines, { yPercent: 105, stagger: .12, ease: 'none', duration: .5 }, 0)
+      .fromTo(st.words, { opacity: .16 }, { opacity: 1, stagger: .04, ease: 'none', duration: .3 }, .25);
+    // The handoff sweeps from design to code with the scroll until someone takes over and drags it.
+    var auto = { v: 86 };
+    gsap.to(auto, { v: 30, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 70%', end: 'bottom 40%', scrub: 1 },
+      onUpdate: function () { if (!userMoved) { setSplit(auto.v); range.value = auto.v; } } });
+    gsap.from('.handoff', { y: 60, rotate: 2.5, opacity: 0, duration: 1.2, ease: 'arrive', scrollTrigger: { trigger: '.handoff', start: 'top 85%' } });
+
+    /* ---- How a project moves: the page lies down into a floor and you glide across it ---- */
+    /* One booking problem, followed from what guests said, to a sketch, to working software.
+       Drawn in screen space so it travels with you while the floor glides underneath. */
+    function makeStory(cv) {
+      var cx = cv.getContext('2d'), W = 0, H = 0, N = 0, P = [], quotes = [], lines = [], strokes = [], code = null;
+      var PINE = '#17201C', KLEIN = '#2433FF', LICHEN = '#D5D8CF', qFont = '', pFont = '', pLine = 0, pY = 0;
+      var QUOTES = ['“Double-booked again.”', '“I had to call just to move it.”', '“A no-show fee for being late?”',
+        '“Where do I even change the time?”', '“The app only says confirmed.”', '“I gave up and rang them.”'];
+      var PROBLEM = 'Guests can’t change a booking without calling the restaurant.';
+      var CODE = ['async function changeTime(booking, slot) {', '  const held = await tables.hold(slot)', '  if (!held) return suggestNearby(slot)',
+        '  await booking.update({ time: slot })', "  notify(booking.guest, 'Moved to ' + slot)", '}'];
+      function sm(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+      function cl(x) { return Math.min(1, Math.max(0, x)); }
+      function ease(u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+      var seed = 7; function R() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+      function glyphs(draw, step) {   // the pixels of some text, as points the particles can sit on
+        var o = document.createElement('canvas'); o.width = Math.ceil(W); o.height = Math.ceil(H);
+        var g = o.getContext('2d'); g.fillStyle = '#000'; draw(g);
+        var d = g.getImageData(0, 0, o.width, o.height).data, pts = [];
+        for (var y = 0; y < o.height; y += step) for (var x = 0; x < o.width; x += step) if (d[(y * o.width + x) * 4 + 3] > 120) pts.push([x, y]);
+        return pts;
+      }
+      function fit(list, n) {   // exactly n points, ordered left to right so particles travel without tangling
+        var out = [];
+        for (var i = 0; i < n; i++) { var q = list.length >= n ? list[Math.floor(i * list.length / n)] : list[i % list.length];
+          out.push([q[0] + (list.length < n ? (R() - .5) * 1.6 : 0), q[1]]); }
+        return out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+      }
+      function wrap(text, maxW) {
+        var ws = text.split(' '), out = [], cur = '';
+        ws.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (cx.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; });
+        out.push(cur); return out;
+      }
+      // Sketch shapes: each has a clean outline and a hand-drawn one; the build step morphs one into the other.
+      function rr(x, y, w, h, r) {
+        var pts = [];
+        function seg(ax, ay, bx, by) { var n = Math.max(2, Math.ceil(Math.hypot(bx - ax, by - ay) / 7)); for (var i = 0; i < n; i++) pts.push([ax + (bx - ax) * i / n, ay + (by - ay) * i / n]); }
+        function arc(ox, oy, a0) { for (var i = 0; i < 5; i++) { var a = a0 + i / 5 * Math.PI / 2; pts.push([ox + Math.cos(a) * r, oy + Math.sin(a) * r]); } }
+        seg(x + r, y, x + w - r, y); arc(x + w - r, y + r, -Math.PI / 2); seg(x + w, y + r, x + w, y + h - r); arc(x + w - r, y + h - r, 0);
+        seg(x + w - r, y + h, x + r, y + h); arc(x + r, y + h - r, Math.PI / 2); seg(x, y + h - r, x, y + r); arc(x + r, y + r, Math.PI);
+        pts.push([x + r + 6, y - 1.5]);   // a pen overshoots where it closes a shape
+        pts.over = true; return pts;
+      }
+      function circ(ox, oy, r) { var pts = []; for (var i = 0; i <= 22; i++) { var a = i / 20 * Math.PI * 2; pts.push([ox + Math.cos(a) * r, oy + Math.sin(a) * r]); } return pts; }
+      function hline(x, y, len) { var pts = []; for (var i = 0; i <= len; i += 5) pts.push([x + i, y]); return pts; }
+      function shape(pts, o) {
+        var p1 = R() * 6, p2 = R() * 6, a = o.text ? 0 : 2.2;
+        o.c = pts.over ? pts.slice(0, -1).concat([pts[0]]) : pts; o.r = pts.map(function (q, i) {
+          return o.text ? [q[0], q[1] + 3.2 * Math.sin(i * .95 + p1)]                       // text is a scribbled wave in the sketch
+                        : [q[0] + a * Math.sin(i * .31 + p1), q[1] + a * Math.sin(i * .27 + p2)];
+        });
+        strokes.push(o); return o;
+      }
+
+      function layout() {
+        var r = cv.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
+        var dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        seed = 7; var narrow = W < 560;
+        // 1. What guests said
+        var qf = narrow ? 13 : 16; qFont = 'italic 400 ' + qf + 'px Newsreader, serif'; cx.font = qFont;
+        var spots = narrow ? [[.02, .05], [.4, .2], [0, .38], [.35, .55], [.04, .72], [.3, .9]] : [[0, .04], [.5, .14], [.06, .34], [.46, .48], [0, .68], [.42, .86]];
+        quotes = QUOTES.map(function (q, i) { return { t: q, x: Math.max(0, Math.min(spots[i][0] * W, W - cx.measureText(q).width - 4)), y: spots[i][1] * H + qf }; });
+        var A = glyphs(function (g) { g.font = qFont; quotes.forEach(function (q) { g.fillText(q.t, q.x, q.y); }); }, 2);
+        // 2. The one problem underneath all of it
+        var pf = Math.max(22, Math.min(54, W * (narrow ? .08 : .066))); pFont = '600 ' + pf + 'px "Bricolage Grotesque", sans-serif'; cx.font = pFont;
+        lines = wrap(PROBLEM, W * .96); pLine = pf * 1.08; pY = H / 2 - lines.length * pLine / 2 + pf * .8;
+        var B = glyphs(function (g) { g.font = pFont; lines.forEach(function (l, i) { g.fillText(l, 0, pY + i * pLine); }); }, 3);
+        // 3. The screen that solves it
+        strokes = [];
+        var pw = Math.min(narrow ? W * .6 : 250, H * .94 / 1.9), ph = pw * 1.9, x0 = narrow ? (W - pw) / 2 : W * .02, y0 = (H - ph) / 2;
+        function X(f) { return x0 + f * pw; } function Y(f) { return y0 + f * ph; }
+        var big = '600 ' + (pw * .085).toFixed(1) + 'px "Bricolage Grotesque", sans-serif', mid = '500 ' + (pw * .062).toFixed(1) + 'px "Bricolage Grotesque", sans-serif',
+            small = '400 ' + (pw * .058).toFixed(1) + 'px Newsreader, serif', tiny = '500 ' + (pw * .05).toFixed(1) + 'px "Bricolage Grotesque", sans-serif';
+        shape(rr(X(0), Y(0), pw, ph, pw * .12), { fill: '#E6E9E1' });
+        shape(hline(X(.09), Y(.095), pw * .5), { text: 'Your booking', font: big, x: X(.09), y: Y(.1) });
+        shape(rr(X(.07), Y(.145), pw * .86, ph * .25, pw * .05), { fill: '#F1F2EC' });
+        shape(circ(X(.19), Y(.225), pw * .07), { fill: PINE });
+        shape(hline(X(.31), Y(.2), pw * .46), { text: 'Lark, Fri 13 Dec', font: mid, x: X(.31), y: Y(.21) });
+        shape(hline(X(.31), Y(.25), pw * .36), { text: '8:00 pm, 2 guests', after: '8:30 pm, 2 guests', font: small, x: X(.31), y: Y(.255) });
+        shape(hline(X(.12), Y(.34), pw * .5), { text: 'Window table', font: small, x: X(.12), y: Y(.345) });
+        shape(hline(X(.09), Y(.47), pw * .44), { text: 'Pick a new time', font: tiny, x: X(.09), y: Y(.475), dim: true });
+        ['7:30', '8:30', '9:00'].forEach(function (t, i) {
+          shape(rr(X(.07 + i * .3), Y(.51), pw * .26, ph * .07, ph * .035), { fill: '#F1F2EC', label: t, font: tiny, pick: i === 1 });
+        });
+        shape(rr(X(.07), Y(.85), pw * .86, ph * .085, ph * .0425), { fill: KLEIN, label: 'Change time', font: mid, button: true });
+        code = !narrow && W - (x0 + pw) > 300 ? { x: x0 + pw + 40, y: Y(.24), font: '400 12.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace', lh: 22 } : null;
+        var C = []; strokes.forEach(function (s) { C = C.concat(s.r); });
+        // Particles: one per glyph pixel of the problem sentence, and each knows where it sits in all three stages.
+        N = Math.max(900, Math.min(2400, B.length));
+        A = fit(A, N); B = fit(B, N); C = fit(C, N); P = [];
+        for (var i = 0; i < N; i++) {
+          var c1 = [(A[i][0] + B[i][0]) / 2 + (R() - .5) * W * .3, (A[i][1] + B[i][1]) / 2 + (R() - .5) * H * .4],
+              c2 = [(B[i][0] + C[i][0]) / 2 + (R() - .5) * W * .3, (B[i][1] + C[i][1]) / 2 + (R() - .5) * H * .4];
+          P.push({ a: A[i], b: B[i], c: C[i], c1: c1, c2: c2, d: R(), ph: R() * 6.28 });
+        }
+      }
+      function qb(p, c, q, u) { var v = 1 - u; return [v * v * p[0] + 2 * v * u * c[0] + u * u * q[0], v * v * p[1] + 2 * v * u * c[1] + u * u * q[1]]; }
+      function path(pts) { cx.beginPath(); cx.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) cx.lineTo(pts[i][0], pts[i][1]); }
+      function particles(from, ctrl, to, t0, color, alpha, T, time) {
+        if (alpha <= 0) return;
+        cx.fillStyle = color; cx.globalAlpha = alpha;
+        for (var i = 0; i < N; i++) {
+          var p = P[i], u = ease(cl((T - t0 - p.d * .25) / .38)), q = qb(p[from], p[ctrl], p[to], u), w = 1.4 * (1 - u) * (u > 0 ? 1 : .6);
+          cx.fillRect(q[0] + Math.sin(time * 1.4 + p.ph) * w * 2, q[1] + Math.cos(time * 1.1 + p.ph) * w * 2, 1.7, 1.7);
+        }
+        cx.globalAlpha = 1;
+      }
+      function sentence(alpha) {
+        if (alpha <= 0) return;
+        cx.globalAlpha = alpha; cx.fillStyle = PINE; cx.font = pFont;
+        lines.forEach(function (l, i) { cx.fillText(l, 0, pY + i * pLine); }); cx.globalAlpha = 1;
+      }
+
+      function draw(T, time) {
+        if (!W) return;
+        cx.clearRect(0, 0, W, H); cx.lineCap = cx.lineJoin = 'round'; cx.textBaseline = 'alphabetic';
+        if (T < 2) {
+          // Idea: quotes dissolve into dust, and the dust settles into the problem they share.
+          var qa = 1 - sm(.12, .38, T);
+          if (qa > 0) { cx.font = qFont; cx.fillStyle = PINE; cx.globalAlpha = .78 * qa; quotes.forEach(function (q) { cx.fillText(q.t, q.x, q.y); }); cx.globalAlpha = 1; }
+          particles('a', 'c1', 'b', .3, PINE, sm(.1, .3, T) * (1 - sm(.86, 1, T)), T, time);
+          sentence(sm(.84, .98, T));
+          return;
+        }
+        if (T < 4) {
+          // Design: the sentence comes apart and the pen sketches the screen that answers it.
+          sentence(1 - sm(2, 2.1, T));
+          var dr = sm(2.4, 2.9, T);
+          if (dr > 0) {
+            var total = 0; strokes.forEach(function (s) { total += s.r.length; });
+            var left = dr * total; cx.strokeStyle = KLEIN; cx.lineWidth = 2;
+            strokes.forEach(function (s) { if (left <= 1) return; var n = Math.min(s.r.length, Math.ceil(left)); left -= n; path(s.r.slice(0, n)); cx.stroke(); });
+          }
+          particles('b', 'c2', 'c', 2.05, KLEIN, sm(2, 2.08, T) * (1 - sm(2.6, 2.9, T)), T, time);
+          return;
+        }
+        // Build: the sketch firms up into the real screen while the code that runs it is written.
+        var m = ease(sm(4, 4.4, T)), f = sm(4.28, 4.55, T), ta = sm(4.35, 4.6, T), done = sm(4.82, 4.94, T);
+        strokes.forEach(function (s) {
+          var pts = s.c.map(function (q, i) { return [s.r[i][0] + (q[0] - s.r[i][0]) * m, s.r[i][1] + (q[1] - s.r[i][1]) * m]; });
+          if (s.fill && f > 0) {
+            path(pts); cx.closePath(); cx.globalAlpha = f;
+            cx.fillStyle = s.pick && done > 0 ? KLEIN : s.fill; cx.globalAlpha = s.pick ? f * (done > 0 ? 1 : 1) : f; cx.fill();
+            if (s.pick && done < 1) { cx.globalAlpha = f * (1 - done); cx.fillStyle = s.fill; cx.fill(); }
+            cx.globalAlpha = 1;
+          }
+          if (s.text) { if (ta < 1) { cx.globalAlpha = 1 - ta; cx.strokeStyle = KLEIN; cx.lineWidth = 2; path(pts); cx.stroke(); cx.globalAlpha = 1; } }
+          else if (!s.button) { cx.globalAlpha = 1 - m * .75; cx.strokeStyle = m < .5 ? KLEIN : PINE; cx.lineWidth = 2 - m; path(pts); cx.stroke(); cx.globalAlpha = 1; }
+          else if (m < 1) { cx.globalAlpha = 1 - m; cx.strokeStyle = KLEIN; cx.lineWidth = 2; path(pts); cx.stroke(); cx.globalAlpha = 1; }
+          if (ta > 0 && (s.text || s.label)) {
+            cx.globalAlpha = ta * (s.dim ? .6 : 1); cx.font = s.font;
+            cx.fillStyle = s.button || (s.pick && done > .5) ? LICHEN : PINE;
+            if (s.text) cx.fillText(s.after && done > .5 ? s.after : s.text, s.x, s.y);
+            else { var b = s.c, x1 = Math.min.apply(null, b.map(function (q) { return q[0]; })), x2 = Math.max.apply(null, b.map(function (q) { return q[0]; })),
+                       y1 = Math.min.apply(null, b.map(function (q) { return q[1]; })), y2 = Math.max.apply(null, b.map(function (q) { return q[1]; }));
+              cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(s.label, (x1 + x2) / 2, (y1 + y2) / 2 + 1); cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; }
+            cx.globalAlpha = 1;
+          }
+        });
+        if (done > 0) {   // the guest taps Change time: the booking moves and says so
+          var fr = strokes[0].c, px1 = fr[0][0] - strokes[0].c[0][0] + Math.min.apply(null, fr.map(function (q) { return q[0]; })), pwid = Math.max.apply(null, fr.map(function (q) { return q[0]; })) - px1,
+              pyy = Math.min.apply(null, fr.map(function (q) { return q[1]; })) + (Math.max.apply(null, fr.map(function (q) { return q[1]; })) - Math.min.apply(null, fr.map(function (q) { return q[1]; }))) * .69;
+          cx.globalAlpha = done; cx.fillStyle = PINE; path(rr(px1 + pwid * .1, pyy - 8 * (1 - done), pwid * .8, pwid * .14, pwid * .07)); cx.fill();
+          cx.fillStyle = LICHEN; cx.font = strokes[1].font.replace(/[\d.]+px/, (pwid * .056).toFixed(1) + 'px'); cx.textAlign = 'center'; cx.textBaseline = 'middle';
+          cx.fillText('✓  Moved to 8:30 pm', px1 + pwid / 2, pyy - 8 * (1 - done) + pwid * .07 + 1); cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.globalAlpha = 1;
+        }
+        if (code) {
+          var all = CODE.join('\n'), typed = Math.round(sm(4.06, 4.78, T) * all.length), shown = all.slice(0, typed).split('\n');
+          cx.font = code.font; cx.fillStyle = PINE; cx.globalAlpha = .88;
+          shown.forEach(function (l, i) { cx.fillText(l, code.x, code.y + i * code.lh); });
+          cx.globalAlpha = 1;
+          if (typed > 0 && typed < all.length) { var last = shown[shown.length - 1]; cx.fillStyle = KLEIN;
+            cx.fillRect(code.x + cx.measureText(last).width + 2, code.y + (shown.length - 1) * code.lh - 11, 7, 14); }
+        }
+      }
+      layout();
+      return { el: cv, layout: layout, draw: draw };
+    }
+
+    var practice = document.querySelector('.practice');
+    practice.classList.add('is-3d');
+    var floor = practice.querySelector('.practice__floor'), track = practice.querySelector('.practice__track');
+    var stepEls = gsap.utils.toArray(practice.querySelectorAll('.step'));
+    var S = 0, ANGLE = 64, storyT = 0;
+    function layoutFloor() { S = innerHeight * .95; stepEls.forEach(function (el, i) { el.style.bottom = (i * S) + 'px'; }); }
+    layoutFloor();
+    var story = makeStory(practice.querySelector('.story'));
+    addEventListener('resize', function () { layoutFloor(); story.layout(); ScrollTrigger.refresh(); });
+    function sm(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+    // Scroll after the tilt alternates: hold at a step (its part of the line draws), glide to the next, hold again.
+    var HOLD = .24, MOVE = .14;
+    function travelAt(q) {
+      var acc = 0, n = stepEls.length;
+      for (var k = 0; k < n; k++) {
+        if (q <= acc + HOLD || k === n - 1) return { y: k * S, cur: k, vp: Math.min(1, (q - acc) / HOLD), mv: -1 };
+        acc += HOLD;
+        if (q <= acc + MOVE) { var u = (q - acc) / MOVE; return { y: (k + u * u * (3 - 2 * u)) * S, cur: k, vp: 1, mv: u }; }
+        acc += MOVE;
+      }
+    }
+    function renderFloor(p) {
+      var tilt = sm(0, .12, p), angle = ANGLE * tilt;
+      var tr = travelAt(Math.max(0, (p - .12) / .88)), trackY = tr.y;
+      gsap.set(floor, { rotationX: angle });
+      gsap.set(track, { y: trackY });
+      stepEls.forEach(function (el, i) {
+        var d = trackY - i * S;                                       // 0 = standing in front of you
+        var stand = sm(-.6 * S, -.12 * S, d), gone = sm(.18 * S, .55 * S, d);
+        gsap.set(el, { rotationX: -angle * stand, opacity: (i === 0 ? 1 : sm(.55, 1, tilt) * sm(-1.7 * S, -1.15 * S, d)) * (1 - gone) });
+      });
+      // Story time: 0-1 Idea, 1-2 glide, 2-3 Design, 3-4 glide, 4-5 Build.
+      storyT = p < .12 ? 0 : tr.mv >= 0 ? 2 * tr.cur + 1 + tr.mv : 2 * tr.cur + tr.vp;
+      story.el.style.opacity = tilt;
+      story.draw(storyT, performance.now() / 1000);
+    }
+    renderFloor(0);
+    var floorST = ScrollTrigger.create({ trigger: practice, start: 'top top', end: '+=480%', pin: true, pinReparent: true, scrub: true,
+      onUpdate: function (self) { renderFloor(self.progress); } });
+    (function drift(now) { requestAnimationFrame(drift); if (floorST.isActive && storyT > 0 && storyT < 3) story.draw(storyT, now / 1000); })(0);   // particles keep breathing while you pause
+
+    /* ---- Transition 2: the paper sheet holds and sinks while the dark work sheet slides over it ---- */
+    ScrollTrigger.create({ trigger: '.sheet--paper', start: 'bottom bottom', end: '+=100%', pin: true, pinSpacing: false });
+    gsap.timeline({ scrollTrigger: { trigger: '.sheet--paper', start: 'bottom bottom', end: '+=100%', scrub: true } })
+      .to('.sheet__body', { scale: .93, ease: 'none' }, 0)
+      .to('.sheet__dim', { opacity: .6, ease: 'none' }, 0);
+
+    /* ---- Cards: each one sinks back as the next card stacks over it ---- */
+    var cards = gsap.utils.toArray('.card');
+    cards.forEach(function (card, i) {
+      var next = cards[i + 1]; if (!next) return;
+      gsap.timeline({ scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 11%', scrub: true } })
+        .to(card, { scale: .9, ease: 'none' }, 0)
+        .to(card.querySelector('.card__shade'), { opacity: .55, ease: 'none' }, 0);
+    });
+
+    /* ---- Transition 3: the page lifts off the painting, frost creeps up over it, and a light comes on behind ---- */
+    gsap.set('.ice', { '--frost': 0, '--crack': 1, boxShadow: '0 30px 80px rgba(0,0,0,0)' });
+    gsap.set('.den', { opacity: 0 });
+    gsap.set('.ice__content > *', { opacity: 0, y: 24 });
+    gsap.timeline({ scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } })
+      .fromTo(canvas, { scale: .92, borderRadius: 28 }, { scale: 1, borderRadius: 0, ease: 'none', duration: .45, immediateRender: false }, 0)
+      .fromTo('.gl-dim', { opacity: .55 }, { opacity: 0, ease: 'none', duration: .45, immediateRender: false }, 0)
+      .from('.footer__mega', { yPercent: 55, ease: 'none', duration: .7 }, 0)
+      .to('.ice', { '--frost': 1, ease: 'none', duration: .4 }, .3)
+      .to('.ice', { boxShadow: '0 30px 80px rgba(0,0,0,.35)', ease: 'none', duration: .3 }, .4)
+      .to('.ice', { '--crack': 0, ease: 'none', duration: .22 }, .62)
+      .to('.den', { opacity: 1, ease: 'none', duration: .2 }, .7)
+      .to('.ice__content > *', { opacity: 1, y: 0, ease: 'none', duration: .2, stagger: .05 }, .8);
+  });
+
+  /* ================= Card -> case study (shared-element expand) ================= */
+  var caseEl = document.querySelector('.case'), caseBg = caseEl.querySelector('.case__bg');
+  var closeBtn = caseEl.querySelector('.case__close'), clone = null, openCard = null;
+  function heroRect() { var h = innerWidth < 860 ? .52 : .72; return { top: 0, left: 0, width: innerWidth, height: innerHeight * h, borderRadius: 0 }; }
+  function rectOf(el) { var r = el.getBoundingClientRect(); return { top: r.top, left: r.left, width: r.width, height: r.height, borderRadius: 20 }; }
+
+  function openCase(card) {
+    if (openCard) return;
+    openCard = card;
+    var d = card.dataset;
+    caseEl.querySelector('.case__title').textContent = d.title;
+    caseEl.querySelectorAll('[data-f]').forEach(function (el) { el.textContent = d[el.dataset.f]; });
+    var media = card.querySelector('.card__media');
+    clone = document.createElement('img');
+    clone.className = 'case__img'; clone.alt = 'Cover for ' + d.title;
+    clone.src = card.querySelector('.card__cover--hover').src;
+    gsap.set(clone, rectOf(media));
+    caseEl.appendChild(clone);
+    caseEl.scrollTop = 0; caseEl.classList.add('is-open');
+    if (lenis) lenis.stop();
+    var items = caseEl.querySelectorAll('.case__title, .case__facts, .case__body > *');
+    gsap.timeline()
+      .to(caseBg, { opacity: 1, duration: .6 * D, ease: 'none' }, 0)
+      .to(clone, Object.assign(heroRect(), { duration: 1.05 * D, ease: 'open' }), 0)
+      .fromTo(items, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9 * D, ease: 'arrive', stagger: .07 }, .55 * D)
+      .to(closeBtn, { opacity: 1, duration: .4 * D }, .6 * D)
+      .add(function () { gsap.set(clone, { position: 'absolute' }); closeBtn.focus({ preventScroll: true }); });
+  }
+
+  function closeCase() {
+    if (!openCard || !clone) return;
+    var card = openCard;
+    caseEl.scrollTop = 0;
+    gsap.set(clone, { position: 'fixed' });
+    gsap.timeline({ onComplete: function () {
+        caseEl.classList.remove('is-open'); clone.remove(); clone = null; openCard = null;
+        if (lenis) lenis.start(); card.focus({ preventScroll: true });
+      } })
+      .to(caseEl.querySelectorAll('.case__title, .case__facts, .case__body > *, .case__close'), { opacity: 0, duration: .3 * D }, 0)
+      .to(clone, Object.assign(rectOf(card.querySelector('.card__media')), { duration: .95 * D, ease: 'open' }), .1 * D)
+      .to(caseBg, { opacity: 0, duration: .5 * D, ease: 'none' }, .5 * D);
+  }
+
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('click', function () { openCase(card); });
+    card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCase(card); } });
+  });
+  closeBtn.addEventListener('click', closeCase);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCase(); });
+})();
+</script>
+</body>
+</html>
