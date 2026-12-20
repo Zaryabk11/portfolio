@@ -90,3 +90,15 @@ describe('captcha', () => {
     expect((await post()).status).toBe(200);
   });
 });
+
+describe('limits', () => {
+  it('429s the third send from one IP in an hour', async () => {
+    expect((await post()).status).toBe(200);
+    expect((await post()).status).toBe(200);
+    await expectErr(await post(), 429, 'slow');
+  });
+  it('429s once the daily cap is reached', async () => {
+    await (env.LIMITS as ReturnType<typeof fakeKV>).put('day:' + new Date().toISOString().slice(0, 10), '20');
+    await expectErr(await post(), 429, 'limit');
+  });
+});
