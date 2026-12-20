@@ -27,3 +27,13 @@ export function seedGrid(W: number, H: number, rand: () => number): Pt[] {
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) seeds.push([(c + .2 + rand() * .6) * W / cols, (r + .2 + rand() * .6) * H / rows]);
   return seeds;
 }
+
+/** Even-odd point-in-polygon test. */
+export function inside(poly: Pt[], x: number, y: number): boolean {
+  let a = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const p = poly[i], q = poly[j];
+    if ((p[1] > y) !== (q[1] > y) && x < (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]) + p[0]) a = !a;
+  }
+  return a;
+}
