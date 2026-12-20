@@ -1,0 +1,48 @@
+      <section class="section statement" id="about" aria-label="About">
+        <p class="statement__text">Most products lose something between the design file and the pull request. I work on both sides of that handoff, so an idea reaches production the way it was drawn.</p>
+
+        <div class="handoff" data-cursor="Drag">
+          <div class="handoff__layer handoff__design" aria-hidden="true">
+            <svg viewBox="0 0 400 500" font-family="Bricolage Grotesque, sans-serif">
+              <defs>
+                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2433FF" stroke-opacity=".08"/></pattern>
+              </defs>
+              <rect width="400" height="500" fill="url(#grid)"/>
+              <!-- the component, as drawn -->
+              <rect x="60" y="130" width="280" height="250" rx="18" fill="#F1F2EC" stroke="#17201C" stroke-opacity=".14"/>
+              <circle cx="108" cy="178" r="24" fill="#17201C" fill-opacity=".82"/>
+              <text x="84" y="246" font-size="22" font-weight="600" fill="#17201C" letter-spacing="-.4">Table for two</text>
+              <text x="84" y="272" font-size="14" fill="#17201C" fill-opacity=".6">Friday, 8:00 pm</text>
+              <rect x="84" y="308" width="232" height="48" rx="24" fill="#17201C"/>
+              <text x="200" y="337" font-size="14" font-weight="500" fill="#D5D8CF" text-anchor="middle">Book a table</text>
+              <!-- redlines -->
+              <g stroke="#2433FF" stroke-width="1" fill="#2433FF" font-size="11">
+                <line x1="60" y1="112" x2="84" y2="112"/><line x1="60" y1="106" x2="60" y2="118"/><line x1="84" y1="106" x2="84" y2="118"/>
+                <text x="66" y="102" stroke="none">24</text>
+                <line x1="84" y1="130" x2="84" y2="380" stroke-dasharray="3 3" stroke-opacity=".5"/>
+                <line x1="316" y1="130" x2="316" y2="380" stroke-dasharray="3 3" stroke-opacity=".5"/>
+                <line x1="148" y1="154" x2="148" y2="202"/><line x1="142" y1="154" x2="154" y2="154"/><line x1="142" y1="202" x2="154" y2="202"/>
+                <text x="156" y="182" stroke="none">48</text>
+                <line x1="352" y1="284" x2="352" y2="308"/><line x1="346" y1="284" x2="358" y2="284"/><line x1="346" y1="308" x2="358" y2="308"/>
+                <text x="362" y="300" stroke="none">24</text>
+                <line x1="84" y1="372" x2="316" y2="372" stroke-opacity=".5"/>
+                <text x="186" y="398" stroke="none">232</text>
+              </g>
+            </svg>
+            <span class="handoff__tag">Design file</span>
+          </div>
+          <div class="handoff__layer handoff__code" aria-hidden="true">
+<pre><span class="p">&lt;</span><span class="k">Card</span> padding<span class="p">={'{'}</span>24<span class="p">{'}'}&gt;</span>
+  <span class="p">&lt;</span><span class="k">Avatar</span> size<span class="p">={'{'}</span>48<span class="p">{'}'} /&gt;</span>
+  <span class="p">&lt;</span><span class="k">Title</span><span class="p">&gt;</span><span class="s">Table for two</span><span class="p">&lt;/</span><span class="k">Title</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="k">Meta</span><span class="p">&gt;</span><span class="s">Friday, 8:00 pm</span><span class="p">&lt;/</span><span class="k">Meta</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="k">Button</span> mt<span class="p">={'{'}</span>24<span class="p">{'}'}</span> full<span class="p">&gt;</span>
+    <span class="s">Book a table</span>
+  <span class="p">&lt;/</span><span class="k">Button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="k">Card</span><span class="p">&gt;</span></pre>
+            <span class="handoff__tag">Pull request</span>
+          </div>
+          <div class="handoff__handle" aria-hidden="true"></div>
+          <input type="range" min="0" max="100" value="62" aria-label="Compare the design file with the code: drag to move between them">
+        </div>
+      </section>
