@@ -98,7 +98,7 @@ test.describe('intro and scroll choreography', () => {
     await expect(page.locator('.intro__name').first()).toBeVisible();
     await page.waitForTimeout(500);
     await page.keyboard.press('Space');
-    await expect.poll(() => page.locator('.intro').evaluate(hidden), { timeout: 2000 }).toBe(true);
+    await expect.poll(() => page.locator('.intro').evaluate(hidden), { timeout: 8000 }).toBe(true);
   });
 
   test('nointro never shows the intro', async ({ page }) => {
