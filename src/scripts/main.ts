@@ -4,6 +4,9 @@ import { initCursor } from './cursor';
 import { initHandoff } from './handoff';
 import { runIntro } from './intro';
 import { initScroll } from './scroll';
+import { initIce } from './ice';
+import { loadDen } from './den';
+import { initShelf } from './shelf';
 
 initGL();
 paintCovers();
@@ -15,3 +18,6 @@ document.fonts.ready.then(() => {
   runIntro(lines);
   if (!reduce) initScroll(handoff); // everything below the hero is scroll choreography
 });
+
+const shelf = initShelf();
+initIce({ onOpen: loadDen, onFreeze: () => shelf.putBack(true) });
