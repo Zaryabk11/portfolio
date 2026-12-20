@@ -15,12 +15,13 @@ export function initWrite(): void {
   const dlg = document.querySelector<HTMLDialogElement>('.write')!, form = dlg.querySelector('form')!;
   const send = dlg.querySelector<HTMLButtonElement>('.write__send')!;
   const status = dlg.querySelector<HTMLElement>('.write__status')!, done = dlg.querySelector<HTMLElement>('.write__done')!;
-  let widget: string | null = null, openedAt = 0, closing = false;
+  let widget: string | null = null, openedAt = 0, closing = false, blocked = false;
   function loadCheck(): void { // Turnstile only loads once someone opens the sheet
     if (widget !== null) return;
     if (!window.turnstile) {
       if (!document.getElementById('ts')) {
         const sc = document.createElement('script'); sc.id = 'ts'; sc.async = true; sc.onload = loadCheck;
+        sc.onerror = () => { blocked = true; status.textContent = MSG.blocked; }; // content blockers: say so instead of "still checking" forever
         sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; document.head.appendChild(sc);
       }
       return;
@@ -31,7 +32,7 @@ export function initWrite(): void {
   function open(e?: Event): void {
     if (e) e.preventDefault();
     if (dlg.open) return;
-    form.hidden = false; done.hidden = true; status.textContent = '';
+    form.hidden = false; done.hidden = true; status.textContent = blocked ? MSG.blocked : '';
     dlg.showModal(); openedAt = Date.now(); loadCheck();
     stopScroll();
     if (anim) gsap.fromTo(dlg, { yPercent: 100 }, { yPercent: 0, duration: .9, ease: 'open' });
@@ -51,6 +52,7 @@ export function initWrite(): void {
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (blocked) { status.textContent = MSG.blocked; return; }
     const fd = new FormData(form), token = widget !== null ? window.turnstile!.getResponse(widget) : '';
     if (!token) { status.textContent = MSG.pending; return; }
     send.disabled = true; send.textContent = 'Sending…'; status.textContent = '';
