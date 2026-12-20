@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.dev.vars
+.claude-logs/
+.superpowers/
+dist/
+.astro/
+test-results/
+playwright-report/
