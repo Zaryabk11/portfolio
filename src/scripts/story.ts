@@ -109,7 +109,34 @@ export function makeStory(cv: HTMLCanvasElement): { layout(): void; draw(T: numb
     }
   }
 
+  function qb(p: Pt, c: Pt, q: Pt, u: number): Pt { const v = 1 - u; return [v * v * p[0] + 2 * v * u * c[0] + u * u * q[0], v * v * p[1] + 2 * v * u * c[1] + u * u * q[1]]; }
+  function path(pts: Pt[]): void { cx.beginPath(); cx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) cx.lineTo(pts[i][0], pts[i][1]); }
+  function particles(from: 'a' | 'b', ctrl: 'c1' | 'c2', to: 'b' | 'c', t0: number, color: string, alpha: number, T: number, time: number): void {
+    if (alpha <= 0) return;
+    cx.fillStyle = color; cx.globalAlpha = alpha;
+    for (let i = 0; i < N; i++) {
+      const p = P[i], u = ease(cl((T - t0 - p.d * .25) / .38)), q = qb(p[from], p[ctrl], p[to], u), w = 1.4 * (1 - u) * (u > 0 ? 1 : .6);
+      cx.fillRect(q[0] + Math.sin(time * 1.4 + p.ph) * w * 2, q[1] + Math.cos(time * 1.1 + p.ph) * w * 2, 1.7, 1.7);
+    }
+    cx.globalAlpha = 1;
+  }
+  function sentence(alpha: number): void {
+    if (alpha <= 0) return;
+    cx.globalAlpha = alpha; cx.fillStyle = PINE; cx.font = pFont;
+    lines.forEach((l, i) => { cx.fillText(l, 0, pY + i * pLine); }); cx.globalAlpha = 1;
+  }
+
   function draw(T: number, time: number): void {
+    if (!W) return;
+    cx.clearRect(0, 0, W, H); cx.lineCap = cx.lineJoin = 'round'; cx.textBaseline = 'alphabetic';
+    if (T < 2) {
+      // Idea: quotes dissolve into dust, and the dust settles into the problem they share.
+      const qa = 1 - sm(.12, .38, T);
+      if (qa > 0) { cx.font = qFont; cx.fillStyle = PINE; cx.globalAlpha = .78 * qa; quotes.forEach((q) => { cx.fillText(q.t, q.x, q.y); }); cx.globalAlpha = 1; }
+      particles('a', 'c1', 'b', .3, PINE, sm(.1, .3, T) * (1 - sm(.86, 1, T)), T, time);
+      sentence(sm(.84, .98, T));
+      return;
+    }
   }
 
   layout();
