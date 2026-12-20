@@ -15,4 +15,10 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
   gsap.timeline({ scrollTrigger: { trigger: '.statement', start: 'top 85%', end: 'center 45%', scrub: 1 } })
     .from(st.lines, { yPercent: 105, stagger: .12, ease: 'none', duration: .5 }, 0)
     .fromTo(st.words, { opacity: .16 }, { opacity: 1, stagger: .04, ease: 'none', duration: .3 }, .25);
+  // The handoff sweeps from design to code with the scroll until someone takes over and drags it.
+  const range = document.querySelector<HTMLInputElement>('.handoff input')!;
+  const auto = { v: 86 };
+  gsap.to(auto, { v: 30, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 70%', end: 'bottom 40%', scrub: 1 },
+    onUpdate: () => { if (!handoff.userMoved()) { handoff.setSplit(auto.v); range.value = String(auto.v); } } });
+  gsap.from('.handoff', { y: 60, rotate: 2.5, opacity: 0, duration: 1.2, ease: 'arrive', scrollTrigger: { trigger: '.handoff', start: 'top 85%' } });
 }
