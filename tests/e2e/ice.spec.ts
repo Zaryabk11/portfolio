@@ -56,8 +56,8 @@ test('freeze it over', async ({ page }) => {
   await opened(page);
   await page.locator('.den__freeze').click();
   await expect(page.locator('.ice')).not.toHaveClass(/is-open/);
+  expect(await page.locator('.shard').count()).toBe(0); // counted once: a retrying check would wait out stray shards
   await expect(page.locator('.den')).toHaveAttribute('inert', '');
-  await expect(page.locator('.shard')).toHaveCount(0);
   await expect(page.locator('.ice__break')).toBeFocused();
 });
 
