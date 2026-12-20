@@ -1,0 +1,64 @@
+/* ---------- Sheets: sections laid over each other, each with a dry-brush top edge ---------- */
+.sheet { position: relative; }
+.sheet::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -46px; height: 48px; background: inherit; pointer-events: none;
+  -webkit-mask: var(--rag-top) center / 100% 100% no-repeat; mask: var(--rag-top) center / 100% 100% no-repeat;
+}
+.sheet--paper { z-index: 2; background: var(--paper); color: var(--pine); }
+.sheet--pine { z-index: 3; background: var(--pine); color: var(--paper); }
+.sheet--pine::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -46px; height: 48px; background: inherit; pointer-events: none;
+  -webkit-mask: var(--rag-bot) center / 100% 100% no-repeat; mask: var(--rag-bot) center / 100% 100% no-repeat;
+}
+.sheet__body { transform-origin: 50% 100%; }
+.sheet__dim { position: absolute; inset: -48px 0 0; background: var(--pine); opacity: 0; pointer-events: none; }
+.section { padding: clamp(96px, 16vh, 168px) var(--gutter); }
+
+/* Statement + handoff */
+.statement { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(40px, 6vw, 110px); align-items: center; }
+.statement__text { font-weight: 300; font-size: clamp(28px, 3.5vw, 56px); line-height: 1.16; letter-spacing: -.015em; max-width: 22ch; }
+
+.handoff { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 460px; justify-self: end; border-radius: 22px; overflow: hidden; box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 30px 60px -30px rgb(var(--pine-rgb) / .45); --split: 62%; }
+.handoff__layer { position: absolute; inset: 0; }
+.handoff__design { background: #DFE2DA; }
+.handoff__design svg { width: 100%; height: 100%; display: block; }
+.handoff__code { background: var(--pine); color: var(--paper); clip-path: inset(0 0 0 var(--split)); display: flex; align-items: center; justify-content: center; }
+.handoff__code pre { margin: 0; padding: 0; font-family: var(--mono); font-size: clamp(11px, 1vw, 14px); line-height: 1.75; color: rgb(var(--paper-rgb) / .9); }
+.handoff__code .k { color: #9AA1FF; } .handoff__code .p { color: rgb(var(--paper-rgb) / .45); } .handoff__code .s { color: #C7D4C0; }
+.handoff__tag { position: absolute; top: 16px; font-family: var(--display); font-size: 13px; font-weight: 500; }
+.handoff__design .handoff__tag { left: 18px; color: var(--klein); }
+.handoff__code .handoff__tag { right: 18px; color: rgb(var(--paper-rgb) / .7); }
+.handoff__handle { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; margin-left: -1px; background: var(--klein); pointer-events: none; }
+.handoff__handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 999px; background: var(--klein); box-shadow: 0 0 0 4px rgb(var(--paper-rgb) / .9); }
+.handoff input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.handoff:has(input:focus-visible) { outline: 2px solid var(--klein); outline-offset: 4px; }
+
+.practice { padding-top: 0; }
+/* 3D floor flythrough (JS adds .is-3d; without it the steps stay a plain three-column list) */
+.practice.is-3d { height: 100vh; height: 100svh; padding: 0; position: relative; overflow: hidden; background: var(--paper); z-index: 2; }
+.practice.is-3d .h2 { position: absolute; z-index: 2; top: clamp(56px, 11vh, 110px); left: var(--gutter); }
+.practice__stage { display: contents; }
+.practice.is-3d .practice__stage { display: block; position: absolute; inset: 0; perspective: 1000px; perspective-origin: 50% 12%; }
+.practice.is-3d .practice__floor { position: absolute; left: 0; right: 0; bottom: 20vh; width: min(1040px, 90vw); height: 0; margin: 0 auto; transform-style: preserve-3d; transform-origin: 50% 0; }
+.practice__track { display: contents; }
+.practice.is-3d .practice__track { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 0; transform-style: preserve-3d; }
+.practice.is-3d .practice__track::before {   /* the floor itself: a faint drafting grid that fades into the distance */
+  content: ""; position: absolute; left: -120vw; right: -120vw; bottom: -60vh; height: 420vh; pointer-events: none;
+  background-image: linear-gradient(rgb(var(--pine-rgb) / .08) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--pine-rgb) / .08) 1px, transparent 1px);
+  background-size: 72px 72px; background-position: center bottom;
+  -webkit-mask-image: linear-gradient(to top, #000 25%, transparent 80%); mask-image: linear-gradient(to top, #000 25%, transparent 80%);
+}
+.practice.is-3d .steps { position: absolute; left: 0; right: 0; bottom: 0; height: 0; margin: 0; display: block; transform-style: preserve-3d; }
+.practice.is-3d .step { position: absolute; left: 0; width: 34%; bottom: 0; transform-origin: 50% 100%; border: 0; padding: 0 0 6px; }
+.practice.is-3d .step__n { color: var(--klein); font-size: clamp(72px, 8vw, 128px); }
+.practice.is-3d .step__t { margin-top: 12px; font-size: clamp(22px, 2vw, 28px); }
+.practice.is-3d .step p { max-width: 28ch; }
+.story { display: none; }
+.practice.is-3d .story { display: block; position: absolute; left: 42%; top: 22%; width: 55%; height: 70%; z-index: 1; pointer-events: none; }
+.h2 { font-family: var(--display); font-weight: 500; font-size: clamp(32px, 4vw, 60px); line-height: 1; letter-spacing: -.035em; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3.5vw, 56px); margin-top: clamp(40px, 6vh, 72px); }
+.step { border-top: 1px solid rgb(var(--pine-rgb) / .18); padding-top: 22px; }
+.step__n { font-family: var(--display); font-weight: 300; font-stretch: 75%; font-size: clamp(56px, 6vw, 96px); line-height: .85; letter-spacing: -.04em; color: rgb(var(--pine-rgb) / .3); }
+.step__t { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -.02em; margin-top: 28px; }
+.step p { margin-top: 10px; max-width: 32ch; color: rgb(var(--pine-rgb) / .74); }
+
