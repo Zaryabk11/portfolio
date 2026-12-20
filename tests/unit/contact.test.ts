@@ -71,3 +71,22 @@ describe('validation', () => {
   it('rejects a 151 char subject', async () => expectErr(await post({ subject: 'a'.repeat(151) }), 400, 'invalid'));
   it('rejects a one char message', async () => expectErr(await post({ message: 'a' }), 400, 'invalid'));
 });
+
+describe('captcha', () => {
+  it('403s when siteverify fails', async () => {
+    siteverify = { success: false };
+    await expectErr(await post(), 403, 'captcha');
+  });
+  it('403s a token from another hostname', async () => {
+    siteverify = { success: true, hostname: 'evil.test', action: 'contact' };
+    await expectErr(await post(), 403, 'captcha');
+  });
+  it('403s a token from another action', async () => {
+    siteverify = { success: true, hostname: 'site.test', action: 'other' };
+    await expectErr(await post(), 403, 'captcha');
+  });
+  it('skips the action check for the Turnstile testing key', async () => {
+    siteverify = { success: true, hostname: 'site.test', action: 'other', metadata: { result_with_testing_key: true } };
+    expect((await post()).status).toBe(200);
+  });
+});
