@@ -52,6 +52,7 @@ export function initWrite(): void {
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (send.disabled) return; // already sending: a second quick submit must not post twice
     if (blocked) { status.textContent = MSG.blocked; return; }
     const fd = new FormData(form), token = widget !== null ? window.turnstile!.getResponse(widget) : '';
     if (!token) { status.textContent = MSG.pending; return; }
