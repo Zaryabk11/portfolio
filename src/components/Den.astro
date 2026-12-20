@@ -1,0 +1,41 @@
+---
+import { links, playlist, dota, books, shelfCaption } from "../data/site";
+import type { Book } from "../data/site";
+const spineStyle = (b: Book) =>
+  `height:${b.height}px` + (b.bg ? `;background:${b.bg}` : "") + (b.fg ? `;color:${b.fg}` : "") + (b.outline ? ";box-shadow:inset 0 0 0 1px rgb(23 32 28 / .2)" : "");
+---
+    <section class="den" aria-labelledby="den-h" inert>
+      <h2 class="den__title" id="den-h" tabindex="-1">Off the clock</h2>
+      <div class="den__music">
+        <h3 class="den__h">On repeat</h3>
+        <iframe class="den__player" title={playlist.title} height="352" loading="lazy"
+          data-src={playlist.embed}
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <div class="den__books">
+        <h3 class="den__h">On the shelf</h3>
+        <div class="shelf">
+          {books.map((b) => (
+            <button class={b.reading ? "spine is-reading" : "spine"} style={spineStyle(b)} data-cover={b.cover ? `/${b.cover}` : undefined} data-book={b.author ? `${b.title}, ${b.author}. ${b.note}` : `${b.title}. ${b.note}`}>{b.title}</button>
+          ))}
+          <button class="book" hidden data-cursor="Put back"></button>
+        </div>
+        <p class="shelf__cap" aria-live="polite">{shelfCaption}</p>
+      </div>
+      <div class="den__dota dota" data-id={dota.id}>
+        <h3 class="den__h">In Dota</h3>
+        <p class="dota__rank">{dota.rank}</p>
+        <p class="dota__as">Playing as {dota.persona}</p>
+        <p class="dota__form" hidden></p>
+        <a class="dota__link" href={dota.profile} target="_blank" rel="noopener" data-cursor="Visit">Full profile on Dotabuff</a>
+      </div>
+      <div class="den__bar">
+        <ul class="den__links">
+          <li><a href="#write" data-write data-cursor="Write">Write to me</a></li>
+          <li><a href={links.github} target="_blank" rel="noopener" data-cursor="Visit">GitHub</a></li>
+          <li><a href={links.linkedin} target="_blank" rel="noopener" data-cursor="Visit">LinkedIn</a></li>
+        </ul>
+        <button class="den__freeze" data-cursor="Freeze">Freeze it over</button>
+        <a href="#top" data-cursor="Up">Back to top</a>
+      </div>
+    </section>
