@@ -1,4 +1,4 @@
-import { root, D, lenis, gsap, SplitText } from './motion';
+import { root, D, gsap, SplitText, startScroll, stopScroll } from './motion';
 import { paint } from './gl';
 
 export function runIntro(heroLines: Element[]): void {
@@ -8,7 +8,7 @@ export function runIntro(heroLines: Element[]): void {
     gsap.to(paint, { prog: 1.4, duration: 2.4 * D, ease: 'power1.inOut' });
     return;
   }
-  lenis?.stop();
+  stopScroll();
   const paths = document.querySelectorAll<SVGPathElement>('.intro__stroke path');
   const len = paths[0].getTotalLength();
   gsap.set(paths, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 }); // the round cap would otherwise show as a dot
@@ -23,7 +23,7 @@ export function runIntro(heroLines: Element[]): void {
   const intro = document.querySelector<HTMLElement>('.intro')!;
   const tl = gsap.timeline({ paused: true, onComplete: () => {
     intro.style.display = 'none';
-    lenis?.start();
+    if (!document.querySelector('.case.is-open, .write[open]')) startScroll(); // an overlay opened mid-intro keeps the page locked
   } });
   tl.to(chars, { yPercent: 0, duration: 1, ease: 'arrive', stagger: (i: number) => (i % perName) * .035 }, .25);
   tl.addLabel('line', '-=.45')
