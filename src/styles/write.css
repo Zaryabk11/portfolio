@@ -1,0 +1,24 @@
+/* ---------- Write to me: a paper sheet that rises over the page ---------- */
+.write { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(720px, 100%); max-width: none; max-height: 92svh; overflow: auto;
+  border: 0; padding: clamp(28px, 4vw, 48px); border-radius: 28px 28px 0 0; background: var(--paper); color: var(--pine); }
+.write::backdrop { background: rgb(var(--pine-rgb) / .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.has-cursor .write, .has-cursor .write * { cursor: auto !important; }
+.has-cursor .write input, .has-cursor .write textarea { cursor: text !important; }
+.has-cursor .write button { cursor: pointer !important; }
+.has-cursor:has(.write[open]) .cursor { opacity: 0; }   /* the blob would sit under the sheet */
+.write__head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.write__h { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3vw, 44px); line-height: 1; letter-spacing: -.035em; }
+.write__lede { margin-top: 10px; font-size: 17px; line-height: 1.45; color: rgb(var(--pine-rgb) / .75); }
+.write__form { display: grid; gap: 18px; margin-top: 28px; }
+.write__form[hidden], .write__done[hidden] { display: none; }
+.write label { display: grid; gap: 6px; font-family: var(--display); font-size: 14px; color: rgb(var(--pine-rgb) / .7); }
+.write input, .write textarea { font: 17px/1.45 var(--serif); color: var(--pine); background: #E9ECE4; border: 1px solid rgb(var(--pine-rgb) / .18); border-radius: 10px; padding: 12px 14px; width: 100%; resize: vertical; }
+.write input:focus-visible, .write textarea:focus-visible { outline: 2px solid var(--klein); outline-offset: 1px; }
+.write__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.write__row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.write__send { appearance: none; border: 0; border-radius: 99px; padding: 13px 24px; background: var(--klein); color: #fff; font: 500 16px var(--display); }
+.write__send:disabled { opacity: .6; }
+.write__close { appearance: none; background: none; border: 0; font: 500 15px var(--display); color: var(--pine); padding: 8px 4px; text-decoration: underline; text-underline-offset: 4px; }
+.write__status { font-size: 16px; line-height: 1.4; }
+.write__done { margin-top: 28px; }
+
