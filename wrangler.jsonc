@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zaryab-portfolio",
+  "main": "api/contact.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./spike" },
+  "preview_urls": false,   // one public address, not one per version
+  "vars": {
+    "DAILY_LIMIT": "20",        // messages a day in total
+    "HOURLY_PER_SENDER": "2",   // messages an hour from one network
+    "TURNSTILE_HOSTNAMES": "zaryab-portfolio.zaryab-hassan.workers.dev"   // the only site whose human-check tokens are accepted
+  },
+  // TO_EMAIL, RESEND_API_KEY and TURNSTILE_SECRET are secrets: `npx wrangler secret put NAME`. Locally they come from .dev.vars.
+  "kv_namespaces": [{ "binding": "LIMITS", "id": "0102e100408b45d493c51a0356c6ace3" }]
+}
