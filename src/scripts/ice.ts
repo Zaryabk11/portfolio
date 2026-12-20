@@ -1,5 +1,5 @@
 import { anim, gsap } from './motion';
-import { pathD, seedGrid, voronoiCells, type Pt } from '../lib/ice-geometry';
+import { inside, pathD, seedGrid, voronoiCells, type Pt } from '../lib/ice-geometry';
 
 interface Cell { poly: Pt[]; seed: Pt; alive: boolean; shade: number }
 
@@ -41,6 +41,27 @@ export function initIce(opts: { onOpen(): void; onFreeze(): void }): void {
         onComplete: () => el.remove() });
     });
   }
+  function hit(c: Cell, pt: Pt): void { // a crack runs out from the tap, then the block gives way
+    const lines = c.poly.map((q) => 'M' + pt[0] + ' ' + pt[1] + ' L' + q[0] + ' ' + q[1]).join(' ');
+    svg.insertAdjacentHTML('beforeend', '<path class="fresh" d="' + lines + '"/>');
+    setTimeout(() => { shatter(c, pt); if (broken >= 3) collapse(pt); }, anim ? 110 : 0);
+  }
+  function collapse(from: Pt): void {
+    if (open) return; open = true;
+    const live = cells.filter((c) => c.alive).sort((a, b) =>
+      Math.hypot(a.seed[0] - from[0], a.seed[1] - from[1]) - Math.hypot(b.seed[0] - from[0], b.seed[1] - from[1]));
+    live.forEach((c, i) => { setTimeout(() => shatter(c, c.seed, true), anim ? 120 + i * 70 : 0); });
+    setTimeout(reveal, anim ? 220 + live.length * 70 : 0);
+  }
+  function reveal(): void {
+    opts.onOpen();
+  }
+  box.addEventListener('pointerdown', (e) => {
+    if (open || e.button > 0 || (e.target as Element).closest('a, button')) return;
+    const r = box.getBoundingClientRect(), pt: Pt = [e.clientX - r.left, e.clientY - r.top];
+    const c = cells.filter((k) => k.alive && inside(k.poly, pt[0], pt[1]))[0];
+    if (c) hit(c, pt);
+  });
   let rz = 0;
   addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (!open && !broken && box.offsetWidth !== W) build(); }); });
   build();
