@@ -1,5 +1,6 @@
 import { gsap, ScrollTrigger, SplitText } from './motion';
 import { canvas } from './gl';
+import { makeStory } from './story';
 
 /** Everything here is scroll choreography; main.ts skips it under reduced motion. */
 export function initScroll(handoff: { setSplit(v: number): void; userMoved(): boolean }): void {
@@ -23,15 +24,18 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
   gsap.from('.handoff', { y: 60, rotate: 2.5, opacity: 0, duration: 1.2, ease: 'arrive', scrollTrigger: { trigger: '.handoff', start: 'top 85%' } });
 
   /* ---- How a project moves: the page lies down into a floor and you glide across it ---- */
+  /* The story canvas (story.ts) is drawn in screen space so it travels with you while the floor glides underneath. */
   const practice = document.querySelector<HTMLElement>('.practice')!;
   practice.classList.add('is-3d');
   const floor = practice.querySelector('.practice__floor'), track = practice.querySelector('.practice__track');
   const stepEls = gsap.utils.toArray<HTMLElement>(practice.querySelectorAll('.step'));
-  let S = 0;
+  let S = 0, storyT = 0;
   const ANGLE = 64;
   function layoutFloor(): void { S = innerHeight * .95; stepEls.forEach((el, i) => { el.style.bottom = (i * S) + 'px'; }); }
   layoutFloor();
-  addEventListener('resize', () => { layoutFloor(); ScrollTrigger.refresh(); });
+  const storyEl = practice.querySelector<HTMLCanvasElement>('.story')!;
+  const story = makeStory(storyEl);
+  addEventListener('resize', () => { layoutFloor(); story.layout(); ScrollTrigger.refresh(); });
   function sm(a: number, b: number, x: number): number { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
   // Scroll after the tilt alternates: hold at a step (its part of the line draws), glide to the next, hold again.
   const HOLD = .24, MOVE = .14;
@@ -56,6 +60,10 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
       const stand = sm(-.6 * S, -.12 * S, d), gone = sm(.18 * S, .55 * S, d);
       gsap.set(el, { rotationX: -angle * stand, opacity: (i === 0 ? 1 : sm(.55, 1, tilt) * sm(-1.7 * S, -1.15 * S, d)) * (1 - gone) });
     });
+    // Story time: 0-1 Idea, 1-2 glide, 2-3 Design, 3-4 glide, 4-5 Build.
+    storyT = p < .12 ? 0 : tr.mv >= 0 ? 2 * tr.cur + 1 + tr.mv : 2 * tr.cur + tr.vp;
+    storyEl.style.opacity = String(tilt);
+    story.draw(storyT, performance.now() / 1000);
   }
   renderFloor(0);
   ScrollTrigger.create({ trigger: practice, start: 'top top', end: '+=480%', pin: true, pinReparent: true, scrub: true,
