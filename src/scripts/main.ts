@@ -8,6 +8,7 @@ import { initIce } from './ice';
 import { loadDen } from './den';
 import { initShelf } from './shelf';
 import { initCase } from './case';
+import { initWrite } from './write';
 
 initGL();
 paintCovers();
@@ -23,3 +24,4 @@ document.fonts.ready.then(() => {
 const shelf = initShelf();
 initIce({ onOpen: loadDen, onFreeze: () => shelf.putBack(true) });
 initCase();
+initWrite();
