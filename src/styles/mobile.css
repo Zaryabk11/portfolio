@@ -1,0 +1,15 @@
+@media (max-width: 860px) {
+  .statement { grid-template-columns: 1fr; }
+  .handoff { justify-self: start; max-width: 420px; }
+  .steps { grid-template-columns: 1fr; }
+  .practice.is-3d .step { width: 100%; }
+  .practice.is-3d .story { left: 5%; width: 90%; top: 17%; height: 34%; }
+  .card { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; height: min(78vh, 640px); }
+  .card__info { padding: 10px 8px 6px; gap: 10px; }
+  .card__tag { display: none; }
+  .card__desc { margin-top: 8px; }
+  .case__content { grid-template-columns: 1fr; padding-top: calc(52vh + 40px); }
+  .den { grid-template-columns: 1fr; }
+  .den__books { order: 1; } .den__dota { order: 2; } .den__music { order: 3; } .den__bar { order: 4; }   /* the spines and rank are what show through the ice on a phone */
+  .ice:not(.is-open) .den { overflow: hidden; }
+}
