@@ -66,6 +66,8 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
     story.draw(storyT, performance.now() / 1000);
   }
   renderFloor(0);
-  ScrollTrigger.create({ trigger: practice, start: 'top top', end: '+=480%', pin: true, pinReparent: true, scrub: true,
+  const floorST = ScrollTrigger.create({ trigger: practice, start: 'top top', end: '+=480%', pin: true, pinReparent: true, scrub: true,
     onUpdate: (self) => { renderFloor(self.progress); } });
+  (function drift(now: number): void { requestAnimationFrame(drift); if (floorST.isActive && storyT > 0 && storyT < 3) story.draw(storyT, now / 1000); })(0); // particles keep breathing while you pause
+
 }
