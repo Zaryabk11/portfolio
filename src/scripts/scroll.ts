@@ -75,5 +75,15 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
   gsap.timeline({ scrollTrigger: { trigger: '.sheet--paper', start: 'bottom bottom', end: '+=100%', scrub: true } })
     .to('.sheet__body', { scale: .93, ease: 'none' }, 0)
     .to('.sheet__dim', { opacity: .6, ease: 'none' }, 0);
+
+  /* ---- Cards: each one sinks back as the next card stacks over it ---- */
+  const cards = gsap.utils.toArray<HTMLElement>('.card');
+  cards.forEach((card, i) => {
+    const next = cards[i + 1]; if (!next) return;
+    gsap.timeline({ scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 11%', scrub: true } })
+      .to(card, { scale: .9, ease: 'none' }, 0)
+      .to(card.querySelector('.card__shade'), { opacity: .55, ease: 'none' }, 0);
+  });
 }
+
 
