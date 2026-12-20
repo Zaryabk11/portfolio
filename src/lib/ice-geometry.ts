@@ -37,3 +37,7 @@ export function inside(poly: Pt[], x: number, y: number): boolean {
   }
   return a;
 }
+
+export function pathD(poly: Pt[]): string {
+  return 'M' + poly.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L') + ' Z';
+}
