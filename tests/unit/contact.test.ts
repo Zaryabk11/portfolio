@@ -65,3 +65,9 @@ describe('bot traps', () => {
     expect(resendCalls()).toHaveLength(0);
   });
 });
+
+describe('validation', () => {
+  it('rejects a bad email', async () => expectErr(await post({ email: 'nope' }), 400, 'invalid'));
+  it('rejects a 151 char subject', async () => expectErr(await post({ subject: 'a'.repeat(151) }), 400, 'invalid'));
+  it('rejects a one char message', async () => expectErr(await post({ message: 'a' }), 400, 'invalid'));
+});
