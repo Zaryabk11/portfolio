@@ -7,7 +7,7 @@ export function initCase(): void {
   const caseEl = document.querySelector<HTMLElement>('.case')!, caseBg = caseEl.querySelector<HTMLElement>('.case__bg')!;
   const body = caseEl.querySelector<HTMLElement>('.case__body')!, lede = body.querySelector<HTMLElement>('.case__lede')!;
   const closeBtn = caseEl.querySelector<HTMLButtonElement>('.case__close')!;
-  let clone: HTMLImageElement | null = null, openCard: HTMLElement | null = null;
+  let clone: HTMLImageElement | null = null, openCard: HTMLElement | null = null, closing = false;
   function heroRect(): Rect { const h = innerWidth < 860 ? .52 : .72; return { top: 0, left: 0, width: innerWidth, height: innerHeight * h, borderRadius: 0 }; }
   function rectOf(el: Element): Rect { const r = el.getBoundingClientRect(); return { top: r.top, left: r.left, width: r.width, height: r.height, borderRadius: 20 }; }
 
@@ -40,12 +40,13 @@ export function initCase(): void {
   }
 
   function closeCase(): void {
-    if (!openCard || !clone) return;
+    if (!openCard || !clone || closing) return; // a second Escape mid-animation would start a second close
+    closing = true;
     const card = openCard, img = clone;
     caseEl.scrollTop = 0;
     gsap.set(img, { position: 'fixed' });
     gsap.timeline({ onComplete: () => {
-        caseEl.classList.remove('is-open'); img.remove(); clone = null; openCard = null;
+        caseEl.classList.remove('is-open'); img.remove(); clone = null; openCard = null; closing = false;
         startScroll(); card.focus({ preventScroll: true });
       } })
       .to(caseEl.querySelectorAll('.case__title, .case__facts, .case__body > *, .case__close'), { opacity: 0, duration: .3 * D }, 0)
