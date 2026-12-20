@@ -58,10 +58,11 @@ export function initWrite(): void {
       email: fd.get('email'), subject: fd.get('subject'), message: fd.get('message'), website: fd.get('website'),
       elapsed: Date.now() - openedAt, token }) })
       .then((r) => r.json() as Promise<{ ok: boolean; error?: string }>)
+      .catch(() => ({ ok: false, error: 'send' }))
       .then((res) => {
         send.disabled = false; send.textContent = 'Send message';
         window.turnstile!.reset(widget!); // a token works once
-        if (!res.ok) return;
+        if (!res.ok) { status.textContent = MSG[res.error as keyof typeof MSG] || MSG.send; return; }
         done.querySelector('.write__lede')!.textContent = 'I’ll reply to ' + fd.get('email') + '.';
         form.reset(); form.hidden = true; done.hidden = false; openedAt = Date.now();
       });
