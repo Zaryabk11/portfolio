@@ -57,4 +57,6 @@ export function initCase(): void {
     card.addEventListener('click', () => openCase(card));
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCase(card); } });
   });
+  closeBtn.addEventListener('click', closeCase);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCase(); });
 }
