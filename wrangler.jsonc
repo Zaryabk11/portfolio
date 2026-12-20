@@ -3,7 +3,7 @@
   "name": "zaryab-portfolio",
   "main": "api/contact.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./spike" },
+  "assets": { "directory": "./dist" },
   "preview_urls": false,   // one public address, not one per version
   "vars": {
     "DAILY_LIMIT": "20",        // messages a day in total
