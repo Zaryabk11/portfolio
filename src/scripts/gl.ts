@@ -1,3 +1,5 @@
+import { reduce } from './motion';
+
 /* WebGL: gestural brush strokes. Shader source is copied verbatim from the spike. */
 const FS = [
   'precision highp float;',
@@ -86,4 +88,52 @@ function makePainter(cv: HTMLCanvasElement, keep?: boolean): Draw | null {
     gl.uniform2f(u.uVel, o.vx || 0, o.vy || 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
+}
+
+export const canvas = document.querySelector<HTMLCanvasElement>('.gl')!;
+export const paint = { prog: 0 };
+
+const mouse = { x: -9, y: -9, tx: -9, ty: -9, vx: 0, vy: 0 };
+
+function resize(): void {
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
+  canvas.width = Math.round(innerWidth * dpr);
+  canvas.height = Math.round(innerHeight * dpr);
+}
+
+/** Starts the hero paint field. Returns false (and shows the plain pine page) when WebGL is unavailable. */
+export function initGL(): boolean {
+  let draw: Draw | null = null;
+  try { draw = makePainter(canvas); } catch (e) { console.warn(e); }
+  if (!draw) {
+    canvas.style.display = 'none';
+    paint.prog = 1.4; // nothing to animate; later choreography leaves the finished state
+    return false;
+  }
+  const paintField = draw;
+  let glActive = true;
+
+  resize(); addEventListener('resize', resize);
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerHeight; mouse.ty = 1 - e.clientY / innerHeight; });
+  }
+  const t0 = performance.now();
+  (function frame(now: number): void {
+    requestAnimationFrame(frame);
+    if (!glActive) return;
+    const px = mouse.x, py = mouse.y;
+    mouse.x += (mouse.tx - mouse.x) * 0.12; mouse.y += (mouse.ty - mouse.y) * 0.12;
+    if (px > -5) { mouse.vx = mouse.vx * 0.9 + (mouse.x - px) * 0.9; mouse.vy = mouse.vy * 0.9 + (mouse.y - py) * 0.9; }
+    paintField({ time: reduce ? 0 : (now - t0) / 1000, prog: paint.prog, scroll: reduce ? 0 : Math.min(scrollY / innerHeight, 1.2),
+      mx: mouse.x, my: mouse.y, vx: mouse.vx, vy: mouse.vy });
+  })(t0);
+  if ('IntersectionObserver' in window) {
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      glActive = seen.size > 0;
+    });
+    io.observe(document.querySelector('.hero')!); io.observe(document.querySelector('.footer')!);
+  }
+  return true;
 }
