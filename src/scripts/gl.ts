@@ -52,3 +52,38 @@ const FS = [
 ].join('\n');
 
 const VS = 'attribute vec2 a; void main(){ gl_Position=vec4(a,0.,1.); }';
+
+export interface DrawOpts {
+  prog: number; time?: number; scroll?: number; seed?: number; theme?: number;
+  mx?: number | null; my?: number | null; vx?: number; vy?: number;
+}
+type Draw = (o: DrawOpts) => void;
+
+function makePainter(cv: HTMLCanvasElement, keep?: boolean): Draw | null {
+  const gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: !!keep });
+  if (!gl) return null;
+  function sh(type: number, src: string): WebGLShader {
+    const s = gl!.createShader(type)!;
+    gl!.shaderSource(s, src); gl!.compileShader(s);
+    if (!gl!.getShaderParameter(s, gl!.COMPILE_STATUS)) throw new Error(gl!.getShaderInfoLog(s) ?? 'shader compile failed');
+    return s;
+  }
+  const pr = gl.createProgram()!;
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const u: Record<string, WebGLUniformLocation | null> = {};
+  ['uRes', 'uTime', 'uProg', 'uScroll', 'uSeed', 'uTheme', 'uMouse', 'uVel'].forEach((k) => { u[k] = gl.getUniformLocation(pr, k); });
+  return function draw(o) {
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(u.uRes, cv.width, cv.height);
+    gl.uniform1f(u.uTime, o.time || 0); gl.uniform1f(u.uProg, o.prog); gl.uniform1f(u.uScroll, o.scroll || 0);
+    gl.uniform1f(u.uSeed, o.seed || 0); gl.uniform1f(u.uTheme, o.theme || 0);
+    gl.uniform2f(u.uMouse, o.mx == null ? -9 : o.mx, o.my == null ? -9 : o.my);
+    gl.uniform2f(u.uVel, o.vx || 0, o.vy || 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+}
