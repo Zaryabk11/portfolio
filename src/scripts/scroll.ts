@@ -35,7 +35,8 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
   layoutFloor();
   const storyEl = practice.querySelector<HTMLCanvasElement>('.story')!;
   const story = makeStory(storyEl);
-  addEventListener('resize', () => { layoutFloor(); story.layout(); ScrollTrigger.refresh(); });
+  let resizeT = 0;
+  addEventListener('resize', () => { clearTimeout(resizeT); resizeT = window.setTimeout(() => { layoutFloor(); story.layout(); ScrollTrigger.refresh(); }, 150); });
   function sm(a: number, b: number, x: number): number { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
   // Scroll after the tilt alternates: hold at a step (its part of the line draws), glide to the next, hold again.
   const HOLD = .24, MOVE = .14;
