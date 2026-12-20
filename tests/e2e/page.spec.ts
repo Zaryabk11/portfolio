@@ -125,4 +125,23 @@ test.describe('intro and scroll choreography', () => {
       await expect(page.locator('.pin-spacer')).toHaveCount(0);
     });
   });
+
+  test('story canvas draws', async ({ page }) => {
+    await page.goto('/?nointro');
+    await page.waitForFunction(() => document.querySelector('.practice')?.classList.contains('is-3d'));
+    const top = await page.evaluate(() => {
+      const el = document.querySelector('.pin-spacer:has(> .practice)') ?? document.querySelector('.practice')!;
+      return el.getBoundingClientRect().top + scrollY;
+    });
+    // progress ~.3 of the pinned range (+=480%): the Idea stage, particles in flight
+    await page.evaluate((y) => window.scrollTo(0, y + innerHeight * 4.8 * 0.3), top);
+    await page.waitForTimeout(800);
+    const painted = await page.locator('canvas.story').evaluate((cv) => {
+      const c = cv as HTMLCanvasElement, g = c.getContext('2d')!;
+      const d = g.getImageData(0, Math.floor(c.height * 0.4), c.width, Math.max(1, Math.floor(c.height * 0.2))).data;
+      let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+      return n;
+    });
+    expect(painted).toBeGreaterThan(0);
+  });
 });
