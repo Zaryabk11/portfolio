@@ -1,4 +1,4 @@
-// Contact form endpoint. Static files in ./spike are served before this runs; anything else lands here.
+// Contact form endpoint. Static files in ./dist are served before this runs; anything else lands here.
 // Order of checks: shape of the request, bot traps, Cloudflare Turnstile, send limits, then Resend mails the owner.
 // The owner's address lives only in the TO_EMAIL secret, never in the page.
 
