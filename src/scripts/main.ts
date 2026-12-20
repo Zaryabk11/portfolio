@@ -7,6 +7,7 @@ import { initScroll } from './scroll';
 import { initIce } from './ice';
 import { loadDen } from './den';
 import { initShelf } from './shelf';
+import { initCase } from './case';
 
 initGL();
 paintCovers();
@@ -21,3 +22,4 @@ document.fonts.ready.then(() => {
 
 const shelf = initShelf();
 initIce({ onOpen: loadDen, onFreeze: () => shelf.putBack(true) });
+initCase();
