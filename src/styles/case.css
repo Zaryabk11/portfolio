@@ -1,0 +1,18 @@
+/* ---------- Case study overlay (opened from a card) ---------- */
+.case { position: fixed; inset: 0; z-index: 150; overflow-y: auto; overscroll-behavior: contain; visibility: hidden; }
+.case.is-open { visibility: visible; }
+.case__bg { position: fixed; inset: 0; background: var(--pine); opacity: 0; }
+.case__img { position: fixed; object-fit: cover; z-index: 1; }
+.case__close {
+  position: fixed; top: 20px; right: var(--gutter); z-index: 3; padding: 12px 20px; border-radius: 999px; font-family: var(--display); font-size: 14px;
+  background: rgb(var(--pine-rgb) / .55); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 0 0 1px rgb(255 255 255 / .08); opacity: 0;
+}
+.case__content { position: relative; z-index: 2; padding: calc(72vh + 56px) var(--gutter) 140px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); }
+.case__title { font-family: var(--display); font-weight: 600; font-stretch: 75%; font-size: clamp(64px, 9vw, 160px); line-height: .82; letter-spacing: -.03em; }
+.case__facts { margin-top: 32px; display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; font-family: var(--display); font-size: 15px; }
+.case__facts dt { color: rgb(var(--paper-rgb) / .5); }
+.case__body p { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.6; max-width: 38ch; color: rgb(var(--paper-rgb) / .82); }
+.case__body p + p { margin-top: 1.1em; }
+.case__body .case__lede { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.3; color: var(--paper); }
+
