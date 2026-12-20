@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const bodies = await Promise.all(projects.map(async (entry) => ({ id: entry.id, Content: (await render(entry)).Content })));
+---
+<div class="case" role="dialog" aria-modal="true" aria-labelledby="case-title" data-lenis-prevent>
+  <div class="case__bg"></div>
+  <button class="case__close" data-cursor="Close">Close</button>
+  <div class="case__content">
+    <div>
+      <h2 class="case__title" id="case-title"></h2>
+      <dl class="case__facts">
+        <dt>Role</dt><dd data-f="role"></dd>
+        <dt>Stack</dt><dd data-f="stack"></dd>
+        <dt>Year</dt><dd data-f="year"></dd>
+      </dl>
+    </div>
+    <div class="case__body">
+      <p class="case__lede" data-f="desc"></p>
+    </div>
+  </div>
+  {bodies.map(({ id, Content }) => (
+    <template data-case={id}><Content /></template>
+  ))}
+</div>
