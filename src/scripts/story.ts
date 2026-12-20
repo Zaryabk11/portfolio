@@ -137,6 +137,18 @@ export function makeStory(cv: HTMLCanvasElement): { layout(): void; draw(T: numb
       sentence(sm(.84, .98, T));
       return;
     }
+    if (T < 4) {
+      // Design: the sentence comes apart and the pen sketches the screen that answers it.
+      sentence(1 - sm(2, 2.1, T));
+      const dr = sm(2.4, 2.9, T);
+      if (dr > 0) {
+        let total = 0; strokes.forEach((s) => { total += s.r.length; });
+        let left = dr * total; cx.strokeStyle = KLEIN; cx.lineWidth = 2;
+        strokes.forEach((s) => { if (left <= 1) return; const n = Math.min(s.r.length, Math.ceil(left)); left -= n; path(s.r.slice(0, n)); cx.stroke(); });
+      }
+      particles('b', 'c2', 'c', 2.05, KLEIN, sm(2, 2.08, T) * (1 - sm(2.6, 2.9, T)), T, time);
+      return;
+    }
   }
 
   layout();
