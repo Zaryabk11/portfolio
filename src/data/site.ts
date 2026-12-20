@@ -34,3 +34,6 @@ export const books: Book[] = [
   { title: 'The Richest Man in Babylon', author: 'George S. Clason', note: 'Read.', cover: 'covers/babylon.jpg', height: 184, bg: '#B9BEB2', fg: 'var(--pine)' },
   { title: 'The Subtle Art of Not Giving a F*ck', author: 'Mark Manson', note: 'Read.', cover: 'covers/subtle-art.jpg', height: 196, bg: '#E9ECE4', fg: 'var(--pine)', outline: true },
 ];
+
+export const shelfCaption =
+  'I lean toward Dostoevsky, philosophy and abstraction. Right now it’s Kafka’s letters to Felice.';
