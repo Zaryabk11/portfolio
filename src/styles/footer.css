@@ -1,0 +1,96 @@
+/* ---------- Footer: the page lifts off, the ice freezes over, and a warm room waits behind it ---------- */
+.footer { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.footer__mega {
+  position: relative; z-index: 1; margin-bottom: -.2em; text-align: center; pointer-events: none;
+  font-family: var(--display); font-weight: 700; font-stretch: 75%; font-size: 15.5vw; line-height: .8; letter-spacing: -.03em; white-space: nowrap; color: var(--paper);
+}
+.ice {
+  --frost: 1; --crack: 0;
+  position: relative; z-index: 2; margin: 0 clamp(8px, 1.2vw, 18px) clamp(8px, 1.2vw, 18px);
+  min-height: clamp(460px, 62svh, 620px); border-radius: clamp(22px, 2.4vw, 36px); overflow: hidden;
+  box-shadow: 0 30px 80px rgb(0 0 0 / .35);
+}
+/* The ice is one frosted layer clipped to the blocks still standing. Nothing inside it uses mix-blend-mode:
+   that would isolate it and the backdrop blur would then see nothing behind it. */
+.ice__frost, .shard {
+  -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .11 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgb(32 46 42 / .55) 0%, rgb(var(--pine-rgb) / .78) 100%);   /* light enough that the room shows through */
+}
+.ice__frost { position: absolute; inset: 0; z-index: 1; }
+.ice__cracks { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.ice__cracks path { stroke: rgb(255 255 255 / .3); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: var(--crack); }
+.ice__cracks .fresh { stroke: rgb(255 255 255 / .85); stroke-dasharray: none; fill: none; }
+.ice__content {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; color: var(--paper);
+  display: flex; flex-direction: column; justify-content: space-between; padding: clamp(28px, 4vw, 56px); padding-top: calc(clamp(28px, 4vw, 56px) + 4vw);
+}
+.ice__content a, .ice__content button { pointer-events: auto; }
+/* Frost creeps up from the bottom edge as it forms. */
+.ice > .ice__frost, .ice > .ice__cracks, .ice > .ice__content {
+  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--frost) * 130% - 30%), transparent calc(var(--frost) * 130%));
+  mask-image: linear-gradient(to top, #000 calc(var(--frost) * 130% - 30%), transparent calc(var(--frost) * 130%));
+}
+.shard { position: absolute; inset: 0; z-index: 4; pointer-events: none; will-change: transform, opacity; }
+/* When the whole sheet goes, dozens of shards fall at once: skip the live blur on those to keep it smooth. */
+.shard--lite { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, rgb(52 66 61 / .94), rgb(var(--pine-rgb) / .96)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+.ice.is-open > .ice__frost, .ice.is-open > .ice__cracks, .ice.is-open > .ice__content { display: none; }
+.ice__top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.ice__ask { font-family: var(--display); font-weight: 500; font-size: clamp(28px, 3.3vw, 52px); line-height: 1.02; letter-spacing: -.035em; max-width: 16ch; }
+.ice__links { list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.7; }
+.ice__links a, .den__bar a, .dota__link { background: linear-gradient(var(--klein), var(--klein)) left bottom / 0 2px no-repeat; transition: background-size .35s var(--ease-in); padding-bottom: 2px; }
+.ice__links a:hover, .den__bar a:hover, .dota__link:hover { background-size: 100% 2px; }
+.ice__base { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-family: var(--display); font-size: 13px; color: rgb(var(--paper-rgb) / .6); margin-top: 48px; }
+.ice__break, .den__freeze { appearance: none; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 99px; padding: 8px 16px; border: 1px solid currentColor; }
+.ice__break { color: var(--paper); border-color: rgb(var(--paper-rgb) / .35); }
+.ice__break:not(:focus-visible) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* keyboard way in; the ice itself is the invitation */
+
+/* The room behind the ice: music, books, Dota. Lit paper against the cold glass. */
+.den {
+  position: absolute; inset: 0; z-index: 0; background: var(--paper); color: var(--pine);
+  padding: clamp(28px, 3.4vw, 52px); display: grid; align-items: start;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .75fr); grid-template-rows: auto 1fr auto;
+  gap: clamp(20px, 2.4vw, 32px) clamp(24px, 3.4vw, 56px);
+}
+.ice.is-open .den { position: relative; inset: auto; min-height: inherit; }
+.den__title { grid-column: 1 / -1; font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3vw, 48px); line-height: 1; letter-spacing: -.035em; outline: none; }
+.den__h { font-family: var(--display); font-weight: 500; font-size: 15px; color: rgb(var(--pine-rgb) / .6); margin: 0 0 14px; }
+.den__player { display: block; width: 100%; border: 0; border-radius: 12px; background: rgb(var(--pine-rgb) / .08); }
+.shelf { display: flex; align-items: flex-end; gap: 6px; height: 214px; padding: 0 6px; border-bottom: 3px solid var(--pine); }
+.spine {
+  appearance: none; border: 0; cursor: pointer; writing-mode: vertical-rl; text-align: start; display: flex; align-items: center;
+  width: auto; min-width: 40px; padding: 14px 10px; border-radius: 3px 3px 1px 1px; font-family: var(--display); font-weight: 500; font-size: 13px; letter-spacing: -.01em;
+  background: var(--pine); color: var(--paper); transition: transform .35s var(--ease-in); box-shadow: inset -4px 0 0 rgb(0 0 0 / .12);
+}
+.spine:hover, .spine:focus-visible { transform: translateY(-8px); }
+.spine.is-reading { transform: rotate(-8deg); transform-origin: 0 100%; margin-left: 16px; background: var(--klein); }
+.spine.is-reading:hover, .spine.is-reading:focus-visible { transform: rotate(-8deg) translateY(-8px); }
+/* A pulled book leaves its gap on the shelf; the rest step back while its cover faces you. */
+.shelf { position: relative; }
+.shelf .spine { transition: transform .35s var(--ease-in), opacity .3s; }
+.shelf.is-out .spine { opacity: .4; }
+.shelf.is-out .spine.is-on { opacity: 0; }
+.book {
+  appearance: none; border: 0; padding: 0; cursor: pointer; position: absolute; z-index: 2; left: 50%; bottom: 6px;
+  width: 136px; height: 204px; margin-left: -68px; overflow: hidden; border-radius: 2px 5px 5px 2px;
+  font-family: var(--display); font-weight: 500; font-size: 19px; line-height: 1.05; letter-spacing: -.02em; text-align: left;
+  box-shadow: 0 28px 44px -14px rgb(0 0 0 / .5), 0 2px 6px rgb(0 0 0 / .2);
+}
+.book[hidden] { display: none; }
+.book img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.book span { display: block; padding: 20px 16px; }
+.book::after { content: ''; position: absolute; inset: 0; pointer-events: none;   /* the hinge where the cover folds */
+  background: linear-gradient(90deg, rgb(0 0 0 / .28), transparent 5%, rgb(255 255 255 / .14) 6.5%, transparent 10%); }
+.shelf__cap { margin-top: 16px; font-size: 17px; line-height: 1.45; max-width: 34ch; color: rgb(var(--pine-rgb) / .82); min-height: 3em; }
+.dota__rank { font-family: var(--display); font-weight: 600; font-stretch: 75%; font-size: clamp(48px, 4.6vw, 76px); line-height: .9; letter-spacing: -.02em; color: var(--klein); }
+.dota__as { margin-top: 10px; font-size: 17px; color: rgb(var(--pine-rgb) / .82); }
+.dota__form { margin-top: 16px; font-family: var(--display); font-size: 14px; }
+.dota__form i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; border: 1.5px solid var(--klein); }
+.dota__form i.w { background: var(--klein); }
+.dota__form span { display: block; margin-top: 8px; color: rgb(var(--pine-rgb) / .7); }
+.dota__link { display: inline-block; margin-top: 18px; font-family: var(--display); font-size: 15px; }
+.den__bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-top: 18px; border-top: 1px solid rgb(var(--pine-rgb) / .15); font-family: var(--display); font-size: 15px; }
+.den__links { display: flex; gap: 24px; list-style: none; margin: 0 auto 0 0; padding: 0; }
+
+
