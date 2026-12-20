@@ -1,0 +1,13 @@
+<dialog class="write" aria-labelledby="write-h" data-lenis-prevent>
+  <div class="write__head"><h2 class="write__h" id="write-h">Write to me</h2><button type="button" class="write__close">Close</button></div>
+  <p class="write__lede">Tell me about the idea. I’ll reply to the email you leave here.</p>
+  <form class="write__form" data-sitekey="0x4AAAAAAG4JChyLe3FyYamZ">
+    <label>Your email<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+    <label>Subject<input name="subject" required maxlength="150"></label>
+    <label>Message<textarea name="message" required minlength="2" maxlength="5000" rows="6"></textarea></label>
+    <div class="write__trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="write__check"></div>
+    <div class="write__row"><button class="write__send" type="submit">Send message</button><p class="write__status" role="status"></p></div>
+  </form>
+  <div class="write__done" hidden><p class="write__h">Sent.</p><p class="write__lede"></p></div>
+</dialog>
