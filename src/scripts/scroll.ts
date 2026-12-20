@@ -70,4 +70,10 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
     onUpdate: (self) => { renderFloor(self.progress); } });
   (function drift(now: number): void { requestAnimationFrame(drift); if (floorST.isActive && storyT > 0 && storyT < 3) story.draw(storyT, now / 1000); })(0); // particles keep breathing while you pause
 
+  /* ---- Transition 2: the paper sheet holds and sinks while the dark work sheet slides over it ---- */
+  ScrollTrigger.create({ trigger: '.sheet--paper', start: 'bottom bottom', end: '+=100%', pin: true, pinSpacing: false });
+  gsap.timeline({ scrollTrigger: { trigger: '.sheet--paper', start: 'bottom bottom', end: '+=100%', scrub: true } })
+    .to('.sheet__body', { scale: .93, ease: 'none' }, 0)
+    .to('.sheet__dim', { opacity: .6, ease: 'none' }, 0);
 }
+
