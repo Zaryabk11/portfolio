@@ -102,3 +102,28 @@ describe('limits', () => {
     await expectErr(await post(), 429, 'limit');
   });
 });
+
+describe('send', () => {
+  it('502s when Resend fails', async () => {
+    resendStatus = 500;
+    await expectErr(await post(), 502, 'send');
+  });
+  it('sends the mail on the happy path without leaking the owner address', async () => {
+    const res = await post();
+    expect(res.status).toBe(200);
+    const text = await res.text();
+    expect(JSON.parse(text)).toEqual({ ok: true });
+    expect(text).not.toContain('owner@test.invalid');
+    const [, init] = resendCalls()[0];
+    expect(JSON.parse(init.body)).toMatchObject({
+      from: 'Portfolio contact <onboarding@resend.dev>',
+      to: ['owner@test.invalid'],
+      reply_to: 'a@b.co',
+      subject: 'Portfolio: Hi',
+    });
+  });
+  it('strips newlines from the subject', async () => {
+    await post({ subject: 'Hi\r\nBcc: x' });
+    expect(JSON.parse(resendCalls()[0][1].body).subject).toBe('Portfolio: Hi Bcc: x');
+  });
+});
