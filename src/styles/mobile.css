@@ -9,6 +9,7 @@
   .card__tag { display: none; }
   .card__desc { margin-top: 8px; }
   .case__content { grid-template-columns: 1fr; padding-top: calc(52vh + 40px); }
+  .case__side { position: static; }
   .den { grid-template-columns: 1fr; }
   .den__books { order: 1; } .den__dota { order: 2; } .den__music { order: 3; } .den__bar { order: 4; }   /* the spines and rank are what show through the ice on a phone */
   .ice:not(.is-open) .den { overflow: hidden; }

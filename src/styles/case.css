@@ -9,6 +9,8 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 0 0 1px rgb(255 255 255 / .08); opacity: 0;
 }
 .case__content { position: relative; z-index: 2; padding: calc(72vh + 56px) var(--gutter) 140px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); }
+.case__side { position: sticky; top: 48px; align-self: start; } /* the title stays beside the long body instead of leaving the left half empty */
+.case__facts a { color: var(--paper); text-underline-offset: .25em; }
 .case__title { font-family: var(--display); font-weight: 600; font-stretch: 75%; font-size: clamp(64px, 9vw, 160px); line-height: .82; letter-spacing: -.03em; }
 .case__facts { margin-top: 32px; display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; font-family: var(--display); font-size: 15px; }
 .case__facts dt { color: rgb(var(--paper-rgb) / .5); }
