@@ -7,12 +7,13 @@ const bodies = await Promise.all(projects.map(async (entry) => ({ id: entry.id, 
   <div class="case__bg"></div>
   <button class="case__close" data-cursor="Close">Close</button>
   <div class="case__content">
-    <div>
+    <div class="case__side">
       <h2 class="case__title" id="case-title"></h2>
       <dl class="case__facts">
         <dt>Role</dt><dd data-f="role"></dd>
         <dt>Stack</dt><dd data-f="stack"></dd>
         <dt>Year</dt><dd data-f="year"></dd>
+        <dt data-repo-row>Code</dt><dd data-repo-row><a data-repo-link></a></dd>
       </dl>
     </div>
     <div class="case__body">

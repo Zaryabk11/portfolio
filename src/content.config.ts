@@ -13,6 +13,7 @@ const projects = defineCollection({
     kind: z.string(),
     cover: z.string().startsWith('/work/'),
     order: z.number(),
+    repo: z.string().url().optional(),
   }),
 });
 

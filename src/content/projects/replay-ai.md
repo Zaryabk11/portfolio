@@ -7,11 +7,12 @@ year: 2026
 kind: Design and code
 cover: /work/replay-cover.jpg
 order: 2
+repo: https://github.com/Zaryabk11/replay-ai
 ---
 
 Meeting summaries are easy to doubt, because nothing shows where a line came from. Replay AI makes every takeaway checkable: each point in the summary and each action item carries a timestamp, and clicking one jumps to that line in the transcript and plays from there.
 
-I designed it in Manus under the name Recap, and it became Replay AI. Deep teal and harbor blue on mist paper, Geist for interface text and Newsreader for headlines.
+The design boards below still carry its working name, Recap. I designed them in Manus before the product became Replay AI, so the screens say Recap and the app says Replay AI. Deep teal and harbor blue on mist paper, Geist for interface text and Newsreader for headlines.
 
 ![The landing board: "Never lose the thread of a meeting again", with a transcript, a cited summary and next steps.](/work/replay-landing.jpg)
 
@@ -29,12 +30,10 @@ Action items arrive as proposals with a confidence level. You accept, edit or di
 
 ![Action item triage, with counts for proposed, accepted and dismissed items.](/work/replay-actions.jpg)
 
-A recap can be shared by a public link, so someone without an account can read it.
+A meeting summary can be shared by a public link, so someone without an account can read it.
 
 ![Access and share: sign-in, the share dialog and the public read-only page.](/work/replay-share.jpg)
 
 ### The build
 
 Next.js 16 with TypeScript and Tailwind, Postgres on Neon through Prisma, and Better Auth for accounts. Deepgram transcribes with speaker labels, and Gemini writes the summary. Both sit behind one provider interface, so neither SDK is used outside that folder. A transcript too long for one call is summarized in chunks and then merged, instead of being cut short.
-
-Code: [github.com/Zaryabk11/replay-ai](https://github.com/Zaryabk11/replay-ai)

@@ -7,6 +7,7 @@ year: 2026
 kind: Design and code
 cover: /work/hissa-cover.jpg
 order: 1
+repo: https://github.com/Zaryabk11/hissa
 ---
 
 Most calorie apps are cold, and none of them think in roti. Hissa is for desi home eaters who are working out: you snap your plate and it tells you how much to eat in roti, katori and plate wedges, fitted to what is left of today's budget. Calories stay in the background and are always labelled as an estimate.
@@ -26,5 +27,3 @@ The tone is a calm coach. There are no red warnings: going over budget shows a l
 An Expo app talks to an Express API, both in TypeScript. Google sign-in runs through Supabase Auth. It has scan, plan, saved meals and a daily log, friends with usernames, streaks, nudges and cheers, and a short Food and Feel check-in.
 
 It is still in development. The API is not deployed yet, and I have not run the full sign-in and scan flow on a physical phone.
-
-Code: [github.com/Zaryabk11/hissa](https://github.com/Zaryabk11/hissa)
