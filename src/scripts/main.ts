@@ -1,5 +1,5 @@
 import { reduce, SplitText } from './motion';
-import { initGL, paintCovers } from './gl';
+import { initGL } from './gl';
 import { initCursor } from './cursor';
 import { initHandoff } from './handoff';
 import { runIntro } from './intro';
@@ -11,7 +11,6 @@ import { initCase } from './case';
 import { initWrite } from './write';
 
 initGL();
-paintCovers();
 initCursor();
 const handoff = initHandoff();
 

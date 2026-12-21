@@ -61,8 +61,8 @@ export interface DrawOpts {
 }
 type Draw = (o: DrawOpts) => void;
 
-function makePainter(cv: HTMLCanvasElement, keep?: boolean): Draw | null {
-  const gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: !!keep });
+function makePainter(cv: HTMLCanvasElement): Draw | null {
+  const gl = cv.getContext('webgl', { antialias: false, alpha: false });
   if (!gl) return null;
   function sh(type: number, src: string): WebGLShader {
     const s = gl!.createShader(type)!;
@@ -136,17 +136,4 @@ export function initGL(): boolean {
     io.observe(document.querySelector('.hero')!); io.observe(document.querySelector('.footer')!);
   }
   return true;
-}
-
-/** Card covers: paintings from the same shader, one composition per project (stand-ins for real screenshots). */
-export function paintCovers(): void {
-  const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 860;
-  let paintCover: Draw | null = null;
-  try { paintCover = makePainter(cv, true); } catch { /* flat --pine-2 cover stays */ }
-  if (!paintCover) return;
-  document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
-    paintCover!({ prog: 1.4, seed: +card.dataset.seed!, theme: +card.dataset.theme!, time: +card.dataset.seed! * 10 });
-    const url = cv.toDataURL('image/jpeg', 0.88);
-    card.querySelectorAll('img').forEach((img) => { img.src = url; });
-  });
 }
