@@ -30,9 +30,11 @@ export function initCase(): void {
     const d = card.dataset;
     caseEl.querySelector('.case__title')!.textContent = d.title ?? '';
     caseEl.querySelectorAll<HTMLElement>('[data-f]').forEach((el) => { el.textContent = d[el.dataset.f!] ?? ''; });
-    const link = caseEl.querySelector<HTMLAnchorElement>('[data-repo-link]')!;
-    caseEl.querySelectorAll<HTMLElement>('[data-repo-row]').forEach((el) => { el.hidden = !d.repo; });
-    if (d.repo) { link.href = d.repo; link.textContent = d.repo.replace('https://', ''); }
+    for (const k of ['repo', 'live'] as const) { // a row of facts that is a link, hidden when the project has none
+      const url = d[k], a = caseEl.querySelector<HTMLAnchorElement>(`[data-${k}-link]`)!;
+      caseEl.querySelectorAll<HTMLElement>(`[data-${k}-row]`).forEach((el) => { el.hidden = !url; });
+      if (url) { a.href = url; a.textContent = url.replace(/^https:\/\/|\/$/g, ''); }
+    }
     // the written case study replaces whatever the last card left, grouped so each image sits beside its text
     body.replaceChildren();
     const tpl = document.querySelector<HTMLTemplateElement>('template[data-case="' + d.slug + '"]');

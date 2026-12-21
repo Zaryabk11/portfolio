@@ -10,7 +10,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     <div class="stack">
       {projects.map(({ id, data: p }) => (
         <article class="card" tabindex="0" role="button" data-cursor="Open" data-slug={id}
-          data-title={p.title} data-desc={p.desc} data-role={p.role} data-stack={p.stack} data-year={String(p.year)} data-repo={p.repo}>
+          data-title={p.title} data-desc={p.desc} data-role={p.role} data-stack={p.stack} data-year={String(p.year)} data-repo={p.repo} data-live={p.live}>
           <div class="card__media"><img class="card__cover card__cover--base" src={p.cover} alt=""><img class="card__cover card__cover--hover" src={p.cover} alt=""></div>
           <div class="card__info"><div><span class="card__tag">{p.kind}</span><h3 class="card__title">{p.title}</h3><p class="card__desc">{p.desc}</p></div><p class="card__meta">{p.stack}. {p.year}</p></div>
           <div class="card__shade"></div>
