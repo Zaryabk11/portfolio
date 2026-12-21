@@ -16,3 +16,7 @@
 .case__body p + p { margin-top: 1.1em; }
 .case__body .case__lede { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.3; color: var(--paper); }
 
+.case__body h3 { margin: 2.2em 0 .7em; font-family: var(--display); font-weight: 600; font-size: clamp(24px, 2vw, 30px); line-height: 1.1; letter-spacing: -.01em; }
+.case__body p:has(> img) { max-width: none; margin-block: 1.6em; }
+.case__body img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.case__body a { color: var(--paper); text-underline-offset: .25em; }
