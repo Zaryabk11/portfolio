@@ -16,7 +16,7 @@ test.describe('static markup (no JS)', () => {
     const h1 = await page.locator('h1').innerText();
     expect(h1).toContain('I design products,');
     expect(h1).toContain('then I build them.');
-    await expect(page.locator('.card')).toHaveCount(4);
+    await expect(page.locator('.card')).toHaveCount(3);
     await expect(page.locator('.spine')).toHaveCount(5);
   });
 
@@ -66,11 +66,15 @@ test.describe('motion core', () => {
     }
   });
 
-  test('covers painted', async ({ page }) => {
+  test('covers load', async ({ page }) => {
     await page.goto('/?nointro');
     const covers = page.locator('.card__cover--base');
-    await expect(covers).toHaveCount(4);
-    for (const img of await covers.all()) await expect(img).toHaveAttribute('src', /^data:image\/jpeg/);
+    await expect(covers).toHaveCount(3);
+    for (const img of await covers.all()) {
+      await expect(img).toHaveAttribute('src', /^\/work\/.+\.jpg$/);
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
   });
 
   test('handoff drag', async ({ page }) => {

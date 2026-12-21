@@ -5,8 +5,9 @@ test('open and close', async ({ page }) => {
   const card = page.locator('.card').first(), overlay = page.locator('.case');
   await card.click();
   await expect(overlay).toHaveClass(/is-open/);
-  await expect(page.locator('#case-title')).toHaveText('Atlas');
-  await expect(page.locator('.case__body')).toContainText('This is a sample project. In the real version, this page tells the story in three parts');
+  await expect(page.locator('#case-title')).toHaveText('Hissa');
+  await expect(page.locator('.case__body')).toContainText('Most calorie apps are cold');
+  await expect(page.locator('.case__body img').first()).toHaveAttribute('src', '/work/hissa-landing.jpg');
   await expect(page.locator('.case__close')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(overlay).not.toHaveClass(/is-open/);
