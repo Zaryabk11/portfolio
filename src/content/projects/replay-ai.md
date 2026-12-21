@@ -8,31 +8,30 @@ kind: Design and code
 cover: /work/replay-cover.jpg
 order: 2
 repo: https://github.com/Zaryabk11/replay-ai
+live: https://replay-ai-mauve.vercel.app/
 ---
 
 Meeting summaries are easy to doubt, because nothing shows where a line came from. Replay AI makes every takeaway checkable: each point in the summary and each action item carries a timestamp, and clicking one jumps to that line in the transcript and plays from there.
 
-The design boards below still carry its working name, Recap. I designed them in Manus before the product became Replay AI, so the screens say Recap and the app says Replay AI. Deep teal and harbor blue on mist paper, Geist for interface text and Newsreader for headlines.
+I designed it in Manus, where it was called Recap, and renamed it Replay AI when I built it. Deep teal and harbor blue on mist paper, Geist for interface text and Newsreader for headlines. Every screen on this page is the live app in its demo mode, running on sample recordings.
 
-![The landing board: "Never lose the thread of a meeting again", with a transcript, a cited summary and next steps.](/work/replay-landing.jpg)
+![The landing page, with a demo mode that opens a sample workspace.](/work/replay-landing.jpg)
 
 ### Following the pipeline
 
-Processing a recording takes a while, so the design shows it as a seven-step board: queued, uploaded, transcribing, summarizing, validating, failed with a retry, ready. The code follows the same shape. One background function runs transcribe, summarize, validate and save, each as its own step, so a retry resumes where it stopped.
+Processing a recording takes a while, so every meeting shows its state in the library: queued, uploaded, transcribing, summarizing, validating, failed with a retry, or ready. The code follows the same shape. One background function runs transcribe, summarize, validate and save, each as its own step, so a retry resumes where it stopped.
 
-![The processing board, with each pipeline step, its status and what failed.](/work/replay-pipeline.jpg)
+![The meeting library, listing each recording with its status and length.](/work/replay-library.jpg)
 
 ### Reading and acting
 
-![The meeting view: a multi-speaker transcript, a citation panel and a player.](/work/replay-transcript.jpg)
+A meeting opens as a summary beside a transcript with speaker labels. Key takeaways carry timestamp chips, and the player sits underneath. Action items arrive as proposals: you accept, edit or dismiss each one, instead of writing them down yourself. A summary can also be shared by a public link, so someone without an account can read it.
 
-Action items arrive as proposals with a confidence level. You accept, edit or dismiss each one, instead of writing them down yourself.
+![A meeting: the cited summary, key takeaways and a speaker-labelled transcript.](/work/replay-meeting.jpg)
 
-![Action item triage, with counts for proposed, accepted and dismissed items.](/work/replay-actions.jpg)
+Insights keeps a running count across every meeting: recordings processed, minutes transcribed, action items accepted, pending or dismissed, and citation accuracy.
 
-A meeting summary can be shared by a public link, so someone without an account can read it.
-
-![Access and share: sign-in, the share dialog and the public read-only page.](/work/replay-share.jpg)
+![The insights page, with totals and a per-meeting table.](/work/replay-insights.jpg)
 
 ### The build
 

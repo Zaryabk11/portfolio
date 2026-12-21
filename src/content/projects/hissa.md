@@ -20,7 +20,7 @@ The look is painted and sticker-like, and it takes its culture from food and peo
 
 The tone is a calm coach. There are no red warnings: going over budget shows a lighter plate and kind copy. A streak is shared with one friend, and the friend sees that you logged, never what you ate. Dabbu, the mascot, is a portion dial with no face, whose rings fill with mood.
 
-![The plan screen: a plate split into rice, karahi, sabzi and daal, with each portion listed in katori.](/work/hissa-plan.jpg)
+![Four screens from the app: today's budget, confirming what the scan found, the portion plan in katori, and friends with streaks and cheers.](/work/hissa-screens.jpg)
 
 ### The build
 
