@@ -18,12 +18,25 @@ test('layout: no sideways scroll, images beside their text, repo link shown', as
   await page.goto('/?nointro');
   await page.locator('.card').first().click();
   await expect(page.locator('.case__close')).toBeFocused();
-  await expect(page.locator('.case__facts a')).toHaveAttribute('href', 'https://github.com/Zaryabk11/hissa');
+  await expect(page.locator('[data-repo-link]')).toHaveAttribute('href', 'https://github.com/Zaryabk11/hissa');
   expect(await page.evaluate(() => { const c = document.querySelector('.case')!; return c.scrollWidth - c.clientWidth; })).toBe(0);
   if (page.viewportSize()!.width < 860) return; // one column on a phone
   const sec = page.locator('.case__sec', { has: page.locator('.case__txt') }).first();
   const [txt, fig] = await Promise.all([sec.locator('.case__txt').boundingBox(), sec.locator('.case__fig').boundingBox()]);
   expect(fig!.x).toBeGreaterThan(txt!.x + txt!.width); // side by side, not stacked
+});
+
+test('Replay AI links its live demo and its repo; Hissa has no live row', async ({ page }) => {
+  await page.goto('/?nointro');
+  await page.locator('.card').nth(1).click();
+  await expect(page.locator('#case-title')).toHaveText('Replay AI');
+  await expect(page.locator('.case__facts a[href="https://replay-ai-mauve.vercel.app/"]')).toBeVisible();
+  await expect(page.locator('.case__facts a[href="https://github.com/Zaryabk11/replay-ai"]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.case')).not.toHaveClass(/is-open/);
+  await page.locator('.card').first().click();
+  await expect(page.locator('#case-title')).toHaveText('Hissa');
+  await expect(page.locator('[data-live-row]').first()).toBeHidden();
 });
 
 test('the hero scrolls with the text from the first frame', async ({ page }) => {
