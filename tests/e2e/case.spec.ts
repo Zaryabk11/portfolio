@@ -14,16 +14,24 @@ test('open and close', async ({ page }) => {
   await expect(card).toBeFocused();
 });
 
-test('layout: no sideways scroll, title stays beside the body, repo link shown', async ({ page }) => {
+test('layout: no sideways scroll, images beside their text, repo link shown', async ({ page }) => {
   await page.goto('/?nointro');
   await page.locator('.card').first().click();
   await expect(page.locator('.case__close')).toBeFocused();
-  const link = page.locator('.case__facts a');
-  await expect(link).toHaveAttribute('href', 'https://github.com/Zaryabk11/hissa');
+  await expect(page.locator('.case__facts a')).toHaveAttribute('href', 'https://github.com/Zaryabk11/hissa');
   expect(await page.evaluate(() => { const c = document.querySelector('.case')!; return c.scrollWidth - c.clientWidth; })).toBe(0);
-  if (page.viewportSize()!.width < 860) return; // one column on a phone, nothing to stick
-  await page.evaluate(() => { document.querySelector('.case')!.scrollTop = 1500; });
-  await expect.poll(() => page.locator('.case__title').evaluate((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })).toBe(true);
+  if (page.viewportSize()!.width < 860) return; // one column on a phone
+  const sec = page.locator('.case__sec', { has: page.locator('.case__txt') }).first();
+  const [txt, fig] = await Promise.all([sec.locator('.case__txt').boundingBox(), sec.locator('.case__fig').boundingBox()]);
+  expect(fig!.x).toBeGreaterThan(txt!.x + txt!.width); // side by side, not stacked
+});
+
+test('the hero scrolls with the text from the first frame', async ({ page }) => {
+  await page.goto('/?nointro');
+  await page.locator('.card').first().click();
+  await expect(page.locator('.case')).toHaveClass(/is-open/);
+  // still mid-animation: the close button has not finished fading in
+  expect(await page.locator('.case__img').evaluate((el) => getComputedStyle(el).position)).toBe('absolute');
 });
 
 test('keyboard open', async ({ page }) => {
