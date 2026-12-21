@@ -10,10 +10,9 @@ const projects = defineCollection({
     role: z.string(),
     stack: z.string(),
     year: z.number(),
-    seed: z.number(),
-    theme: z.union([z.literal(0), z.literal(1)]),
+    kind: z.string(),
+    cover: z.string().startsWith('/work/'),
     order: z.number(),
-    sample: z.boolean(),
   }),
 });
 
