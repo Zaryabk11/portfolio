@@ -36,3 +36,5 @@ Insights keeps a running count across every meeting: recordings processed, minut
 ### The build
 
 Next.js 16 with TypeScript and Tailwind, Postgres on Neon through Prisma, and Better Auth for accounts. Deepgram transcribes with speaker labels, and Gemini writes the summary. Both sit behind one provider interface, so neither SDK is used outside that folder. A transcript too long for one call is summarized in chunks and then merged, instead of being cut short.
+
+![The stack: Next.js 16, TypeScript and Tailwind CSS, Postgres on Neon through Prisma, Better Auth for accounts, Deepgram for transcripts and Gemini for summaries.](/work/replay-stack.jpg)
