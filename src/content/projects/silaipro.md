@@ -22,7 +22,3 @@ Measurements are a template for each garment, with a fraction keypad for values 
 Karigars have their own view of the work, with a progress bar for each person. The reports show revenue, pending balances and the mix of orders by status.
 
 ![Customers, the karigar list with progress, and the monthly report.](/work/silaipro-shop.jpg)
-
-### Urdu, dark mode and offline
-
-Six priority screens are designed in Urdu, right to left, and there is a dark theme. The set includes sync and offline screens.
