@@ -26,4 +26,4 @@ The tone is a calm coach. There are no red warnings: going over budget shows a l
 
 An Expo app talks to an Express API, both in TypeScript. Google sign-in runs through Supabase Auth. It has scan, plan, saved meals and a daily log, friends with usernames, streaks, nudges and cheers, and a short Food and Feel check-in.
 
-It is still in development. The API is not deployed yet, and I have not run the full sign-in and scan flow on a physical phone.
+![The stack: an Expo app on React Native talks to an Express API, with Supabase handling accounts and Google sign-in. Inside the app: scan, plan, saved meals, daily log, friends and streaks, and the Food and Feel check-in.](/work/hissa-stack.jpg)
