@@ -22,6 +22,14 @@ test('three taps open the room', async ({ page }) => {
   await expect(page.locator('.dota__form i')).toHaveCount(10);
 });
 
+test('the room is fully visible once the ice breaks, even when it makes the footer taller', async ({ page }) => {
+  await page.goto('/?nointro');
+  for (let i = 0; i < 3; i++) await tap(page);
+  await opened(page);
+  await page.waitForTimeout(600); // the footer's scroll animation re-measures after the room opens
+  expect(await page.locator('.den').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+});
+
 test('nothing third-party before breaking', async ({ page }) => {
   const hosts: string[] = [];
   page.on('request', (r) => hosts.push(new URL(r.url()).host));
