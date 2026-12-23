@@ -20,6 +20,13 @@ test.describe('static markup (no JS)', () => {
     await expect(page.locator('.spine')).toHaveCount(5);
   });
 
+  test('hero call to action', async ({ page }) => {
+    await page.goto('/?nointro');
+    await expect(page.locator('.hero a[href="#work"]')).toHaveText('See my work');
+    await expect(page.locator('.hero a[href="#write"][data-write]')).toHaveText('Write to me');
+    await expect(page.locator('.hero__sub')).toContainText('first sketch all the way to deployment');
+  });
+
   test('den is inert and the player is lazy', async ({ page }) => {
     await page.goto('/?nointro');
     await expect(page.locator('.den')).toHaveAttribute('inert', '');
@@ -75,6 +82,18 @@ test.describe('motion core', () => {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     }
+  });
+
+  test('hero "See my work" scrolls to the projects', async ({ page }) => {
+    await page.goto('/?nointro');
+    await page.locator('.hero__btn').click();
+    await expect.poll(() => page.locator('#work').evaluate((el) => Math.abs(el.getBoundingClientRect().top)), { timeout: 5000 }).toBeLessThan(4);
+  });
+
+  test('hero "Write to me" opens the contact sheet', async ({ page }) => {
+    await page.goto('/?nointro');
+    await page.locator('.hero__link').click();
+    await expect(page.locator('dialog.write')).toHaveAttribute('open', '');
   });
 
   test('handoff drag', async ({ page }) => {
