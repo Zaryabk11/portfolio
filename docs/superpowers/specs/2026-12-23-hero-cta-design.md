@@ -22,7 +22,7 @@ The first screen after the name reveal has no action on it: the only "Write to m
 ## The design
 - Headline about 20% larger: `clamp(48px, 8.2vw, 136px)`.
 - Subtitle `clamp(19px, 1.6vw, 24px)`, copy: "A full-stack engineer who takes a product from the first sketch all the way to deployment."
-- CTA row under the subtitle: a Klein pill "See my work" (`href="#work"`, smooth-scrolls through Lenis) and a paper text link "Write to me" (`data-write`, reuses the contact sheet). Both carry `data-cursor` labels like the rest of the site. Without JS they still work as anchors.
+- CTA under the subtitle: one Klein pill "Write to me" (`data-write`, opens the contact sheet). "See my work" was tried and removed: jumping to the projects skipped the scroll story above them.
 - Underline: the intro's brush path, inline SVG under line two, `aria-hidden`. Drawn with a stroke-dash after the headline lines land, in the intro and in `?nointro`.
 - Scroll cue (my calls): a short vertical Klein brush stroke at the bottom right of the hero, desktop only (on a phone the CTA row already fills the bottom). It draws down once after the underline, then every few seconds the paint slides down and off it, slowly, with a long pause between. It fades out as the hero recedes on scroll.
 - Reduced motion: the underline and cue are shown finished and still; nothing loops.

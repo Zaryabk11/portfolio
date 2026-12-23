@@ -1,4 +1,4 @@
-import { reduce, SplitText, lenis } from './motion';
+import { reduce, SplitText } from './motion';
 import { initGL } from './gl';
 import { initCursor } from './cursor';
 import { initHandoff } from './handoff';
@@ -18,14 +18,6 @@ document.fonts.ready.then(() => {
   const lines = SplitText.create('.hero__title .line', { type: 'lines', mask: 'lines' }).lines;
   runIntro(lines);
   if (!reduce) initScroll(handoff); // everything below the hero is scroll choreography
-});
-
-// Lenis owns the scroll, so the hero's anchor goes through it; without Lenis the plain anchor jump stands.
-document.querySelector('.hero__btn')?.addEventListener('click', (e) => {
-  if (!lenis) return;
-  e.preventDefault();
-  lenis.start(); // clicked during the intro, which holds the scroll
-  lenis.scrollTo('#work', { duration: 1.6 });
 });
 
 const shelf = initShelf();

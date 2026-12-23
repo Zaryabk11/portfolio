@@ -22,7 +22,6 @@ test.describe('static markup (no JS)', () => {
 
   test('hero call to action', async ({ page }) => {
     await page.goto('/?nointro');
-    await expect(page.locator('.hero a[href="#work"]')).toHaveText('See my work');
     await expect(page.locator('.hero a[href="#write"][data-write]')).toHaveText('Write to me');
     await expect(page.locator('.hero__sub')).toContainText('first sketch all the way to deployment');
   });
@@ -84,15 +83,9 @@ test.describe('motion core', () => {
     }
   });
 
-  test('hero "See my work" scrolls to the projects', async ({ page }) => {
-    await page.goto('/?nointro');
-    await page.locator('.hero__btn').click();
-    await expect.poll(() => page.locator('#work').evaluate((el) => Math.abs(el.getBoundingClientRect().top)), { timeout: 15000 }).toBeLessThan(4);
-  });
-
   test('hero "Write to me" opens the contact sheet', async ({ page }) => {
     await page.goto('/?nointro');
-    await page.locator('.hero__link').click();
+    await page.locator('.hero__btn').click();
     await expect(page.locator('dialog.write')).toHaveAttribute('open', '');
   });
 
