@@ -8,6 +8,7 @@ export function initScroll(handoff: { setSplit(v: number): void; userMoved(): bo
   ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', pin: true, pinSpacing: false });
   gsap.timeline({ scrollTrigger: { trigger: '.sheet--paper', start: 'top bottom', end: 'top top', scrub: true } })
     .to('.hero__inner', { scale: .9, opacity: .35, ease: 'none' }, 0)
+    .to('.hero__cue', { opacity: 0, duration: .15, ease: 'none' }, 0)
     .to(canvas, { scale: .92, borderRadius: 28, ease: 'none' }, 0)
     .to('.gl-dim', { opacity: .55, ease: 'none' }, 0);
 

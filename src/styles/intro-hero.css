@@ -29,8 +29,14 @@
 .hero { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 0 var(--gutter) clamp(40px, 8vh, 88px); }
 .hero__inner { transform-origin: 0 100%; }
 .hero__title { font-family: var(--display); font-weight: 500; font-size: clamp(48px, 8.2vw, 136px); line-height: .95; letter-spacing: -.045em; text-shadow: 0 16px 38px rgb(0 0 0 / .3); }
+.hero__title { position: relative; }
 .hero__title .line { display: block; }
-.hero__sub { margin-top: 28px; max-width: 36ch; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; color: rgb(var(--paper-rgb) / .78); text-shadow: 0 2px 18px rgb(0 0 0 / .45); }
+/* the intro's brush stroke, under the second line; JS fits its width to the words */
+.hero__underline { position: absolute; left: -.05em; top: calc(100% - .02em); width: 6.6em; height: auto; overflow: visible; filter: drop-shadow(0 8px 18px rgb(0 0 0 / .3)); }
+.hero__cue { position: absolute; right: var(--gutter); bottom: clamp(40px, 8vh, 88px); display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: var(--display); font-size: 13px; color: rgb(var(--paper-rgb) / .55); }
+.hero__cue svg { width: 14px; height: 84px; overflow: visible; }
+@media (max-width: 860px) { .hero__cue { display: none; } }   /* on a phone the call to action already fills the bottom */
+.hero__sub { margin-top: clamp(34px, 4.4vw, 64px); max-width: 36ch; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; color: rgb(var(--paper-rgb) / .78); text-shadow: 0 2px 18px rgb(0 0 0 / .45); }
 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: clamp(26px, 4vh, 40px); font-family: var(--display); font-size: clamp(16px, 1.15vw, 18px); font-weight: 500; }
 .hero__btn { display: inline-flex; align-items: center; height: 54px; padding: 0 28px; border-radius: 999px; background: var(--klein); color: var(--paper); box-shadow: 0 14px 34px rgb(0 0 0 / .3); transition: transform .45s var(--ease-in), box-shadow .45s var(--ease-in); }
 .hero__btn:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgb(0 0 0 / .36); }

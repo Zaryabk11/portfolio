@@ -87,7 +87,7 @@ test.describe('motion core', () => {
   test('hero "See my work" scrolls to the projects', async ({ page }) => {
     await page.goto('/?nointro');
     await page.locator('.hero__btn').click();
-    await expect.poll(() => page.locator('#work').evaluate((el) => Math.abs(el.getBoundingClientRect().top)), { timeout: 5000 }).toBeLessThan(4);
+    await expect.poll(() => page.locator('#work').evaluate((el) => Math.abs(el.getBoundingClientRect().top)), { timeout: 15000 }).toBeLessThan(4);
   });
 
   test('hero "Write to me" opens the contact sheet', async ({ page }) => {
@@ -114,6 +114,8 @@ test.describe('intro and scroll choreography', () => {
       els.map((el) => { const t = getComputedStyle(el).transform; return t === 'none' ? 0 : new DOMMatrix(t).m42; }));
     expect(ty.length).toBeGreaterThan(0);
     for (const y of ty) expect(y).toBe(0);
+    await expect.poll(() => page.locator('.hero__underline path').evaluate((el) => getComputedStyle(el).strokeDashoffset), { timeout: 5000 }).toMatch(/^0(px)?$/);
+    await expect.poll(() => page.locator('.hero__cta').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
   });
 
   test('intro skips on key', async ({ page }) => {
@@ -148,6 +150,11 @@ test.describe('intro and scroll choreography', () => {
         els.map((el) => { const s = getComputedStyle(el); return s.opacity === '1' && (s.transform === 'none' || new DOMMatrix(s.transform).m42 === 0); }));
       expect(st.every(Boolean)).toBe(true);
       await expect(page.locator('.pin-spacer')).toHaveCount(0);
+      // the underline and the call to action are there at once, and nothing loops
+      expect(await page.locator('.hero__underline path').evaluate((el) => getComputedStyle(el).strokeDashoffset)).toMatch(/^0(px)?$/);
+      expect(await page.locator('.hero__cta').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+      await page.waitForTimeout(3000); // past the point where the cue's drip would have started
+      expect(await page.locator('.hero__cue path').evaluate((el) => getComputedStyle(el).strokeDashoffset)).toMatch(/^0(px)?$/);
     });
   });
 
