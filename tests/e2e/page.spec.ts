@@ -24,6 +24,12 @@ test.describe('static markup (no JS)', () => {
     await page.goto('/?nointro');
     await expect(page.locator('.hero a[href="#write"][data-write]')).toHaveText('Write to me');
     await expect(page.locator('.hero__sub')).toContainText('first sketch all the way to deployment');
+    const cv = page.locator('.hero a[download]');
+    await expect(cv).toHaveText('Download my CV');
+    await expect(cv).toHaveAttribute('href', '/zaryab-hassan-cv.pdf');
+    const res = await page.request.get('/zaryab-hassan-cv.pdf');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('application/pdf');
   });
 
   test('den is inert and the player is lazy', async ({ page }) => {
